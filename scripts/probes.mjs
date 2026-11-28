@@ -129,6 +129,69 @@ const launch = (extra = []) => puppeteer.launch({ executablePath: CHROME, headle
   await b.close();
 }
 
+// F1: after a hearing referral, prompts play slower (and the helper can switch back to the normal voice).
+{
+  const b = await launch();
+  const p = await b.newPage();
+  await p.setViewport({ width: 1280, height: 900 });
+  await p.evaluateOnNewDocument(() => {
+    window.__rates = [];
+    const orig = HTMLMediaElement.prototype.play;
+    HTMLMediaElement.prototype.play = function play() { window.__rates.push(this.playbackRate); return orig.call(this); };
+  });
+  await p.goto(`${BASE}/#/`, { waitUntil: "networkidle0" });
+  const s = { ...session(4, "tap", "hi"), answers: { consent: { at: new Date().toISOString() }, din: { srt: -3, refer: true } } };
+  await p.evaluate((x) => sessionStorage.setItem("shrutismriti.session", JSON.stringify(x)), s);
+  await p.goto(`${BASE}/#/check`, { waitUntil: "networkidle0" });
+  await p.reload({ waitUntil: "networkidle0" });
+  await wait(2500);
+  const first = await p.evaluate(() => window.__rates[0]);
+  const note = await p.$(".adaptnote");
+  check("F1 after a hearing referral, the next prompt plays slower", Math.abs((first ?? 1) - 0.85) < 0.01 && Boolean(note), `rate ${first}, note ${note ? "shown" : "missing"}`);
+  const btn = await p.waitForFunction(() => [...document.querySelectorAll("button")].find((x) => /Use the normal voice/.test(x.textContent)), { timeout: 5000 }).catch(() => null);
+  if (btn) await btn.asElement().click();
+  await wait(400);
+  const again = await p.waitForFunction(() => [...document.querySelectorAll("button")].find((x) => /Say it again/.test(x.textContent)), { timeout: 5000 }).catch(() => null);
+  if (again) await again.asElement().click();
+  await wait(1200);
+  const last = await p.evaluate(() => window.__rates[window.__rates.length - 1]);
+  check("F1 the helper can switch back to the normal voice", last === 1 && !(await p.$(".adaptnote")), `rate ${last}`);
+  await b.close();
+}
+
+// F2: marking a follow-up done is saved on the phone and survives a reload.
+{
+  const b = await launch();
+  const p = await b.newPage();
+  await p.setViewport({ width: 1280, height: 900 });
+  await p.goto(`${BASE}/#/`, { waitUntil: "networkidle0" });
+  await p.evaluate(() => new Promise((resolve, reject) => {
+    const req = indexedDB.open("shrutismriti", 1);
+    req.onupgradeneeded = () => req.result.createObjectStore("checks", { keyPath: "id" });
+    req.onsuccess = () => {
+      const t = req.result.transaction("checks", "readwrite");
+      t.objectStore("checks").put({
+        id: "probe-c1", lang: "hi", finishedAt: new Date(Date.now() - 10 * 86400000).toISOString(),
+        person: { name: "Probe Amma", age: 72, gender: "f" },
+        summary: { colour: "red", routes: [{ id: "nphce" }], icope: {}, scores: {} },
+      });
+      t.oncomplete = () => resolve();
+      t.onerror = () => reject(t.error);
+    };
+  }));
+  await p.goto(`${BASE}/#/elders`, { waitUntil: "networkidle0" });
+  const before = await p.$eval(".elder .meta", (e) => e.textContent).catch(() => "");
+  const plan = await p.waitForFunction(() => [...document.querySelectorAll("button")].find((x) => x.textContent.trim() === "Plan"), { timeout: 5000 }).catch(() => null);
+  if (plan) await plan.asElement().click();
+  const mark = await p.waitForFunction(() => [...document.querySelectorAll(".plan button")].find((x) => /Mark done/.test(x.textContent)), { timeout: 5000 }).catch(() => null);
+  if (mark) await mark.asElement().click();
+  await wait(500);
+  await p.reload({ waitUntil: "networkidle0" });
+  const after = await p.$eval(".elder .meta", (e) => e.textContent).catch(() => "");
+  check("F2 a follow-up marked done stays done after a reload", /7-day follow-up due now/.test(before) && /30-day follow-up/.test(after), `before "${before}"; after "${after}"`);
+  await b.close();
+}
+
 const failed = results.filter((r) => !r.ok);
 console.log(failed.length ? `\n${failed.length} probe(s) failed` : "\nAll probes passed");
 process.exit(failed.length ? 1 : 0);

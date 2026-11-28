@@ -6,6 +6,8 @@
 // only its own speech and never someone else's (for example the next word of the word list).
 
 let manifestPromise = null;
+let profile = { rate: 1, gain: 1 }; // set from voiceProfile(): slower and louder after a hearing referral
+let ctx = null;
 let generation = 0;
 let current = null; // { id, stop }
 
@@ -22,6 +24,32 @@ export function stopSpeaking(id) {
   const c = current;
   current = null;
   c?.stop?.();
+}
+
+/** Every later prompt uses this pace and loudness, until it is set again. The hearing test's digits never do. */
+export function setVoiceProfile({ rate = 1, gain = 1 } = {}) {
+  profile = { rate, gain };
+}
+
+/** Route a clip through a gain stage and a limiter, so "louder" never clips. Falls back to full volume. */
+function boost(audio, gain) {
+  audio.volume = 1;
+  if (gain <= 1) return;
+  try {
+    ctx ??= new (window.AudioContext || window.webkitAudioContext)();
+    // Never route a clip into a context that is not running yet: it would play silently.
+    if (ctx.state !== "running") { ctx.resume().catch(() => {}); return; }
+    const src = ctx.createMediaElementSource(audio);
+    const g = ctx.createGain();
+    g.gain.value = gain;
+    const limit = ctx.createDynamicsCompressor();
+    limit.threshold.value = -6;
+    limit.knee.value = 4;
+    limit.ratio.value = 12;
+    limit.attack.value = 0.003;
+    limit.release.value = 0.2;
+    src.connect(g).connect(limit).connect(ctx.destination);
+  } catch { /* Web Audio unavailable: full volume only */ }
 }
 
 function deviceVoice(bcp) {
@@ -57,7 +85,8 @@ export async function say({ code, key, text, bcp = `${code}-IN`, rate = 1, id = 
 
     if (key && m[code]?.includes(key)) {
       const audio = new Audio(`/voice/${code}/${key}.mp3`);
-      audio.playbackRate = rate;
+      audio.playbackRate = rate * profile.rate;
+      boost(audio, profile.gain);
       slot.stop = () => { audio.pause(); end("stopped"); };
       audio.onended = () => end("recorded");
       audio.onerror = () => end("recorded");
@@ -71,7 +100,8 @@ export async function say({ code, key, text, bcp = `${code}-IN`, rate = 1, id = 
     const u = new SpeechSynthesisUtterance(text);
     u.voice = voice;
     u.lang = voice.lang;
-    u.rate = 0.92 * rate;
+    u.rate = 0.92 * rate * profile.rate;
+    u.volume = 1;
     slot.stop = () => { synth.cancel(); end("stopped"); };
     u.onend = () => end("device");
     u.onerror = () => end("device");

@@ -29,7 +29,7 @@ export default function Staircase({ history = [], current = null, srt = null, tr
         )}
         {pts.length > 1 && <polyline points={pts.map((p) => p.join(",")).join(" ")} fill="none" stroke="var(--indigo)" strokeWidth="2" strokeLinejoin="round" />}
         {history.map((h, i) => (
-          <circle key={i} cx={x(i)} cy={y(h.snr)} r="6" fill={h.correct ? "var(--indigo)" : "var(--surface)"} stroke="var(--indigo)" strokeWidth="2" />
+          <circle key={i} cx={x(i)} cy={y(h.snr)} r="6" fill={h.correct ? "var(--indigo)" : "var(--surface-solid)"} stroke="var(--indigo)" strokeWidth="2" />
         ))}
         {current != null && history.length < trials && (
           <circle cx={x(history.length)} cy={y(current)} r="9" fill="none" stroke="var(--focus)" strokeWidth="3">

@@ -1,10 +1,13 @@
 // Runs the check one step at a time. Progress survives a page reload.
-import { useState } from "react";
+import { useEffect, useLayoutEffect, useState } from "react";
+import { Ear } from "lucide-react";
 import { useSession, setStep, getSession, setSession, clearSession } from "../store/session.js";
 import { saveCheck, lastCheckFor } from "../store/db.js";
 import { summarise } from "../lib/summary.js";
 import { pack } from "../lib/i18n.js";
 import { go } from "../lib/router.js";
+import { voiceProfile, VOICE_REASONS } from "../core/voiceprofile.js";
+import { setVoiceProfile } from "../voice/speaker.js";
 import Rail, { STEPS } from "../ui/Rail.jsx";
 import Consent from "../steps/Consent.jsx";
 import Hearing from "../steps/Hearing.jsx";
@@ -32,9 +35,13 @@ export async function finishCheck() {
 export default function Check() {
   const s = useSession();
   const [saving, setSaving] = useState(false);
+  const vp = voiceProfile(s);
+  // Layout effect: set before any prompt in this render starts speaking (prompts speak in passive effects).
+  useLayoutEffect(() => { setVoiceProfile(vp); }, [vp.rate, vp.gain]); // eslint-disable-line react-hooks/exhaustive-deps
+  useEffect(() => () => setVoiceProfile(), []);
   if (!s) {
     return (
-      <div className="panel">
+      <div className="panel" style={{ maxWidth: 680 }}>
         <h2>No check in progress</h2>
         <p>Start a new check from the beginning.</p>
         <button type="button" className="btn" onClick={() => go("/setup")}>Start a check</button>
@@ -43,14 +50,22 @@ export default function Check() {
   }
   const p = pack(s.lang);
   const setMode = (voice) => setSession({ ...getSession(), voice });
+  const setAdapt = (on) => setSession({ ...getSession(), voiceAdapt: on });
   const finish = async () => { setSaving(true); await finishCheck(); };
   const next = () => (s.step + 1 >= STEPS.length ? finish() : setStep(s.step + 1));
   const View = VIEWS[STEPS[s.step].id];
 
   return (
     <div className="check">
-      <Rail session={s} />
-      <section className="stage" aria-live="polite">
+      <Rail session={s} adapted={vp.adapted} onAdapt={setAdapt} />
+      <section className={`panel stage${vp.adapted ? " adapted" : ""}`} aria-live="polite">
+        {vp.adapted && STEPS[s.step].id !== "hearing" && (
+          <div className="adaptnote noprint">
+            <Ear size={22} aria-hidden="true" />
+            <span className="grow">Speaking slower and louder, with larger words, because {VOICE_REASONS[vp.reason]}.</span>
+            <button type="button" className="btn quiet small" onClick={() => setAdapt(false)}>Use the normal voice</button>
+          </div>
+        )}
         {saving ? <p className="lede">Saving the result on this phone…</p> : (
           <View key={s.step} s={s} p={p} next={next} finish={finish} mode={s.voice} setMode={setMode} demo={Boolean(s.demo)} />
         )}

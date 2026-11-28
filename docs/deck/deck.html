@@ -4,59 +4,93 @@
 <meta charset="utf-8" />
 <title>ShrutiSmriti: pitch deck</title>
 <link rel="preconnect" href="https://fonts.googleapis.com" />
-<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&amp;family=Noto+Sans+Devanagari:wght@400;700&amp;display=swap" rel="stylesheet" />
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&amp;family=Noto+Sans+Devanagari:wght@400;700&amp;family=Space+Grotesk:wght@500;600;700&amp;family=JetBrains+Mono:wght@500&amp;display=swap" rel="stylesheet" />
 <style>
   @page { size: 1280px 720px; margin: 0; }
-  :root { --paper:#eef1f0; --ink:#15181e; --ink2:#4a5260; --ink3:#6b7380; --line:#d3d9d6; --indigo:#26368a; --wash:#e4e8f6; --ok:#17734a; --warn:#8f5a00; --alert:#ae2a1f; }
+  :root {
+    --text:#eef0fb; --ink2:#bac0de; --ink3:#8890b4; --line:rgba(255,255,255,.11); --glass:rgba(255,255,255,.05);
+    --accent:#8fa6ff; --haldi:#ffb020; --ok:#3ddc97; --warn:#fbbf24; --alert:#fb7185;
+    --grad: linear-gradient(135deg, #9a7bff 0%, #5b8cff 52%, #2fd5f0 100%);
+  }
   * { box-sizing: border-box; }
-  body { margin: 0; font-family: "Atkinson Hyperlegible", "Noto Sans Devanagari", "Noto Sans Kannada", system-ui, sans-serif; color: var(--ink); background: #888; }
-  section { width: 1280px; height: 720px; padding: 56px 72px; background: var(--paper); page-break-after: always; position: relative; overflow: hidden; display: flex; flex-direction: column; }
-  section::after { content: attr(data-n); position: absolute; right: 40px; bottom: 26px; color: var(--ink3); font-size: 15px; }
-  .kicker { color: var(--indigo); font-size: 22px; margin: 0 0 10px; }
-  h1 { font-size: 58px; line-height: 1.08; letter-spacing: -0.02em; margin: 0 0 18px; }
-  h2 { font-size: 40px; line-height: 1.15; letter-spacing: -0.01em; margin: 0 0 22px; }
-  p, li { font-size: 22px; line-height: 1.45; }
+  body { margin: 0; font-family: "Atkinson Hyperlegible", "Noto Sans Devanagari", "Noto Sans Kannada", system-ui, sans-serif; color: var(--text); background: #000; }
+  section {
+    width: 1280px; height: 720px; padding: 54px 72px 50px; page-break-after: always; position: relative; overflow: hidden; display: flex; flex-direction: column;
+    background:
+      radial-gradient(760px 520px at -4% -14%, rgba(154,123,255,.30), transparent 62%),
+      radial-gradient(680px 520px at 108% 8%, rgba(47,213,240,.16), transparent 60%),
+      radial-gradient(620px 420px at 55% 118%, rgba(255,176,32,.10), transparent 62%),
+      linear-gradient(160deg, #0c1030 0%, #070915 60%, #060814 100%);
+  }
+  section::before {
+    content: ""; position: absolute; inset: 0; pointer-events: none; opacity: .55;
+    background-image: linear-gradient(rgba(255,255,255,.03) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.03) 1px, transparent 1px);
+    background-size: 48px 48px;
+    -webkit-mask-image: radial-gradient(ellipse at 40% 20%, #000 20%, transparent 75%); mask-image: radial-gradient(ellipse at 40% 20%, #000 20%, transparent 75%);
+  }
+  section > * { position: relative; }
+  section::after { content: attr(data-n) "  ·  ShrutiSmriti"; position: absolute; right: 44px; bottom: 22px; color: var(--ink3); font-size: 13px; letter-spacing: .04em; }
+  section > .logo-sm { position: absolute; right: 44px; top: 36px; width: 40px; height: 40px; border-radius: 11px; box-shadow: 0 6px 24px rgba(91,140,255,.35); }
+  section p.kicker { font-family: "JetBrains Mono", monospace; font-size: 16px; letter-spacing: .16em; text-transform: uppercase; margin: 0 0 12px;
+    background: var(--grad); -webkit-background-clip: text; background-clip: text; color: transparent; align-self: flex-start; }
+  h1, h2, h3 { font-family: "Space Grotesk", "Atkinson Hyperlegible", sans-serif; font-weight: 600; }
+  h1 { font-size: 58px; line-height: 1.06; letter-spacing: -0.03em; margin: 0 0 18px; }
+  h2 { font-size: 37px; line-height: 1.14; letter-spacing: -0.02em; margin: 0 0 22px; max-width: 1060px; }
+  p, li { font-size: 21px; line-height: 1.45; }
   p { margin: 0 0 12px; }
   ul, ol { margin: 0; padding-left: 1.1em; }
   li { margin-bottom: 8px; }
+  li::marker { color: var(--accent); }
+  b { color: #fff; }
   .muted { color: var(--ink2); }
   .small, .small li { font-size: 17px; }
   .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; }
-  .cols3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
-  .card { background: #fff; border: 1px solid var(--line); border-radius: 16px; padding: 20px 22px; }
+  .cols3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
+  .card { background: var(--glass); border: 1px solid var(--line); border-radius: 18px; padding: 20px 22px; box-shadow: inset 0 1px 0 rgba(255,255,255,.06); }
   .card h3 { margin: 0 0 8px; font-size: 22px; }
-  .card p, .card li { font-size: 18px; }
-  .big { font-size: 46px; font-weight: 700; color: var(--indigo); line-height: 1; margin-bottom: 6px; }
-  table { border-collapse: collapse; width: 100%; background: #fff; border-radius: 12px; overflow: hidden; }
-  th, td { text-align: left; padding: 9px 12px; border-bottom: 1px solid #e4e8e6; font-size: 16.5px; vertical-align: top; }
-  th { background: var(--wash); color: var(--indigo); font-size: 15px; }
+  .card p, .card li { font-size: 17.5px; color: var(--ink2); }
+  .big { font-family: "Space Grotesk", sans-serif; font-size: 46px; font-weight: 700; line-height: 1; margin-bottom: 6px; letter-spacing: -0.03em;
+    background: var(--grad); -webkit-background-clip: text; background-clip: text; color: transparent; align-self: flex-start; }
+  table { border-collapse: separate; border-spacing: 0; width: 100%; background: var(--glass); border: 1px solid var(--line); border-radius: 14px; overflow: hidden; }
+  th, td { text-align: left; padding: 9px 12px; border-bottom: 1px solid rgba(255,255,255,.07); font-size: 16px; vertical-align: top; color: var(--ink2); }
+  td:first-child { color: var(--text); }
+  th { background: linear-gradient(135deg, rgba(154,123,255,.28), rgba(47,213,240,.16)); color: #fff; font-size: 14.5px; font-family: "Space Grotesk", sans-serif; }
+  tr:last-child td { border-bottom: 0; }
   .flow { display: grid; grid-template-columns: repeat(9, 1fr); gap: 8px; margin: 10px 0 24px; }
-  .flow div { background: #fff; border: 1px solid var(--line); border-top: 5px solid var(--indigo); border-radius: 10px; padding: 10px; font-size: 15px; min-height: 120px; }
-  .flow b { display: block; font-size: 16px; margin-bottom: 4px; }
-  .pill { display: inline-block; padding: 4px 12px; border-radius: 999px; font-size: 16px; font-weight: 700; }
-  .g { background: #e2f2ea; color: var(--ok); } .a { background: #fbf0da; color: var(--warn); } .r { background: #fbe5e2; color: var(--alert); }
-  .foot { margin-top: auto; color: var(--ink3); font-size: 14px; }
+  .flow div { position: relative; background: var(--glass); border: 1px solid var(--line); border-radius: 12px; padding: 14px 10px 10px; font-size: 14.5px; min-height: 120px; color: var(--ink2); overflow: hidden; }
+  .flow div::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 4px; background: var(--grad); }
+  .flow b { display: block; font-size: 16px; margin-bottom: 4px; font-family: "Space Grotesk", sans-serif; }
+  .pill { display: inline-block; padding: 3px 12px; border-radius: 999px; font-size: 15px; font-weight: 700; }
+  .g { background: rgba(61,220,151,.14); color: var(--ok); } .a { background: rgba(251,191,36,.15); color: var(--warn); } .r { background: rgba(251,113,133,.16); color: var(--alert); }
+  section p.foot { margin-top: auto; color: var(--ink3); font-size: 13.5px; line-height: 1.4; padding-right: 170px; }
   .title { justify-content: center; }
-  .dense p, .dense li { font-size: 19px; }
-  .dense h2 { font-size: 34px; margin-bottom: 16px; }
+  .title h1 { font-size: 70px; max-width: 800px; }
+  .title .mark { position: absolute; right: 76px; top: 50%; transform: translateY(-50%); width: 320px; height: 320px; }
+  .title .mark img { width: 100%; height: 100%; border-radius: 76px; box-shadow: 0 40px 120px rgba(91,140,255,.45); }
+  .title .lede { font-size: 23px; max-width: 760px; color: var(--ink2); }
+  .title .team { margin-top: 24px; color: var(--ink3); font-size: 18px; max-width: 760px; }
+  .title .badge { display: inline-block; margin-top: 4px; padding: 6px 14px; border-radius: 999px; border: 1px solid var(--line); background: var(--glass); font-size: 15px; color: var(--ink2); }
+  .dense p, .dense li { font-size: 18.5px; }
+  .dense h2 { font-size: 32px; margin-bottom: 16px; }
   .dense .big { font-size: 36px; }
   .dense .card { padding: 14px 18px; }
-  .dense .card p { font-size: 15.5px; margin: 0; }
-  .dense .small, .dense .small li { font-size: 16px; }
-  .title h1 { font-size: 74px; max-width: 980px; }
+  .dense .card p { font-size: 15px; margin: 0; }
+  .dense .small, .dense .small li { font-size: 15.5px; }
 </style>
 </head>
 <body>
 
 <section class="title" data-n="1">
+  <div class="mark"><img src="../../public/icon.svg" alt="ShrutiSmriti logo: a rangoli of 24 dots for the hearing rounds, 10 for the words, and a turmeric bindu" /></div>
   <p class="kicker">श्रुति स्मृति · ShrutiSmriti</p>
   <h1>A hearing and memory check that needs no reading.</h1>
-  <p class="muted" style="font-size:26px; max-width: 980px;">WHO's healthy-ageing check, run entirely by voice in the elder's own language, with a deeper hearing and memory module. It ends by sending each person to the help they are entitled to.</p>
-  <p class="muted" style="margin-top:28px;">Team Dhwani · India Runs on Voice (Scaler × Wispr Flow) · Healthcare access · Built by voice with Wispr Flow</p>
-  <p class="foot">An awareness and referral check, not a diagnosis.</p>
+  <p class="lede">WHO's healthy-ageing check, run entirely by voice in the elder's own language, with a deeper hearing and memory module. It ends by sending each person to the help they are entitled to.</p>
+  <p class="team">Team Dhwani · India Runs on Voice (Scaler × Wispr Flow) · Healthcare access · Built by voice with Wispr Flow</p>
+  <p><span class="badge">An awareness and referral check, not a diagnosis.</span></p>
 </section>
 
 <section class="dense" data-n="2">
+  <img class="logo-sm" src="../../public/icon.svg" alt="" />
   <p class="kicker">The problem</p>
   <h2>The first memory check in a village is a yes/no question. The second needs reading and writing.</h2>
   <div class="cols">
@@ -79,6 +113,7 @@
 </section>
 
 <section data-n="3">
+  <img class="logo-sm" src="../../public/icon.svg" alt="" />
   <p class="kicker">Who it is for</p>
   <h2>Elders who cannot read, the families who notice, and the ASHAs who are asked to screen them.</h2>
   <div class="cols3">
@@ -91,6 +126,7 @@
 </section>
 
 <section data-n="4">
+  <img class="logo-sm" src="../../public/icon.svg" alt="" />
   <p class="kicker">The product</p>
   <h2>An 8-minute check the elder takes only by listening and speaking.</h2>
   <div class="flow">
@@ -118,13 +154,14 @@
       <ul class="small">
         <li>A free hearing aid (Rashtriya Vayoshri Yojana), with an eligibility check by voice.</li>
         <li>The Ayushman Vay Vandana card (70+), the NPHCE geriatric clinic, Tele-MANAS 14416 and Elderline 14567.</li>
-        <li>An ASHA follow-up list: 7- and 30-day reminders and a 6-month recheck with an alternate word list.</li>
+        <li>An ASHA follow-up plan: 7- and 30-day follow-ups and a 6-month recheck with an alternate word list, with calendar reminders that carry no health details.</li>
       </ul>
     </div>
   </div>
 </section>
 
 <section data-n="5">
+  <img class="logo-sm" src="../../public/icon.svg" alt="" />
   <p class="kicker">Why voice comes first</p>
   <h2>For this person, speaking is not a feature added on top. It is the only fair test.</h2>
   <div class="cols">
@@ -143,10 +180,11 @@
 </section>
 
 <section data-n="6">
+  <img class="logo-sm" src="../../public/icon.svg" alt="" />
   <p class="kicker">What makes it hard to copy</p>
   <h2>Validated methods, fair scoring, and a loop that ends in care.</h2>
   <div class="cols3">
-    <div class="card"><h3>Hearing first</h3><p>The digits-in-noise test is a WHO ICOPE-accepted hearing screen. If hearing is weak, the rest of the check speaks slower and louder, and the memory result is read in that light.</p></div>
+    <div class="card"><h3>Hearing first</h3><p>The digits-in-noise test is a WHO ICOPE-accepted hearing screen. If hearing is weak, every later question is spoken about 15% slower, louder through a limiter, and shown larger. The memory result is read in that light.</p></div>
     <div class="card"><h3>Fair to people who never studied</h3><p>Thresholds are set by schooling band. Each person is also compared with their own earlier checks: education changes the level, not the speed of decline.</p></div>
     <div class="card"><h3>Treatable causes before labels</h3><p>The note asks for B12, thyroid, depression and hearing checks by name. In a large NIMHANS series, about 1 in 5 dementia cases had a treatable contributor.</p></div>
     <div class="card"><h3>Closes the loop</h3><p>It routes each person to a scheme they qualify for. In Durg, follow-up rose from 37% to 68% when screening was linked to a health ID.</p></div>
@@ -157,6 +195,7 @@
 </section>
 
 <section data-n="7">
+  <img class="logo-sm" src="../../public/icon.svg" alt="" />
   <p class="kicker">Evidence base</p>
   <h2>Every part is an established method, now delivered by voice.</h2>
   <table>
@@ -172,6 +211,7 @@
 </section>
 
 <section data-n="8">
+  <img class="logo-sm" src="../../public/icon.svg" alt="" />
   <p class="kicker">Addressable market</p>
   <h2>A screening line item that states already need, priced below a single private test.</h2>
   <div class="cols">
@@ -195,6 +235,7 @@
 </section>
 
 <section class="dense" data-n="9">
+  <img class="logo-sm" src="../../public/icon.svg" alt="" />
   <p class="kicker">Go-to-market</p>
   <h2>Prove it in Karnataka, ride existing programmes, and stay free for families.</h2>
   <div class="cols">
@@ -217,6 +258,7 @@
 </section>
 
 <section data-n="10">
+  <img class="logo-sm" src="../../public/icon.svg" alt="" />
   <p class="kicker">Third-party dependencies</p>
   <h2>What we rely on, what it costs, and what happens if it goes away.</h2>
   <table>
@@ -230,6 +272,7 @@
 </section>
 
 <section data-n="11">
+  <img class="logo-sm" src="../../public/icon.svg" alt="" />
   <p class="kicker">Regulation and safety</p>
   <h2>Framed as an awareness and referral check, on a clear path to a Class B licence.</h2>
   <div class="cols">
@@ -247,6 +290,7 @@
 </section>
 
 <section data-n="12">
+  <img class="logo-sm" src="../../public/icon.svg" alt="" />
   <p class="kicker">How we will know it works</p>
   <h2>A validation study first, then measured impact in the field.</h2>
   <div class="cols">
@@ -270,6 +314,7 @@
 </section>
 
 <section data-n="13">
+  <img class="logo-sm" src="../../public/icon.svg" alt="" />
   <p class="kicker">Roadmap</p>
   <h2>From a working prototype to the screening tool states are looking for.</h2>
   <div class="cols3">
@@ -277,10 +322,11 @@
     <div class="card"><h3>6–12 months</h3><ul class="small"><li>ABHA-linked referral tracking.</li><li>Anonymised district dashboard for NPHCE officers.</li><li>Direct Wispr Flow API integration.</li></ul></div>
     <div class="card"><h3>Beyond</h3><ul class="small"><li>On-device Indian speech recognition (IndicConformer) for villages without network.</li><li>A caregiver voice track.</li><li>A CDSCO Class B licence.</li></ul></div>
   </div>
-  <p style="margin-top:30px;"><b>What the prototype does today:</b> the full voice check in tap, Flow, browser and Sarvam modes; hearing staircase; scoring with 95 unit tests and 8 browser regression probes; result card, doctor's note, entitlement router, ASHA list, family mode and self-check. It runs with <b>docker compose up</b> and no keys.</p>
+  <p style="margin-top:30px;"><b>What the prototype does today:</b> the full voice check in tap, Flow, browser and Sarvam modes; hearing staircase; a slower, louder voice after a hearing referral; scoring with 118 unit tests and 11 browser probes; result card, doctor's note, entitlement router, 7/30-day and 6-month follow-ups with calendar reminders, family mode and self-check; night and daylight themes. It runs with <b>docker compose up</b> and no keys.</p>
 </section>
 
 <section data-n="14">
+  <img class="logo-sm" src="../../public/icon.svg" alt="" />
   <p class="kicker">Sources</p>
   <h2>Where the numbers come from</h2>
   <ul class="small" style="columns:2; column-gap:40px;">

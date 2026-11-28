@@ -47,3 +47,18 @@ export async function lastCheckFor(person, exceptId) {
   const key = personKey(person);
   return (await listChecks()).find((c) => personKey(c.person) === key && c.id !== exceptId) || null;
 }
+
+/** The latest check of each person, newest first (checks must already be sorted newest first). */
+export function latestByPerson(checks) {
+  const seen = new Set();
+  return checks.filter((c) => { const k = personKey(c.person); if (seen.has(k)) return false; seen.add(k); return true; });
+}
+
+/** Merge fields into a saved check, for example a follow-up marked done. */
+export async function updateCheck(id, patch) {
+  const c = await getCheck(id);
+  if (!c) return null;
+  const next = { ...c, ...patch };
+  await saveCheck(next);
+  return next;
+}

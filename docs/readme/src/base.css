@@ -3,13 +3,22 @@
 @import url("../../../node_modules/@fontsource/noto-sans-devanagari/400.css");
 @import url("../../../node_modules/@fontsource/noto-sans-devanagari/700.css");
 @import url("../../../node_modules/@fontsource/noto-sans-kannada/400.css");
+@import url("../../../node_modules/@fontsource-variable/space-grotesk/index.css");
+@import url("../../../node_modules/@fontsource-variable/jetbrains-mono/index.css");
 
 :root {
-  --paper: #eef1f0; --surface: #ffffff; --ink: #15181e; --ink2: #4a5260; --ink3: #6b7380; --line: #d3d9d6;
-  --indigo: #26368a; --indigo2: #3a4cb0; --wash: #e4e8f6; --ok: #17734a; --warn: #8f5a00; --alert: #ae2a1f; --haldi: #f2b705;
+  --paper: #f2f4fb; --surface: #ffffff; --ink: #11142a; --ink2: #3f4566; --ink3: #5d6488; --line: #dde1ef;
+  --indigo: #4152d8; --indigo2: #2f3fb8; --wash: #e6e9fb; --ok: #12764a; --warn: #8a5a00; --alert: #b3261e; --haldi: #ffb020;
+  --grad: linear-gradient(135deg, #9a7bff 0%, #5b8cff 52%, #2fd5f0 100%);
+  --display: "Space Grotesk Variable", "Atkinson Hyperlegible", sans-serif;
 }
 * { box-sizing: border-box; }
 html, body { margin: 0; }
 body { font-family: "Atkinson Hyperlegible", "Noto Sans Devanagari", "Noto Sans Kannada", sans-serif; color: var(--ink); background: var(--paper); }
-body.dark { --paper: #0f1424; --ink: #f2f4f8; --ink2: #c4cad6; --ink3: #8f98ab; --line: #2a3352; --wash: #1c2546; --indigo: #9fb0ff; }
+h1, h2, h3 { font-family: var(--display); font-weight: 600; }
+body.dark { --paper: #070915; --ink: #eef0fb; --ink2: #bac0de; --ink3: #8890b4; --line: rgba(255,255,255,.12); --wash: #161b3e; --indigo: #8fa6ff; }
+.glows { position: fixed; inset: 0; z-index: -1; pointer-events: none;
+  background: radial-gradient(700px 420px at 0% -10%, rgba(154,123,255,.22), transparent 62%), radial-gradient(640px 420px at 105% 10%, rgba(47,213,240,.16), transparent 60%), var(--paper); }
+body.dark .glows { background: radial-gradient(760px 460px at 0% -15%, rgba(154,123,255,.34), transparent 62%), radial-gradient(640px 460px at 108% 10%, rgba(47,213,240,.18), transparent 60%), radial-gradient(520px 320px at 60% 130%, rgba(255,176,32,.12), transparent 62%), linear-gradient(160deg, #0c1030, #070915 60%); }
 .mark { display: block; }
+.gtext { background: var(--grad); -webkit-background-clip: text; background-clip: text; color: transparent; }

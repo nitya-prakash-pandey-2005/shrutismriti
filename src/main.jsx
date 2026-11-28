@@ -20,8 +20,13 @@ import "@fontsource/noto-sans-gurmukhi/700.css";
 import "@fontsource/noto-sans-oriya/400.css";
 import "@fontsource/noto-sans-oriya/700.css";
 import "@fontsource/noto-nastaliq-urdu/400.css";
+import "@fontsource-variable/space-grotesk";
+import "@fontsource-variable/jetbrains-mono";
 import "./styles/tokens.css";
 import "./styles/app.css";
 import App from "./App.jsx";
+import { applySavedTheme } from "./lib/theme.js";
+
+applySavedTheme();
 
 createRoot(document.getElementById("root")).render(<App />);

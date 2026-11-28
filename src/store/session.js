@@ -33,11 +33,11 @@ export function setStep(step) {
   if (s) write({ ...s, step });
 }
 
-export function newSession({ person, lang, mode = "asha", voice = "speech", wordList = "main", antiphasic = false, demo = false }) {
+export function newSession({ person, lang, mode = "asha", voice = "speech", wordList = "main", antiphasic = false, demo = false, voiceAdapt = null }) {
   const s = {
     id: `c${Date.now().toString(36)}${Math.random().toString(36).slice(2, 6)}`,
     startedAt: new Date().toISOString(),
-    person, lang, mode, voice, wordList, antiphasic, demo,
+    person, lang, mode, voice, wordList, antiphasic, demo, voiceAdapt,
     step: 0,
     answers: {},
   };

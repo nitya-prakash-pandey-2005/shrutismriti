@@ -1,11 +1,14 @@
 import { useEffect, useState } from "react";
 import { getCheck } from "../store/db.js";
 import { encodeResult } from "../core/share.js";
-import { say, stopSpeaking } from "../voice/speaker.js";
+import { CalendarClock, FileText, Send, Plus } from "lucide-react";
+import { say, stopSpeaking, setVoiceProfile } from "../voice/speaker.js";
+import { voiceProfile } from "../core/voiceprofile.js";
+import FollowUpPlan from "../ui/FollowUpPlan.jsx";
 import { pack, bcp } from "../lib/i18n.js";
 import { go } from "../lib/router.js";
 import ResultView from "../ui/ResultView.jsx";
-import { VERDICT, fmtDate, addMonths } from "../ui/labels.js";
+import { VERDICT, fmtDate } from "../ui/labels.js";
 
 export function sharePayload(c) {
   const s = c.summary;
@@ -25,15 +28,16 @@ export default function Result({ id }) {
   useEffect(() => {
     if (!c) return undefined;
     const p = pack(c.lang);
+    setVoiceProfile(voiceProfile(c));
     (async () => {
       await say({ code: c.lang, key: VERDICT[c.summary.colour].key, text: p.prompts[VERDICT[c.summary.colour].key], bcp: bcp(c.lang) });
       if (c.summary.hearingRefer) await say({ code: c.lang, key: "hearingCare", text: p.prompts.hearingCare, bcp: bcp(c.lang) });
     })();
-    return () => stopSpeaking();
-  }, [c]);
+    return () => { stopSpeaking(); setVoiceProfile(); };
+  }, [c?.id]); // eslint-disable-line react-hooks/exhaustive-deps
 
   if (c === undefined) return <p className="muted">Loading…</p>;
-  if (!c) return <div className="panel"><h2>Result not found on this phone</h2><button type="button" className="btn" onClick={() => go("/elders")}>My elders</button></div>;
+  if (!c) return <div className="panel" style={{ maxWidth: 680 }}><h2>Result not found on this phone</h2><button type="button" className="btn" onClick={() => go("/elders")}>My elders</button></div>;
 
   const s = c.summary;
   const share = async () => {
@@ -45,13 +49,17 @@ export default function Result({ id }) {
   };
 
   return (
-    <div style={{ maxWidth: 880 }}>
-      <p className="muted">{c.person.name}, {c.person.age} years · {fmtDate(c.finishedAt)} · next check by {fmtDate(addMonths(c.finishedAt, 6))}</p>
+    <div style={{ maxWidth: 980 }}>
+      <p className="muted">{c.person.name}, {c.person.age} years · checked {fmtDate(c.finishedAt)}</p>
       <ResultView lang={c.lang} colour={s.colour} icope={s.icope} routes={s.routes} hearingRefer={s.hearingRefer} />
+      <div className="sectionhead"><span className="ic haldi"><CalendarClock size={20} /></span><h3>Follow-up plan</h3></div>
+      <div className="panel" style={{ marginBottom: 22 }}>
+        <FollowUpPlan check={c} onChange={setC} />
+      </div>
       <div className="row noprint">
-        <button type="button" className="btn" onClick={() => go(`/note/${c.id}`)}>Doctor's note</button>
-        <button type="button" className="btn ghost" onClick={share}>{c.mode === "family" ? "Send the result back to family" : "Send to family"}</button>
-        <button type="button" className="btn quiet" onClick={() => go("/setup")}>New check</button>
+        <button type="button" className="btn" onClick={() => go(`/note/${c.id}`)}><FileText size={19} aria-hidden="true" />Doctor's note</button>
+        <button type="button" className="btn ghost" onClick={share}><Send size={18} aria-hidden="true" />{c.mode === "family" ? "Send the result back to family" : "Send to family"}</button>
+        <button type="button" className="btn quiet" onClick={() => go("/setup")}><Plus size={18} aria-hidden="true" />New check</button>
       </div>
       {link && <p className="small" style={{ wordBreak: "break-all", marginTop: 12 }}>Link: <a href={link}>{link.slice(0, 80)}…</a> <button type="button" className="btn small quiet" onClick={() => navigator.clipboard?.writeText(link)}>Copy</button></p>}
     </div>

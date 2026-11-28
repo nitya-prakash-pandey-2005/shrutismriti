@@ -137,6 +137,8 @@ await clickText(p, "button", "Doctor's note");
 await p.waitForSelector(".note");
 await shot(p, "note-desk", true);
 await go(p, "/elders");
+await clickText(p, "button", "Plan");
+await p.waitForSelector(".plan");
 await shot(p, "elders-desk");
 await go(p, "/family");
 await p.type("#fn", "Ramamma");
@@ -148,13 +150,25 @@ const broken = await p.$eval("h2", (e) => e.textContent);
 if (!/incomplete/.test(broken)) errors.push("broken family link did not show the 'incomplete' message");
 await go(p, "/selfcheck");
 await shot(p, "selfcheck-desk");
+// the daylight theme, for outdoor use
+await p.evaluate(() => localStorage.setItem("shrutismriti.theme", "day"));
+await go(p, "/");
+await p.reload({ waitUntil: "networkidle0" });
+await wait(400);
+await shot(p, "home-day-desk");
+await go(p, resultHash.slice(1));
+await p.waitForSelector(".verdict");
+await wait(400);
+await shot(p, "result-day-desk");
+await hscroll(p, "result day desk");
+await p.evaluate(() => localStorage.setItem("shrutismriti.theme", "night"));
 
 // ---------------- phone sizes ----------------
 const m = await open("phone");
 for (const [hash, name] of [["/", "home"], ["/setup?name=Ramamma&age=72&lang=kn&voice=flow&earphones=1", "setup"], [resultHash.slice(1), "result"], ["/elders", "elders"], ["/family", "family"]]) {
   await go(m, hash);
   await wait(300);
-  await shot(m, `${name}-phone`, name === "result");
+  await shot(m, `${name}-phone`);
   await hscroll(m, `${name} phone`);
 }
 // a check step on the phone (flow mode)

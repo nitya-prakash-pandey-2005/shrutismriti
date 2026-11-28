@@ -3,19 +3,20 @@
 <style>
   body { width: 1280px; height: 640px; padding: 72px 84px; display: flex; flex-direction: column; justify-content: space-between; overflow: hidden; position: relative; }
   .top { display: flex; align-items: center; gap: 36px; }
-  .mark { width: 150px; height: 150px; }
-  h1 { font-size: 88px; letter-spacing: -0.03em; margin: 0; line-height: 1; }
-  .script { font-size: 36px; color: var(--indigo); margin: 8px 0 0; }
+  .mark { width: 150px; height: 150px; border-radius: 38px; box-shadow: 0 24px 60px rgba(91,140,255,.4); }
+  h1 { font-size: 92px; letter-spacing: -0.045em; margin: 0; line-height: 1; }
+  .script { font-size: 36px; margin: 8px 0 0; display: inline-block; }
   .tag { font-size: 40px; line-height: 1.25; margin: 0; max-width: 1000px; font-weight: 700; }
   .facts { display: flex; gap: 14px; flex-wrap: wrap; }
-  .facts span { background: var(--surface); border: 1px solid var(--line); border-radius: 999px; padding: 10px 20px; font-size: 21px; white-space: nowrap; color: var(--ink2); }
-  .ghost { position: absolute; right: -120px; top: -90px; width: 560px; opacity: .06; }
+  .facts span { background: rgba(255,255,255,.06); border: 1px solid var(--line); border-radius: 999px; padding: 10px 20px; font-size: 21px; white-space: nowrap; color: var(--ink2); }
+  .ghost { position: absolute; right: -130px; top: -110px; width: 580px; opacity: .10; border-radius: 140px; }
 </style></head>
-<body>
+<body class="dark">
+  <div class="glows"></div>
   <img class="ghost" src="../../../public/icon.svg" alt="">
   <div class="top">
     <img class="mark" src="../../../public/icon.svg" alt="">
-    <div><h1>ShrutiSmriti</h1><p class="script">श्रुति स्मृति</p></div>
+    <div><h1>ShrutiSmriti</h1><p class="script gtext">श्रुति स्मृति</p></div>
   </div>
   <p class="tag">A hearing and memory check that needs no reading. WHO's healthy-ageing check, entirely by voice.</p>
   <div class="facts"><span>22 Indian languages + English</span><span>Digits-in-noise · 10/66 · WHO ICOPE</span><span>Built on Wispr Flow</span></div>

@@ -30,6 +30,7 @@ export default function Setup({ query }) {
   const [earphones, setEarphones] = useState(query.earphones === "1");
   const [demo, setDemo] = useState(query.demo === "1");
   const [antiphasic, setAntiphasic] = useState(false);
+  const [pace, setPace] = useState(query.pace === "on" ? "on" : "auto");
   const [recheckOf, setRecheckOf] = useState(null);
   const mode = query.mode === "family" ? "family" : "asha";
 
@@ -52,7 +53,7 @@ export default function Setup({ query }) {
       person: { name: name.trim(), age: Number(age), gender, schooling, earphones },
       lang, mode, voice: chosenVoice,
       wordList: recheckOf ? (recheckOf.wordList === "alt" ? "main" : "alt") : "main",
-      antiphasic, demo,
+      antiphasic, demo, voiceAdapt: pace === "on" ? true : null,
     });
     go("/check");
   };
@@ -63,6 +64,7 @@ export default function Setup({ query }) {
       <p className="lede">{mode === "family" ? "Your family sent this link. A short check of hearing and memory, by voice." : "The helper fills this in. The elder answers everything else by voice."}</p>
 
       <div className="panel">
+        <div className="cardhead"><span className="setupnum">1</span><h3>About the elder</h3></div>
         <div className="field"><label htmlFor="nm">Elder's name</label><input id="nm" value={name} onChange={(e) => setName(e.target.value)} autoComplete="off" /></div>
         <div className="field"><label htmlFor="ag">Age</label><input id="ag" inputMode="numeric" value={age} onChange={(e) => setAge(e.target.value.replace(/\D/g, "").slice(0, 3))} /></div>
         <div className="field"><label>Gender</label><Seg label="Gender" value={gender} onChange={setGender} options={[["f", "Woman"], ["m", "Man"], ["o", "Other"]]} /></div>
@@ -71,6 +73,7 @@ export default function Setup({ query }) {
       </div>
 
       <div className="panel">
+        <div className="cardhead"><span className="setupnum">2</span><h3>Language</h3></div>
         <div className="field">
           <label>Language the elder speaks best</label>
           <div className="langs">
@@ -87,6 +90,7 @@ export default function Setup({ query }) {
       </div>
 
       <div className="panel">
+        <div className="cardhead"><span className="setupnum">3</span><h3>Voice and hearing</h3></div>
         <div className="field">
           <label>How will the elder answer?</label>
           <Seg label="Voice input" value={chosenVoice} onChange={setVoice} options={[["flow", "Wispr Flow"], ["speech", "Phone listens"], ...(health?.stt ? [["server", "Sarvam"]] : []), ["tap", "Helper taps"]]} />
@@ -96,6 +100,11 @@ export default function Setup({ query }) {
           <label>Earphones for the hearing check</label>
           <Seg label="Earphones" value={earphones ? "y" : "n"} onChange={(v) => setEarphones(v === "y")} options={[["y", "Earphones on"], ["n", "Not yet"]]} />
         </div>
+        <div className="field">
+          <label>How ShrutiSmriti speaks</label>
+          <Seg label="Voice pace" value={pace} onChange={setPace} options={[["auto", "Adjust after the hearing check"], ["on", "Slower and louder from the start"]]} />
+          <p className="muted small">If the hearing check suggests difficulty, every later question is spoken more slowly and louder, and shown larger. The hearing test itself never changes.</p>
+        </div>
         <details>
           <summary className="small">More options</summary>
           <label className="small" style={{ display: "flex", gap: 8, marginTop: 10 }}><input type="checkbox" checked={antiphasic} onChange={(e) => setAntiphasic(e.target.checked)} /> Antiphasic hearing test (stereo earphones; more sensitive; Indian cutoff not yet validated)</label>
@@ -103,7 +112,7 @@ export default function Setup({ query }) {
         </details>
       </div>
 
-      <div className="row">
+      <div className="row" style={{ marginTop: 20 }}>
         <button type="button" className="btn" disabled={!ok} onClick={start}>Begin the check</button>
         {!ok && <span className="muted small">Enter a name and an age between 40 and 110.</span>}
       </div>
