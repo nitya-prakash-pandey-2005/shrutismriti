@@ -1,0 +1,13 @@
+# docker compose up  ->  open http://localhost:8080
+# Works with no .env at all. Keys, if present in .env, switch on the optional features.
+services:
+  shrutismriti:
+    build: .
+    ports:
+      - "8080:8080"
+    environment:
+      - SARVAM_API_KEY=${SARVAM_API_KEY:-}
+      - WISPR_API_KEY=${WISPR_API_KEY:-}
+      - GROQ_API_KEY=${GROQ_API_KEY:-}
+      - GEMINI_API_KEY=${GEMINI_API_KEY:-}
+    restart: unless-stopped

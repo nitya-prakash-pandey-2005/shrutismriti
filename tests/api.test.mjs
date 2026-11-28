@@ -1,0 +1,32 @@
+import { test } from "node:test";
+import assert from "node:assert/strict";
+
+for (const k of ["SARVAM_API_KEY", "GROQ_API_KEY", "GEMINI_API_KEY", "WISPR_API_KEY"]) delete process.env[k];
+const { health, stt, animalMap } = await import("../server/handlers.js");
+
+test("health works with no keys and says which features are off", async () => {
+  const r = await health();
+  assert.equal(r.status, 200);
+  assert.equal(r.json.ok, true);
+  assert.equal(r.json.stt, false);
+  assert.equal(r.json.llm, false);
+  assert.equal(r.json.wispr, false);
+});
+
+test("speech-to-text without a key answers 503 'key not set'", async () => {
+  const r = await stt({ body: Buffer.from([1, 2, 3]), mime: "audio/webm", lang: "hi-IN" });
+  assert.equal(r.status, 503);
+  assert.equal(r.json.error, "key not set");
+});
+
+test("animal helper without a key returns an empty map", async () => {
+  const r = await animalMap({ words: ["oontu"], lang: "kn" });
+  assert.equal(r.status, 200);
+  assert.deepEqual(r.json.map, {});
+});
+
+test("animal helper refuses long lists and long words (it only ever sees single words)", async () => {
+  assert.equal((await animalMap({ words: Array(25).fill("x") })).status, 400);
+  assert.equal((await animalMap({ words: ["x".repeat(30)] })).status, 400);
+  assert.equal((await animalMap({ words: "dog" })).status, 400);
+});
