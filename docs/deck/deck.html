@@ -3,356 +3,923 @@
 <head>
 <meta charset="utf-8" />
 <title>ShrutiSmriti: pitch deck</title>
-<link rel="preconnect" href="https://fonts.googleapis.com" />
-<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&amp;family=Noto+Sans+Devanagari:wght@400;700&amp;family=Space+Grotesk:wght@500;600;700&amp;family=JetBrains+Mono:wght@500&amp;display=swap" rel="stylesheet" />
+<!-- Source of the pitch deck. `node scripts/deck.mjs` inlines the <i data-i="IconName"> icons (lucide)
+     and prints docs/deck/ShrutiSmriti-deck.pdf. All text stays real text in the PDF. -->
 <style>
-  @page { size: 1280px 720px; margin: 0; }
-  :root {
-    --text:#eef0fb; --ink2:#bac0de; --ink3:#8890b4; --line:rgba(255,255,255,.11); --glass:rgba(255,255,255,.05);
-    --accent:#8fa6ff; --haldi:#ffb020; --ok:#3ddc97; --warn:#fbbf24; --alert:#fb7185;
-    --grad: linear-gradient(135deg, #9a7bff 0%, #5b8cff 52%, #2fd5f0 100%);
-  }
-  * { box-sizing: border-box; }
-  body { margin: 0; font-family: "Atkinson Hyperlegible", "Noto Sans Devanagari", "Noto Sans Kannada", system-ui, sans-serif; color: var(--text); background: #000; }
-  section {
-    width: 1280px; height: 720px; padding: 54px 72px 50px; page-break-after: always; position: relative; overflow: hidden; display: flex; flex-direction: column;
-    background:
-      radial-gradient(760px 520px at -4% -14%, rgba(154,123,255,.30), transparent 62%),
-      radial-gradient(680px 520px at 108% 8%, rgba(47,213,240,.16), transparent 60%),
-      radial-gradient(620px 420px at 55% 118%, rgba(255,176,32,.10), transparent 62%),
-      linear-gradient(160deg, #0c1030 0%, #070915 60%, #060814 100%);
-  }
-  section::before {
-    content: ""; position: absolute; inset: 0; pointer-events: none; opacity: .55;
-    background-image: linear-gradient(rgba(255,255,255,.03) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.03) 1px, transparent 1px);
-    background-size: 48px 48px;
-    -webkit-mask-image: radial-gradient(ellipse at 40% 20%, #000 20%, transparent 75%); mask-image: radial-gradient(ellipse at 40% 20%, #000 20%, transparent 75%);
-  }
-  section > * { position: relative; }
-  section::after { content: attr(data-n) "  ·  ShrutiSmriti"; position: absolute; right: 44px; bottom: 22px; color: var(--ink3); font-size: 13px; letter-spacing: .04em; }
-  section > .logo-sm { position: absolute; right: 44px; top: 36px; width: 40px; height: 40px; border-radius: 11px; box-shadow: 0 6px 24px rgba(91,140,255,.35); }
-  section p.kicker { font-family: "JetBrains Mono", monospace; font-size: 16px; letter-spacing: .16em; text-transform: uppercase; margin: 0 0 12px;
-    background: var(--grad); -webkit-background-clip: text; background-clip: text; color: transparent; align-self: flex-start; }
-  h1, h2, h3 { font-family: "Space Grotesk", "Atkinson Hyperlegible", sans-serif; font-weight: 600; }
-  h1 { font-size: 58px; line-height: 1.06; letter-spacing: -0.03em; margin: 0 0 18px; }
-  h2 { font-size: 37px; line-height: 1.14; letter-spacing: -0.02em; margin: 0 0 22px; max-width: 1060px; }
-  p, li { font-size: 21px; line-height: 1.45; }
-  p { margin: 0 0 12px; }
-  ul, ol { margin: 0; padding-left: 1.1em; }
-  li { margin-bottom: 8px; }
-  li::marker { color: var(--accent); }
-  b { color: #fff; }
-  .muted { color: var(--ink2); }
-  .small, .small li { font-size: 17px; }
-  .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; }
-  .cols3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
-  .card { background: var(--glass); border: 1px solid var(--line); border-radius: 18px; padding: 20px 22px; box-shadow: inset 0 1px 0 rgba(255,255,255,.06); }
-  .card h3 { margin: 0 0 8px; font-size: 22px; }
-  .card p, .card li { font-size: 17.5px; color: var(--ink2); }
-  .big { font-family: "Space Grotesk", sans-serif; font-size: 46px; font-weight: 700; line-height: 1; margin-bottom: 6px; letter-spacing: -0.03em;
-    background: var(--grad); -webkit-background-clip: text; background-clip: text; color: transparent; align-self: flex-start; }
-  table { border-collapse: separate; border-spacing: 0; width: 100%; background: var(--glass); border: 1px solid var(--line); border-radius: 14px; overflow: hidden; }
-  th, td { text-align: left; padding: 9px 12px; border-bottom: 1px solid rgba(255,255,255,.07); font-size: 16px; vertical-align: top; color: var(--ink2); }
-  td:first-child { color: var(--text); }
-  th { background: linear-gradient(135deg, rgba(154,123,255,.28), rgba(47,213,240,.16)); color: #fff; font-size: 14.5px; font-family: "Space Grotesk", sans-serif; }
-  tr:last-child td { border-bottom: 0; }
-  .flow { display: grid; grid-template-columns: repeat(9, 1fr); gap: 8px; margin: 10px 0 24px; }
-  .flow div { position: relative; background: var(--glass); border: 1px solid var(--line); border-radius: 12px; padding: 14px 10px 10px; font-size: 14.5px; min-height: 120px; color: var(--ink2); overflow: hidden; }
-  .flow div::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 4px; background: var(--grad); }
-  .flow b { display: block; font-size: 16px; margin-bottom: 4px; font-family: "Space Grotesk", sans-serif; }
-  .pill { display: inline-block; padding: 3px 12px; border-radius: 999px; font-size: 15px; font-weight: 700; }
-  .g { background: rgba(61,220,151,.14); color: var(--ok); } .a { background: rgba(251,191,36,.15); color: var(--warn); } .r { background: rgba(251,113,133,.16); color: var(--alert); }
-  section p.foot { margin-top: auto; color: var(--ink3); font-size: 13.5px; line-height: 1.4; padding-right: 170px; }
-  .title { justify-content: center; }
-  .title h1 { font-size: 70px; max-width: 800px; }
-  .title .mark { position: absolute; right: 76px; top: 50%; transform: translateY(-50%); width: 320px; height: 320px; }
-  .title .mark img { width: 100%; height: 100%; border-radius: 76px; box-shadow: 0 40px 120px rgba(91,140,255,.45); }
-  .title .lede { font-size: 23px; max-width: 760px; color: var(--ink2); }
-  .title .team { margin-top: 24px; color: var(--ink3); font-size: 18px; max-width: 760px; }
-  .title .badge { display: inline-block; margin-top: 4px; padding: 6px 14px; border-radius: 999px; border: 1px solid var(--line); background: var(--glass); font-size: 15px; color: var(--ink2); }
-  .dense p, .dense li { font-size: 18.5px; }
-  .dense h2 { font-size: 32px; margin-bottom: 16px; }
-  .dense .big { font-size: 36px; }
-  .dense .card { padding: 14px 18px; }
-  .dense .card p { font-size: 15px; margin: 0; }
-  .dense .small, .dense .small li { font-size: 15.5px; }
+@import url("../../node_modules/@fontsource/atkinson-hyperlegible/400.css");
+@import url("../../node_modules/@fontsource/atkinson-hyperlegible/700.css");
+@import url("../../node_modules/@fontsource/noto-sans-devanagari/400.css");
+@import url("../../node_modules/@fontsource/noto-sans-devanagari/700.css");
+@import url("../../node_modules/@fontsource/noto-sans-kannada/400.css");
+@import url("../../node_modules/@fontsource/noto-sans-tamil/400.css");
+@import url("../../node_modules/@fontsource/noto-sans-telugu/400.css");
+@import url("../../node_modules/@fontsource/noto-sans-bengali/400.css");
+@import url("../../node_modules/@fontsource/noto-sans-malayalam/400.css");
+@import url("../../node_modules/@fontsource/noto-sans-gujarati/400.css");
+@import url("../../node_modules/@fontsource/noto-sans-gurmukhi/400.css");
+@import url("../../node_modules/@fontsource/noto-sans-oriya/400.css");
+@import url("../../node_modules/@fontsource/noto-nastaliq-urdu/400.css");
+@import url("../../node_modules/@fontsource-variable/space-grotesk/index.css");
+@import url("../../node_modules/@fontsource-variable/jetbrains-mono/index.css");
+@page { size: 1280px 720px; margin: 0; }
+:root {
+  --text:#eef0fb; --ink2:#bac0de; --ink3:#8890b4; --line:rgba(255,255,255,.11); --glass:rgba(255,255,255,.05); --glass2:rgba(255,255,255,.08);
+  --v:#9a7bff; --b:#5b8cff; --c:#2fd5f0; --h:#ffb020; --ok:#3ddc97; --warn:#fbbf24; --alert:#fb7185;
+  --grad: linear-gradient(135deg, #9a7bff 0%, #5b8cff 52%, #2fd5f0 100%);
+  --disp: "Space Grotesk Variable", "Atkinson Hyperlegible", sans-serif;
+  --mono: "JetBrains Mono Variable", ui-monospace, monospace;
+}
+* { box-sizing: border-box; }
+body { margin: 0; font-family: "Atkinson Hyperlegible", "Noto Sans Devanagari", "Noto Sans Kannada", "Noto Sans Tamil", "Noto Sans Telugu", "Noto Sans Bengali", "Noto Sans Malayalam", "Noto Sans Gujarati", "Noto Sans Gurmukhi", "Noto Sans Oriya", "Noto Nastaliq Urdu", system-ui, sans-serif; color: var(--text); background: #000; }
+section {
+  width: 1280px; height: 720px; padding: 48px 72px 44px; page-break-after: always; position: relative; overflow: hidden; display: flex; flex-direction: column;
+  background:
+    radial-gradient(760px 520px at -4% -14%, rgba(154,123,255,.30), transparent 62%),
+    radial-gradient(680px 520px at 108% 8%, rgba(47,213,240,.15), transparent 60%),
+    radial-gradient(620px 420px at 55% 118%, rgba(255,176,32,.10), transparent 62%),
+    linear-gradient(160deg, #0c1030 0%, #070915 60%, #060814 100%);
+}
+section::before {
+  content: ""; position: absolute; inset: 0; pointer-events: none; opacity: .55;
+  background-image: linear-gradient(rgba(255,255,255,.03) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.03) 1px, transparent 1px);
+  background-size: 48px 48px;
+  -webkit-mask-image: radial-gradient(ellipse at 40% 20%, #000 20%, transparent 75%); mask-image: radial-gradient(ellipse at 40% 20%, #000 20%, transparent 75%);
+}
+section > * { position: relative; }
+section::after { content: attr(data-n) "  ·  ShrutiSmriti"; position: absolute; right: 44px; bottom: 20px; color: var(--ink3); font-size: 12.5px; letter-spacing: .04em; }
+section > .logo-sm { position: absolute; right: 44px; top: 34px; width: 40px; height: 40px; border-radius: 11px; box-shadow: 0 6px 24px rgba(91,140,255,.35); }
+
+/* type */
+.k { font-family: var(--mono); font-size: 14px; letter-spacing: .16em; text-transform: uppercase; margin: 0 0 10px; align-self: flex-start;
+  background: var(--grad); -webkit-background-clip: text; background-clip: text; color: transparent; }
+h1, h2, h3, h4 { font-family: var(--disp); font-weight: 600; margin: 0; }
+h2 { font-size: 35px; line-height: 1.12; letter-spacing: -.022em; max-width: 1040px; margin-bottom: 8px; }
+.sub { font-size: 18.5px; color: var(--ink2); margin: 0 0 20px; max-width: 1000px; line-height: 1.4; }
+h3 { font-size: 18.5px; letter-spacing: -.01em; line-height: 1.2; }
+p { margin: 0; }
+b, strong { color: #fff; }
+.muted { color: var(--ink2); } .dim { color: var(--ink3); }
+.mono { font-family: var(--mono); }
+.lbl { font-family: var(--mono); font-size: 11.5px; letter-spacing: .12em; text-transform: uppercase; color: var(--ink3); }
+.foot { margin-top: auto; color: var(--ink3); font-size: 12.5px; line-height: 1.4; padding-right: 170px; }
+.num { font-family: var(--disp); font-weight: 700; letter-spacing: -.03em; line-height: 1; display: inline-block;
+  background: var(--grad); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.n52 { font-size: 52px; } .n40 { font-size: 40px; } .n32 { font-size: 32px; } .n26 { font-size: 26px; } .n22 { font-size: 22px; }
+
+/* icons */
+.lc { width: 22px; height: 22px; flex: none; }
+.ico { width: 42px; height: 42px; border-radius: 13px; display: grid; place-items: center; flex: none; background: rgba(143,166,255,.15); color: #b6c4ff; }
+.ico.sm { width: 32px; height: 32px; border-radius: 10px; } .ico.sm .lc { width: 17px; height: 17px; }
+.ico.lg { width: 52px; height: 52px; border-radius: 16px; } .ico.lg .lc { width: 27px; height: 27px; }
+.cv { background: rgba(154,123,255,.17); color: #cdbfff; } .cc { background: rgba(47,213,240,.13); color: #86e8f7; } .ch { background: rgba(255,176,32,.15); color: #ffcb63; }
+.cg { background: rgba(61,220,151,.13); color: #6ae6b0; } .ca { background: rgba(251,191,36,.14); color: #fcd462; } .cr { background: rgba(251,113,133,.15); color: #fd9aaa; }
+
+/* boxes */
+.box { position: relative; background: var(--glass); border: 1px solid var(--line); border-radius: 18px; padding: 16px 18px; box-shadow: inset 0 1px 0 rgba(255,255,255,.06); }
+.box.top::before { content: ""; position: absolute; left: 18px; right: 18px; top: -1px; height: 3px; border-radius: 0 0 3px 3px; background: var(--grad); }
+.box.gb { border-color: transparent; background: linear-gradient(160deg, rgba(154,123,255,.14), rgba(47,213,240,.05)); }
+.box.gb::after { content: ""; position: absolute; inset: -1px; border-radius: inherit; padding: 1.5px; background: var(--grad); pointer-events: none;
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask-composite: exclude; }
+.box.alert { background: linear-gradient(160deg, rgba(251,113,133,.17), rgba(251,113,133,.04)); border-color: rgba(251,113,133,.45); }
+.box.haldi { background: linear-gradient(160deg, rgba(255,176,32,.15), rgba(255,176,32,.03)); border-color: rgba(255,176,32,.42); }
+.box.good { background: linear-gradient(160deg, rgba(61,220,151,.14), rgba(61,220,151,.03)); border-color: rgba(61,220,151,.4); }
+.box p, .box li { font-size: 15.5px; line-height: 1.42; color: var(--ink2); }
+.hd { display: flex; align-items: center; gap: 12px; margin-bottom: 8px; }
+.chip { display: inline-flex; align-items: center; gap: 7px; padding: 5px 12px; border-radius: 999px; background: var(--glass2); border: 1px solid var(--line); font-size: 14px; color: var(--ink2); white-space: nowrap; line-height: 1.25; }
+.chip .lc { width: 15px; height: 15px; }
+.chip.g { color: var(--ok); background: rgba(61,220,151,.12); border-color: transparent; }
+.chip.a { color: var(--warn); background: rgba(251,191,36,.13); border-color: transparent; }
+.chip.r { color: var(--alert); background: rgba(251,113,133,.14); border-color: transparent; }
+.chip.h { color: #ffcb63; background: rgba(255,176,32,.13); border-color: transparent; }
+.chip.v { color: #cdbfff; background: rgba(154,123,255,.15); border-color: transparent; }
+.chip.c { color: #86e8f7; background: rgba(47,213,240,.12); border-color: transparent; }
+.chip.solid { background: var(--grad); color: #fff; border-color: transparent; font-weight: 700; }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; }
+
+/* layout */
+.g2 { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+.g3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+.g4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+.row { display: flex; gap: 14px; align-items: center; }
+.col { display: flex; flex-direction: column; gap: 12px; }
+.grow { flex: 1; min-width: 0; }
+.down { display: grid; place-items: center; color: #7f92ff; height: 26px; }
+.down .lc { width: 20px; height: 20px; }
+.right { display: grid; place-items: center; color: #7f92ff; }
+ul.ticks { list-style: none; padding: 0; margin: 0; display: grid; gap: 9px; }
+ul.ticks li { display: flex; gap: 10px; align-items: flex-start; font-size: 15.5px; color: var(--ink2); line-height: 1.38; }
+ul.ticks li .lc { width: 18px; height: 18px; color: #8fa6ff; margin-top: 2px; }
+
+/* title */
+.title { justify-content: center; }
+.title h1 { font-size: 66px; line-height: 1.04; letter-spacing: -.035em; max-width: 790px; margin-bottom: 18px; }
+.title .mark { position: absolute; right: 80px; top: 50%; transform: translateY(-52%); width: 310px; height: 310px; }
+.title .mark img { width: 100%; height: 100%; border-radius: 74px; box-shadow: 0 40px 120px rgba(91,140,255,.45); }
+.title .lede { font-size: 21px; max-width: 740px; color: var(--ink2); line-height: 1.45; margin-bottom: 22px; }
+.title .team { color: var(--ink3); font-size: 16px; margin-top: 22px; }
+
+/* problem pathway */
+.path .box { display: flex; gap: 14px; align-items: flex-start; padding: 14px 16px; }
+.path .box .lbl { display: block; margin-bottom: 3px; }
+.path .box p { font-size: 16px; }
+.stat { display: flex; flex-direction: column; gap: 6px; padding: 16px 18px; }
+.stat p { font-size: 14.5px; }
+
+/* journey */
+.journey { position: relative; display: grid; grid-template-columns: repeat(9, 1fr); gap: 6px; margin: 4px 0 20px; }
+.journey::before { content: ""; position: absolute; left: 5.6%; right: 5.6%; top: 29px; height: 3px; background: var(--grad); opacity: .75; border-radius: 3px; }
+.jn { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 6px; }
+.jn .dot { position: relative; width: 60px; height: 60px; border-radius: 50%; display: grid; place-items: center; background: #11163a; border: 1.5px solid rgba(143,166,255,.5); color: #cbd5ff; box-shadow: 0 0 0 6px #0b0e27; }
+.jn .dot .lc { width: 25px; height: 25px; }
+.jn .dot em { position: absolute; top: -5px; right: -7px; width: 22px; height: 22px; border-radius: 50%; background: var(--h); color: #191308; font: 700 12px/22px var(--disp); font-style: normal; text-align: center; }
+.jn b { font-family: var(--disp); font-size: 15px; line-height: 1.15; }
+.jn span { font-size: 12.5px; color: var(--ink3); line-height: 1.3; }
+.jn.hl .dot { background: linear-gradient(160deg, #2a2f7a, #12305e); border-color: #7f92ff; }
+
+/* routes and timeline */
+.route { display: grid; grid-template-columns: auto 1fr auto; gap: 12px; align-items: center; padding: 10px 14px; }
+.route h3 { font-size: 16px; }
+.route p { font-size: 13.5px; }
+.tl { position: relative; display: grid; gap: 12px; padding-left: 26px; }
+.tl::before { content: ""; position: absolute; left: 9px; top: 10px; bottom: 10px; width: 3px; border-radius: 3px; background: var(--grad); }
+.tl .t { position: relative; }
+.tl .t::before { content: ""; position: absolute; left: -24px; top: 6px; width: 15px; height: 15px; border-radius: 50%; background: #0b0e27; border: 3px solid #8fa6ff; }
+.tl .t.now::before { border-color: var(--h); background: var(--h); }
+.tl .t b { font-family: var(--disp); font-size: 16px; }
+.tl .t p { font-size: 14px; color: var(--ink2); }
+
+/* voice diagram */
+.modes { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.mode { display: flex; gap: 10px; align-items: flex-start; padding: 11px 12px; }
+.mode h3 { font-size: 15.5px; }
+.mode p { font-size: 13px !important; line-height: 1.35 !important; }
+.pillnode { display: flex; align-items: center; justify-content: center; gap: 10px; padding: 10px 16px; border-radius: 14px; font-family: var(--disp); font-weight: 600; font-size: 16px; }
+
+/* params */
+.param { display: grid; grid-template-columns: 150px 1fr; gap: 10px; padding: 8px 0; border-bottom: 1px solid rgba(255,255,255,.07); font-size: 15px; }
+.param:last-child { border-bottom: 0; }
+.param .lbl { padding-top: 3px; }
+.param span { color: var(--ink2); }
+
+/* band cards */
+.band { padding: 14px 16px; }
+.band h3 { font-size: 16px; margin-bottom: 10px; }
+.meter { margin-top: 8px; }
+.meter .bar { height: 8px; border-radius: 99px; background: rgba(255,255,255,.07); overflow: hidden; margin-top: 5px; }
+.meter .bar i { display: block; height: 100%; border-radius: inherit; background: var(--grad); }
+.meter .lab { display: flex; justify-content: space-between; font-size: 13px; color: var(--ink2); }
+.meter .lab b { font-family: var(--disp); }
+
+/* cards */
+.card h3 { margin: 10px 0 5px; }
+.card p { font-size: 14.5px !important; }
+.metric { display: flex; flex-direction: column; gap: 4px; }
+.metric .m { font-size: 13px; color: var(--ink3); }
+
+/* market */
+.pbar { display: grid; grid-template-columns: 220px 1fr; gap: 12px; align-items: center; margin-bottom: 10px; font-size: 14.5px; color: var(--ink2); }
+.pbar .b { height: 26px; border-radius: 8px; background: rgba(255,255,255,.08); position: relative; display: flex; align-items: center; }
+.pbar .b i { position: absolute; left: 0; top: 0; bottom: 0; border-radius: 8px; background: rgba(143,166,255,.35); }
+.pbar .b span { position: relative; padding-left: 10px; font-family: var(--disp); font-weight: 700; color: #fff; font-size: 14px; }
+.pbar.us .b i { background: var(--grad); }
+
+/* gtm */
+.phases { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0; }
+.phase { position: relative; padding: 14px 26px 14px 18px; background: var(--glass); border: 1px solid var(--line); margin-right: -1px;
+  clip-path: polygon(0 0, calc(100% - 18px) 0, 100% 50%, calc(100% - 18px) 100%, 0 100%, 18px 50%); }
+.phase:first-child { clip-path: polygon(0 0, calc(100% - 18px) 0, 100% 50%, calc(100% - 18px) 100%, 0 100%); border-radius: 16px 0 0 16px; }
+.phase.on { background: linear-gradient(135deg, rgba(154,123,255,.30), rgba(91,140,255,.18)); }
+.phase .lbl { display: block; margin-bottom: 4px; padding-left: 14px; }
+.phase h3 { font-size: 16px; padding-left: 14px; }
+.phase p { font-size: 13px; color: var(--ink2); padding-left: 14px; margin-top: 4px; line-height: 1.35; }
+.phase:first-child .lbl, .phase:first-child h3, .phase:first-child p { padding-left: 0; }
+
+/* deps */
+.dep { display: grid; grid-template-columns: 210px 1fr 230px 1.25fr; gap: 16px; align-items: center; padding: 11px 16px; }
+.dep + .dep { margin-top: 8px; }
+.dep p { font-size: 13.5px !important; line-height: 1.35 !important; }
+.risk { display: inline-flex; gap: 3px; margin-right: 6px; vertical-align: -1px; }
+.risk i { width: 7px; height: 12px; border-radius: 2px; background: rgba(255,255,255,.15); }
+.risk.l i:nth-child(1) { background: var(--ok); }
+.risk.m i:nth-child(-n+2) { background: var(--warn); }
+
+/* dot matrix */
+.dots { display: grid; grid-template-columns: repeat(20, 1fr); gap: 6px; }
+.dots i { aspect-ratio: 1; border-radius: 50%; background: rgba(255,255,255,.12); }
+.dots i.tp { background: var(--alert); box-shadow: 0 0 10px rgba(251,113,133,.6); }
+.dots i.fn { background: transparent; border: 2px solid var(--alert); }
+.dots i.fp { background: var(--warn); }
+.legend { display: flex; flex-wrap: wrap; gap: 14px; font-size: 13.5px; color: var(--ink2); margin-top: 12px; }
+.legend span { display: inline-flex; gap: 7px; align-items: center; }
+.legend i { width: 12px; height: 12px; border-radius: 50%; display: inline-block; }
+
+/* study */
+.stack { display: flex; height: 46px; border-radius: 12px; overflow: hidden; margin: 10px 0 8px; }
+.stack div { display: grid; place-items: center; font-family: var(--disp); font-weight: 700; font-size: 15px; color: #fff; }
+.kpi { display: flex; gap: 14px; align-items: center; padding: 12px 16px; }
+.kpi .num { min-width: 112px; }
+.kpi p { font-size: 14.5px !important; }
+
+/* roadmap */
+.road { position: relative; display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; padding-top: 30px; }
+.road::before { content: ""; position: absolute; left: 0; right: 0; top: 9px; height: 3px; border-radius: 3px; background: var(--grad); }
+.road .box::before { content: ""; position: absolute; left: 22px; top: -29px; width: 15px; height: 15px; border-radius: 50%; background: #0b0e27; border: 3px solid #8fa6ff; }
+.road .box:first-child::before { background: var(--h); border-color: var(--h); }
+
+.dep .chip { white-space: normal; line-height: 1.3; }
+.legend .risk i { width: 7px; height: 12px; border-radius: 2px; display: inline-block; }
+.legend .risk.l i:nth-child(1) { background: var(--ok); }
+.legend .risk.m i:nth-child(-n+2) { background: var(--warn); }
+.legend .risk i { background: rgba(255,255,255,.15); }
+.minis { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-top: 16px; }
+.mini { display: flex; align-items: center; gap: 14px; padding: 14px 18px; }
+.mini p { font-size: 14.5px !important; }
+.mini .num { white-space: nowrap; }
+.flowstrip { display: flex; align-items: center; gap: 8px; flex-wrap: nowrap; }
+.flowstrip .chip { font-size: 13.5px; }
+.flowstrip .lc.arrow { width: 16px; height: 16px; color: #7f92ff; }
+.script { font-size: 14.5px; padding: 4px 11px; }
+
+/* sources */
+.src { columns: 2; column-gap: 40px; font-size: 13.5px; color: var(--ink2); }
+.src h4 { font-size: 14px; color: #fff; margin: 0 0 6px; break-after: avoid; display: flex; gap: 8px; align-items: center; }
+.src h4 .lc { width: 16px; height: 16px; color: #8fa6ff; }
+.src ul { list-style: none; padding: 0; margin: 0 0 16px; break-inside: avoid; }
+.src li { margin: 0 0 4px; line-height: 1.35; }
+.src li span { color: var(--ink3); }
 </style>
 </head>
 <body>
 
+<!-- 1 -->
 <section class="title" data-n="1">
   <div class="mark"><img src="../../public/icon.svg" alt="ShrutiSmriti logo: a rangoli of 24 dots for the hearing rounds, 10 for the words, and a turmeric bindu" /></div>
-  <p class="kicker">श्रुति स्मृति · ShrutiSmriti</p>
+  <p class="k">श्रुति स्मृति · ShrutiSmriti</p>
   <h1>A hearing and memory check that needs no reading.</h1>
-  <p class="lede">WHO's healthy-ageing check, run entirely by voice in the elder's own language, with a deeper hearing and memory module. It ends by sending each person to the help they are entitled to.</p>
-  <p class="team">Team Dhwani · India Runs on Voice (Scaler × Wispr Flow) · Healthcare access · Built by voice with Wispr Flow</p>
-  <p><span class="badge">An awareness and referral check, not a diagnosis.</span></p>
+  <p class="lede">WHO's healthy-ageing check, run <b>entirely by voice</b> in the elder's own language, with a deeper hearing and memory module. It ends by sending each person to the <b>help they are entitled to</b>.</p>
+  <div class="chips">
+    <span class="chip v"><i data-i="Languages"></i>22 Indian languages + English</span>
+    <span class="chip c"><i data-i="Timer"></i>About 8 minutes</span>
+    <span class="chip h"><i data-i="Mic"></i>Built on Wispr Flow</span>
+    <span class="chip g"><i data-i="Lock"></i>Results stay on the phone</span>
+  </div>
+  <p class="team">Team Dhwani · India Runs on Voice (Scaler × Wispr Flow) · Healthcare access · An awareness and referral check, not a diagnosis.</p>
 </section>
 
-<section class="dense" data-n="2">
+<!-- 2 -->
+<section data-n="2">
   <img class="logo-sm" src="../../public/icon.svg" alt="" />
-  <p class="kicker">The problem</p>
+  <p class="k">The problem</p>
   <h2>The first memory check in a village is a yes/no question. The second needs reading and writing.</h2>
-  <div class="cols">
-    <div>
-      <ul>
-        <li>At an Ayushman Arogya Mandir, the ASHA asks one CBAC question: "Do you forget names or your own address?"</li>
-        <li>If yes, the Medical Officer gives the MMSE, which asks the person to read a sentence, write one, copy a drawing and subtract sevens.</li>
-        <li><b>56.5%</b> of Indians over 60 never went to school (72.7% of elderly women). The test fails them before their memory does.</li>
-        <li>India has about <b>2,500 neurologists</b> for 140 crore people.</li>
-      </ul>
+  <div class="g2" style="grid-template-columns: 1.05fr 1fr; gap: 26px; margin-top: 14px;">
+    <div class="col path" style="gap: 0;">
+      <div class="box"><span class="ico cv"><i data-i="ClipboardList"></i></span><div><span class="lbl">Step 1 · ASHA, CBAC form</span><p><b>One question:</b> "Do you forget names or your own address?"</p></div></div>
+      <div class="down"><i data-i="ArrowDown"></i></div>
+      <div class="box"><span class="ico cc"><i data-i="PenLine"></i></span><div><span class="lbl">Step 2 · Medical Officer, MMSE</span><p>Read a sentence. Write one. Copy a drawing. Subtract sevens.</p></div></div>
+      <div class="down"><i data-i="ArrowDown"></i></div>
+      <div class="box alert"><span class="ico cr"><i data-i="CircleX"></i></span><div><span class="lbl" style="color:#fd9aaa">Where it breaks</span><p><b>56.5%</b> of Indians over 60 never went to school (<b>72.7%</b> of elderly women). The test fails them <b>before their memory does.</b></p></div></div>
     </div>
-    <div class="cols" style="grid-template-columns:1fr 1fr; gap:16px;">
-      <div class="card"><div class="big">88 lakh</div><p>Indians over 60 live with dementia (7.4%, LASI-DAD). Most are never diagnosed.</p></div>
-      <div class="card"><div class="big">4.3%</div><p>of elders with hearing loss use a hearing aid (LASI). Hearing loss is one of the largest changeable dementia risks (Lancet 2024).</p></div>
-      <div class="card"><div class="big">~1 in 5</div><p>dementia cases in a large NIMHANS series had a treatable contributor.</p></div>
-      <div class="card"><div class="big">42%</div><p>of adults in a rural Karnataka cohort (CBR-IISc SANSCOG) had low vitamin B12, a treatable cause of memory problems.</p></div>
+    <div class="col" style="gap: 12px;">
+      <div class="g2" style="gap: 12px;">
+        <div class="box stat top"><span class="num n40">88 lakh</span><p>Indians over 60 live with dementia (7.4%). Most are <b>never diagnosed</b>.</p></div>
+        <div class="box stat top"><span class="num n40">4.3%</span><p>of elders with hearing loss use a hearing aid. Hearing loss is a top <b>changeable</b> dementia risk.</p></div>
+        <div class="box stat top"><span class="num n40">~1 in 5</span><p>dementia cases in a NIMHANS series had a <b>treatable</b> contributor.</p></div>
+        <div class="box stat top"><span class="num n40">42%</span><p>of adults in a rural Karnataka cohort had low <b>vitamin B12</b>.</p></div>
+      </div>
+      <div class="box row" style="padding: 12px 16px;"><span class="ico sm ch"><i data-i="Stethoscope"></i></span><p style="font-size:15.5px"><b>~2,500 neurologists</b> for 140 crore people.</p></div>
     </div>
   </div>
-  <p class="foot">Sources: LASI Wave 1 factsheet; LASI-DAD (Lee 2023); MoHFW MNS training manual for Medical Officers; Lancet Commission 2024; TREATDEM (NIMHANS); SANSCOG.</p>
+  <p class="foot">Sources: LASI Wave 1 factsheet; LASI-DAD (Lee 2023); MoHFW MNS training manual for Medical Officers; Lancet Commission 2024; TREATDEM (NIMHANS); SANSCOG (CBR-IISc).</p>
 </section>
 
+<!-- 3 -->
 <section data-n="3">
   <img class="logo-sm" src="../../public/icon.svg" alt="" />
-  <p class="kicker">Who it is for</p>
-  <h2>Elders who cannot read, the families who notice, and the ASHAs who are asked to screen them.</h2>
-  <div class="cols3">
-    <div class="card"><h3>Elders over 60</h3><p>About 15 crore people (14.9 crore in 2022), 23 crore by 2036. More than half never went to school. They speak more than 22 languages and mix them freely.</p></div>
-    <div class="card"><h3>ASHAs and Medical Officers</h3><p>10.4 lakh ASHAs and 1.86 lakh Ayushman Arogya Mandirs. Elderly care is already one of the 12 required service packages.</p></div>
-    <div class="card"><h3>Families</h3><p>Children who moved to cities watch a parent forget for years and call it old age. Family mode lets them run the check from far away.</p></div>
+  <p class="k">Who it is for</p>
+  <h2>Elders who cannot read, the families who notice, and the ASHAs asked to screen them.</h2>
+  <div class="g3" style="margin-top: 18px;">
+    <div class="box top card" style="padding: 20px;">
+      <span class="ico lg cv"><i data-i="Users"></i></span>
+      <h3>Elders over 60</h3>
+      <span class="num n40" style="margin: 6px 0 8px;">15 crore</span>
+      <ul class="ticks">
+        <li><i data-i="TrendingUp"></i><span>14.9 crore in 2022, <b>23 crore by 2036</b>.</span></li>
+        <li><i data-i="BookX"></i><span>More than half never went to school.</span></li>
+        <li><i data-i="Languages"></i><span>They speak 22+ languages and mix them freely.</span></li>
+      </ul>
+    </div>
+    <div class="box top card" style="padding: 20px;">
+      <span class="ico lg cc"><i data-i="HeartHandshake"></i></span>
+      <h3>ASHAs and Medical Officers</h3>
+      <span class="num n40" style="margin: 6px 0 8px;">10.4 lakh</span>
+      <ul class="ticks">
+        <li><i data-i="Building2"></i><span><b>1.86 lakh</b> Ayushman Arogya Mandirs.</span></li>
+        <li><i data-i="ListChecks"></i><span>Elderly care is already one of the <b>12 required service packages</b>.</span></li>
+        <li><i data-i="Smartphone"></i><span>One phone and earphones are enough.</span></li>
+      </ul>
+    </div>
+    <div class="box top card" style="padding: 20px;">
+      <span class="ico lg ch"><i data-i="Send"></i></span>
+      <h3>Families far away</h3>
+      <span class="num n40" style="margin: 6px 0 8px;">1 link</span>
+      <ul class="ticks">
+        <li><i data-i="Eye"></i><span>Children in cities watch a parent forget for years and call it old age.</span></li>
+        <li><i data-i="MessageCircle"></i><span>Family mode: send the check on WhatsApp; the result comes back as a link.</span></li>
+      </ul>
+    </div>
   </div>
-  <p style="margin-top:28px;">Where: villages, small towns and city slums. Pilot planned in Bengaluru urban and rural Karnataka, in Kannada and Hindi.</p>
+  <div class="box row" style="margin-top: 16px; padding: 12px 16px; gap: 10px;">
+    <span class="ico sm cg"><i data-i="MapPin"></i></span>
+    <p style="font-size: 15.5px;"><b>Where:</b> villages, small towns and city slums.</p>
+    <span class="chip g" style="margin-left: auto;"><i data-i="FlaskConical"></i>Pilot: Bengaluru urban and rural Karnataka · Kannada and Hindi</span>
+  </div>
   <p class="foot">Sources: UNFPA India Ageing Report 2023; MoHFW AAM dashboard (Jul 2026); NHM ASHA factsheet.</p>
 </section>
 
+<!-- 4 -->
 <section data-n="4">
   <img class="logo-sm" src="../../public/icon.svg" alt="" />
-  <p class="kicker">The product</p>
+  <p class="k">The product</p>
   <h2>An 8-minute check the elder takes only by listening and speaking.</h2>
-  <div class="flow">
-    <div><b>Consent</b>Says yes or no.</div>
-    <div><b>Hearing</b>3 digits in noise, 24 adaptive rounds.</div>
-    <div><b>Ten words</b>Hear and repeat, 3 trials (10/66 list).</div>
-    <div><b>Animals</b>60 seconds, any language, merged.</div>
-    <div><b>Day, place</b>ICOPE orientation.</div>
-    <div><b>Recall</b>The ten words again.</div>
-    <div><b>Questions</b>Eating, eyes, hearing, PHQ-2, GDS-5.</div>
-    <div><b>Chair rise</b>5 times, timed.</div>
-    <div><b>Family</b>6 CSI-D questions.</div>
+  <p class="sub">Nine spoken steps. Every one has a tap fallback, and progress survives a reload.</p>
+  <div class="journey">
+    <div class="jn"><div class="dot"><i data-i="ShieldCheck"></i><em>1</em></div><b>Consent</b><span>Says yes or no</span></div>
+    <div class="jn hl"><div class="dot"><i data-i="Ear"></i><em>2</em></div><b>Hearing</b><span>3 digits in noise, 24 rounds</span></div>
+    <div class="jn"><div class="dot"><i data-i="MessageSquareText"></i><em>3</em></div><b>Ten words</b><span>Hear, repeat ×3 (10/66)</span></div>
+    <div class="jn"><div class="dot"><i data-i="PawPrint"></i><em>4</em></div><b>Animals</b><span>60 s, any language</span></div>
+    <div class="jn"><div class="dot"><i data-i="CalendarDays"></i><em>5</em></div><b>Day, place</b><span>ICOPE orientation</span></div>
+    <div class="jn"><div class="dot"><i data-i="Brain"></i><em>6</em></div><b>Recall</b><span>The ten words again</span></div>
+    <div class="jn"><div class="dot"><i data-i="HeartPulse"></i><em>7</em></div><b>Questions</b><span>Eat, see, PHQ-2, GDS-5</span></div>
+    <div class="jn"><div class="dot"><i data-i="Armchair"></i><em>8</em></div><b>Chair rise</b><span>5 times, timed</span></div>
+    <div class="jn"><div class="dot"><i data-i="Users"></i><em>9</em></div><b>Family</b><span>6 CSI-D questions</span></div>
   </div>
-  <div class="cols">
-    <div>
-      <p><b>Out comes:</b></p>
-      <ul class="small">
-        <li><span class="pill g">green</span> <span class="pill a">amber</span> <span class="pill r">red</span>, spoken in their language, never with the word "dementia".</li>
-        <li>A WHO ICOPE card for six domains: memory, hearing, mood, moving, eating, seeing.</li>
-        <li>A doctor's note: scores, method, and "rule out first: B12, thyroid, depression, hearing, medicines".</li>
-      </ul>
+  <div class="g3">
+    <div class="box">
+      <div class="hd"><span class="ico cv"><i data-i="Volume2"></i></span><h3>Result, spoken aloud</h3></div>
+      <div class="chips" style="margin: 4px 0 8px;"><span class="chip g">Green</span><span class="chip a">Amber</span><span class="chip r">Red</span></div>
+      <p>In their own language. <b>Never</b> the word "dementia".</p>
     </div>
-    <div>
-      <p><b>Then it routes them to help:</b></p>
-      <ul class="small">
-        <li>A free hearing aid (Rashtriya Vayoshri Yojana), with an eligibility check by voice.</li>
-        <li>The Ayushman Vay Vandana card (70+), the NPHCE geriatric clinic, Tele-MANAS 14416 and Elderline 14567.</li>
-        <li>An ASHA follow-up plan: 7- and 30-day follow-ups and a 6-month recheck with an alternate word list, with calendar reminders that carry no health details.</li>
-      </ul>
+    <div class="box">
+      <div class="hd"><span class="ico cc"><i data-i="LayoutGrid"></i></span><h3>WHO ICOPE card</h3></div>
+      <div class="chips" style="gap: 6px;"><span class="chip">Memory</span><span class="chip">Hearing</span><span class="chip">Mood</span><span class="chip">Moving</span><span class="chip">Eating</span><span class="chip">Seeing</span></div>
     </div>
+    <div class="box">
+      <div class="hd"><span class="ico ch"><i data-i="FileText"></i></span><h3>Doctor's note</h3></div>
+      <p>Scores and method, then <b>rule out first:</b> B12 · thyroid · depression · hearing · medicines.</p>
+    </div>
+  </div>
+  <div class="minis">
+    <div class="box mini"><span class="num n32">9</span><p>spoken steps, one layout an ASHA learns once</p></div>
+    <div class="box mini"><span class="num n32">~8 min</span><p>for the whole check, by voice alone</p></div>
+    <div class="box mini"><span class="num n32">4</span><p>ways to answer: Flow, phone, Sarvam, tap</p></div>
+    <div class="box mini"><span class="num n32">23</span><p>languages: 22 official, and English</p></div>
   </div>
 </section>
 
+<!-- 5 -->
 <section data-n="5">
   <img class="logo-sm" src="../../public/icon.svg" alt="" />
-  <p class="kicker">Why voice comes first</p>
+  <p class="k">Closing the loop</p>
+  <h2>A result only helps if it leads to care, so every check ends in a route and a follow-up.</h2>
+  <div class="g2" style="grid-template-columns: 1.35fr 1fr; gap: 24px; margin-top: 14px;">
+    <div class="col" style="gap: 8px;">
+      <span class="lbl">Entitlement router: only the help this person can get</span>
+      <div class="box route"><span class="ico sm cv"><i data-i="Ear"></i></span><div><h3>Free hearing aid · Rashtriya Vayoshri Yojana</h3><p class="dim">ALIMCO camp, Aadhaar + income proof. Eligibility asked by voice.</p></div><span class="chip">refer · 60+ · ≤ ₹15k/month</span></div>
+      <div class="box route"><span class="ico sm cc"><i data-i="Hospital"></i></span><div><h3>NPHCE geriatric clinic</h3><p class="dim">Show the note. Ask for B12 and TSH.</p></div><span class="chip">memory amber or red</span></div>
+      <div class="box route"><span class="ico sm cr"><i data-i="Phone"></i></span><div><h3>Tele-MANAS 14416</h3><p class="dim">Free, 24 hours, 20 languages.</p></div><span class="chip">low mood</span></div>
+      <div class="box route"><span class="ico sm cg"><i data-i="CreditCard"></i></span><div><h3>Ayushman Vay Vandana card</h3><p class="dim">Hospital cover up to ₹5 lakh a year.</p></div><span class="chip">age 70+</span></div>
+      <div class="box route"><span class="ico sm ch"><i data-i="PhoneCall"></i></span><div><h3>Elderline 14567</h3><p class="dim">Guidance and support for older people.</p></div><span class="chip">age 60+</span></div>
+    </div>
+    <div class="box gb" style="padding: 20px 22px;">
+      <div class="hd"><span class="ico ch"><i data-i="CalendarClock"></i></span><h3>The ASHA's follow-up plan</h3></div>
+      <div class="tl" style="margin-top: 8px;">
+        <div class="t now"><b>Day 0 · the check</b><p>Result, note and routes on the phone.</p></div>
+        <div class="t"><b>Day 7</b><p>Amber, red or any referral: did they go?</p></div>
+        <div class="t"><b>Day 30</b><p>Amber or red: did they see a doctor?</p></div>
+        <div class="t"><b>Month 6 · recheck</b><p>Everyone. The other word list, so no learning effect.</p></div>
+      </div>
+      <div class="chips" style="margin-top: 14px;"><span class="chip h"><i data-i="CalendarPlus"></i>Calendar reminders</span><span class="chip g"><i data-i="Lock"></i>No health details in the calendar</span></div>
+    </div>
+  </div>
+  <div class="box haldi row" style="margin-top: 14px; padding: 12px 16px;">
+    <span class="ico sm ch"><i data-i="FlaskConical"></i></span>
+    <p style="font-size: 15.5px;"><b>Treatable causes before any label.</b> The doctor's note asks to rule out:</p>
+    <div class="chips" style="margin-left: auto;"><span class="chip">Vitamin B12</span><span class="chip">Thyroid (TSH)</span><span class="chip">Depression</span><span class="chip">Hearing</span><span class="chip">Medicines</span></div>
+  </div>
+</section>
+
+<!-- 6 -->
+<section data-n="6">
+  <img class="logo-sm" src="../../public/icon.svg" alt="" />
+  <p class="k">Why voice comes first</p>
   <h2>For this person, speaking is not a feature added on top. It is the only fair test.</h2>
-  <div class="cols">
-    <ul>
-      <li>They cannot read a form or tap through a quiz.</li>
-      <li>The tests proven in low-literacy communities are spoken by design: hear words, say them back (10/66 Dementia Research Group, ICMR-NCTB).</li>
-      <li>Voice carries what a form never could: how many animals, how quickly, how long the pauses.</li>
-      <li>The same animal said in two languages ("naayi", "kutta", "dog") counts once, because elders mix languages.</li>
-    </ul>
-    <div class="card">
-      <h3>Built on Wispr Flow</h3>
-      <p>Every spoken answer lands in a focused answer box that Wispr Flow types into: hold <b>Fn</b> on a laptop, or tap the Flow bubble on Android. Flow reaches the people who cannot type. Here it is the voice of a medical check.</p>
-      <p class="small muted">When Flow is not installed, the phone's built-in listener or Sarvam speech-to-text takes over, and a helper tap pad is always there.</p>
+  <div class="g2" style="grid-template-columns: 1fr 1.15fr; gap: 28px; margin-top: 16px;">
+    <div class="col" style="gap: 12px;">
+      <div class="box row" style="align-items: flex-start;"><span class="ico cr"><i data-i="FileX"></i></span><p>They <b>cannot read a form</b> or tap through a quiz.</p></div>
+      <div class="box row" style="align-items: flex-start;"><span class="ico cv"><i data-i="AudioLines"></i></span><p>Tests proven in low-literacy communities are <b>spoken by design</b>: hear words, say them back (10/66, ICMR-NCTB).</p></div>
+      <div class="box row" style="align-items: flex-start;"><span class="ico cc"><i data-i="Activity"></i></span><p>Voice carries what a form never could: <b>how many</b> animals, <b>how fast</b>, how long the pauses.</p></div>
+      <div class="box row" style="align-items: flex-start;"><span class="ico cg"><i data-i="Languages"></i></span><p>"naayi", "kutta", "dog": <b>one animal, counted once</b>. Elders mix languages.</p></div>
+    </div>
+    <div class="col" style="gap: 0;">
+      <div class="pillnode box" style="align-self: center;"><i data-i="Mic"></i>The elder speaks</div>
+      <div class="down"><i data-i="ArrowDown"></i></div>
+      <div class="modes">
+        <div class="box gb mode"><span class="ico sm ch"><i data-i="Sparkles"></i></span><div><h3>Wispr Flow <span class="chip h" style="font-size:11.5px;padding:1px 8px;margin-left:4px;">primary</span></h3><p>Types into the answer box. Hold Fn on a laptop, or tap the Flow bubble on Android.</p></div></div>
+        <div class="box mode"><span class="ico sm cv"><i data-i="Smartphone"></i></span><div><h3>Phone listens</h3><p>Chrome's recogniser. Starts and stops by itself, for hearing rounds.</p></div></div>
+        <div class="box mode"><span class="ico sm cc"><i data-i="Server"></i></span><div><h3>Sarvam Saaras</h3><p>All 22 languages, optional, for what the browser cannot hear.</p></div></div>
+        <div class="box mode"><span class="ico sm cg"><i data-i="Hand"></i></span><div><h3>Helper taps</h3><p>Always there. A failed microphone never becomes a wrong answer.</p></div></div>
+      </div>
+      <div class="down"><i data-i="ArrowDown"></i></div>
+      <div class="pillnode box gb" style="align-self: stretch;"><i data-i="Calculator"></i>One answer box · parsers · deterministic scoring</div>
+    </div>
+  </div>
+  <div class="box row" style="margin-top: 14px; padding: 12px 16px; gap: 12px;">
+    <span class="ico sm cv"><i data-i="Languages"></i></span>
+    <p style="font-size: 15px; white-space: nowrap;"><b>Spoken and heard in</b></p>
+    <div class="chips" style="gap: 6px;">
+      <span class="chip script" lang="hi">हिन्दी</span><span class="chip script" lang="kn">ಕನ್ನಡ</span><span class="chip script" lang="ta">தமிழ்</span><span class="chip script" lang="te">తెలుగు</span><span class="chip script" lang="bn">বাংলা</span><span class="chip script" lang="mr">मराठी</span><span class="chip script" lang="ml">മലയാളം</span><span class="chip script" lang="gu">ગુજરાતી</span><span class="chip script" lang="pa">ਪੰਜਾਬੀ</span><span class="chip script" lang="or">ଓଡ଼ିଆ</span><span class="chip script" lang="ur" dir="rtl">اردو</span><span class="chip script">+ 11 more, and English</span>
+    </div>
+  </div>
+  <p class="foot">Flow reaches the people who cannot type. Here it becomes the voice of a medical check.</p>
+</section>
+
+<!-- 7 -->
+<section data-n="7">
+  <img class="logo-sm" src="../../public/icon.svg" alt="" />
+  <p class="k">Hearing first</p>
+  <h2>Three digits in noise, adapting every round. The test draws itself.</h2>
+  <div class="g2" style="grid-template-columns: 1.4fr 1fr; gap: 24px; margin-top: 14px;">
+    <div class="box" style="padding: 14px 16px 8px;">
+      <svg id="stair" viewBox="0 0 660 340" width="100%" role="img" aria-label="Simulated staircase settling at a threshold of minus 12.6 dB, below the minus 5.6 dB referral line"></svg>
+      <div class="legend" style="margin: 2px 0 6px 8px;"><span><i style="background:#8fa6ff"></i>All three digits right: 2 dB harder</span><span><i style="border:2px solid #8fa6ff"></i>Missed: 2 dB easier</span><span class="dim">Illustration, simulated normal hearing</span></div>
+    </div>
+    <div class="col" style="gap: 12px;">
+      <div class="box">
+        <div class="param"><span class="lbl">Rounds</span><span><b>24</b> triplets (8 in demo mode)</span></div>
+        <div class="param"><span class="lbl">Steps</span><span>Start 0 dB SNR · <b>4 dB</b>, then <b>2 dB</b></span></div>
+        <div class="param"><span class="lbl">Correct</span><span>All three digits right</span></div>
+        <div class="param"><span class="lbl">Threshold</span><span>Mean SNR of rounds 5–24</span></div>
+        <div class="param"><span class="lbl">Refer</span><span>Above <b>−5.6 dB</b> (Hindi DIN-H, 106 adults)</span></div>
+        <div class="param"><span class="lbl">Accuracy</span><span>As a phone test: <b>0.91</b> sens. · <b>0.93</b> spec.</span></div>
+      </div>
+      <div class="chips"><span class="chip c"><i data-i="Waves"></i>Speech-shaped noise</span><span class="chip v"><i data-i="Headphones"></i>Antiphasic option</span><span class="chip g"><i data-i="Repeat"></i>Team test–retest page</span></div>
+      <div class="box haldi row" style="align-items: flex-start;"><span class="ico ch"><i data-i="Volume2"></i></span><p><b>If hearing is weak,</b> every later question is ~15% slower, ~5 dB louder and shown larger. The test's own digits never change.</p></div>
+    </div>
+  </div>
+  <p class="foot">Digits-in-noise (Smits 2013), a WHO ICOPE-accepted hearing screen. Speech-shaped noise is made from the digit recordings themselves.</p>
+</section>
+
+<!-- 8 -->
+<section data-n="8">
+  <img class="logo-sm" src="../../public/icon.svg" alt="" />
+  <p class="k">Fair scoring</p>
+  <h2>Fair to people who never went to school, and to the person's own past.</h2>
+  <div class="g2" style="grid-template-columns: 1fr 1.05fr; gap: 26px; margin-top: 14px;">
+    <div class="col" style="gap: 12px;">
+      <span class="lbl">A concern is flagged below these, by years of school</span>
+      <div class="g3" style="gap: 10px;">
+        <div class="box band top"><h3>Never went</h3>
+          <div class="meter"><div class="lab"><span>Animals</span><b>&lt; 8</b></div><div class="bar"><i style="width:66%"></i></div></div>
+          <div class="meter"><div class="lab"><span>Recall</span><b>≤ 2</b></div><div class="bar"><i style="width:20%"></i></div></div></div>
+        <div class="box band top"><h3>1–5 years</h3>
+          <div class="meter"><div class="lab"><span>Animals</span><b>&lt; 9</b></div><div class="bar"><i style="width:75%"></i></div></div>
+          <div class="meter"><div class="lab"><span>Recall</span><b>≤ 2</b></div><div class="bar"><i style="width:20%"></i></div></div></div>
+        <div class="box band top"><h3>6+ years</h3>
+          <div class="meter"><div class="lab"><span>Animals</span><b>&lt; 11</b></div><div class="bar"><i style="width:92%"></i></div></div>
+          <div class="meter"><div class="lab"><span>Recall</span><b>≤ 3</b></div><div class="bar"><i style="width:30%"></i></div></div></div>
+      </div>
+      <div class="box gb row" style="align-items: flex-start;"><span class="ico cv"><i data-i="TrendingDown"></i></span><p><b>Education changes the level, not the speed of decline.</b> So each person is also compared with their own last check: <b>−3 animals</b> or <b>−2 words</b> turns amber.</p></div>
+      <div class="box row" style="align-items: flex-start;"><span class="ico cg"><i data-i="BadgeCheck"></i></span><p>Every threshold lives in one table, in unit-tested code. <b>No AI model ever decides a result.</b></p></div>
+    </div>
+    <div class="box" style="padding: 12px;">
+      <svg viewBox="0 0 540 400" width="100%" role="img" aria-label="Decision rules: two or more memory concerns is red; exactly one is amber; none, then any other flag is amber, otherwise green">
+        <defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#7f92ff"/></marker></defs>
+        <g font-family="Atkinson Hyperlegible" fill="#eef0fb">
+          <rect x="170" y="8" width="200" height="54" rx="14" fill="rgba(143,166,255,.16)" stroke="#7f92ff"/>
+          <text x="270" y="33" text-anchor="middle" font-family="Space Grotesk Variable" font-weight="600" font-size="17">Memory concerns</text>
+          <text x="270" y="52" text-anchor="middle" font-size="12" fill="#8890b4">animals · recall · orientation · family</text>
+          <path d="M215 62 C 160 100, 100 100, 95 138" fill="none" stroke="#7f92ff" stroke-width="2" marker-end="url(#ah)"/>
+          <path d="M270 62 L 270 138" fill="none" stroke="#7f92ff" stroke-width="2" marker-end="url(#ah)"/>
+          <path d="M325 62 C 380 100, 440 100, 445 128" fill="none" stroke="#7f92ff" stroke-width="2" marker-end="url(#ah)"/>
+          <text x="118" y="98" text-anchor="middle" font-size="13" fill="#bac0de">2 or more</text>
+          <text x="288" y="108" font-size="13" fill="#bac0de">exactly 1</text>
+          <text x="430" y="98" text-anchor="middle" font-size="13" fill="#bac0de">none</text>
+          <rect x="20" y="140" width="150" height="66" rx="14" fill="rgba(251,113,133,.18)" stroke="#fb7185"/>
+          <text x="95" y="168" text-anchor="middle" font-family="Space Grotesk Variable" font-weight="700" font-size="19" fill="#fb7185">Red</text>
+          <text x="95" y="189" text-anchor="middle" font-size="12.5" fill="#bac0de">see a doctor, with the note</text>
+          <rect x="195" y="140" width="150" height="66" rx="14" fill="rgba(251,191,36,.16)" stroke="#fbbf24"/>
+          <text x="270" y="168" text-anchor="middle" font-family="Space Grotesk Variable" font-weight="700" font-size="19" fill="#fbbf24">Amber</text>
+          <text x="270" y="189" text-anchor="middle" font-size="12.5" fill="#bac0de">a closer look or a recheck</text>
+          <rect x="365" y="130" width="160" height="126" rx="14" fill="rgba(255,255,255,.05)" stroke="rgba(255,255,255,.25)"/>
+          <text x="445" y="156" text-anchor="middle" font-family="Space Grotesk Variable" font-weight="600" font-size="16">Any other flag?</text>
+          <text x="445" y="180" text-anchor="middle" font-size="12.5" fill="#bac0de">GDS-5 ≥ 3 · PHQ-2 yes</text>
+          <text x="445" y="199" text-anchor="middle" font-size="12.5" fill="#bac0de">hearing refer</text>
+          <text x="445" y="218" text-anchor="middle" font-size="12.5" fill="#bac0de">eating, seeing, moving</text>
+          <text x="445" y="237" text-anchor="middle" font-size="12.5" fill="#bac0de">a drop since last check</text>
+          <path d="M365 205 C 330 230, 290 240, 272 210" fill="none" stroke="#7f92ff" stroke-width="2" marker-end="url(#ah)"/>
+          <text x="318" y="250" text-anchor="middle" font-size="13" fill="#bac0de">yes</text>
+          <path d="M445 256 L 445 300" fill="none" stroke="#7f92ff" stroke-width="2" marker-end="url(#ah)"/>
+          <text x="458" y="284" font-size="13" fill="#bac0de">no</text>
+          <rect x="370" y="302" width="150" height="66" rx="14" fill="rgba(61,220,151,.16)" stroke="#3ddc97"/>
+          <text x="445" y="330" text-anchor="middle" font-family="Space Grotesk Variable" font-weight="700" font-size="19" fill="#3ddc97">Green</text>
+          <text x="445" y="351" text-anchor="middle" font-size="12.5" fill="#bac0de">no concern found today</text>
+          <text x="20" y="300" font-size="13" fill="#8890b4">Skipped steps never count</text>
+          <text x="20" y="320" font-size="13" fill="#8890b4">as a concern. Hearing is read</text>
+          <text x="20" y="340" font-size="13" fill="#8890b4">first, so poor hearing is not</text>
+          <text x="20" y="360" font-size="13" fill="#8890b4">mistaken for poor memory.</text>
+        </g>
+      </svg>
     </div>
   </div>
 </section>
 
-<section data-n="6">
+<!-- 9 -->
+<section data-n="9">
   <img class="logo-sm" src="../../public/icon.svg" alt="" />
-  <p class="kicker">What makes it hard to copy</p>
+  <p class="k">What makes it hard to copy</p>
   <h2>Validated methods, fair scoring, and a loop that ends in care.</h2>
-  <div class="cols3">
-    <div class="card"><h3>Hearing first</h3><p>The digits-in-noise test is a WHO ICOPE-accepted hearing screen. If hearing is weak, every later question is spoken about 15% slower, louder through a limiter, and shown larger. The memory result is read in that light.</p></div>
-    <div class="card"><h3>Fair to people who never studied</h3><p>Thresholds are set by schooling band. Each person is also compared with their own earlier checks: education changes the level, not the speed of decline.</p></div>
-    <div class="card"><h3>Treatable causes before labels</h3><p>The note asks for B12, thyroid, depression and hearing checks by name. In a large NIMHANS series, about 1 in 5 dementia cases had a treatable contributor.</p></div>
-    <div class="card"><h3>Closes the loop</h3><p>It routes each person to a scheme they qualify for. In Durg, follow-up rose from 37% to 68% when screening was linked to a health ID.</p></div>
-    <div class="card"><h3>Private by design</h3><p>Results stay on the phone. Family results travel inside the link. No elder audio or health data goes to any AI model.</p></div>
-    <div class="card"><h3>23 languages listed</h3><p>All 22 official languages plus English. 12 full packs, 11 with recorded voice, honest fallbacks for the rest.</p></div>
+  <div class="g3" style="margin-top: 16px; gap: 14px;">
+    <div class="box top card"><span class="ico cv"><i data-i="Ear"></i></span><h3>Hearing first</h3><p>A WHO ICOPE-accepted hearing screen. If hearing is weak, the check speaks slower and louder, and memory is read in that light.</p></div>
+    <div class="box top card"><span class="ico cc"><i data-i="Scale"></i></span><h3>Fair to people who never studied</h3><p>Thresholds by schooling band, plus each person against their own earlier checks.</p></div>
+    <div class="box top card"><span class="ico cg"><i data-i="FlaskConical"></i></span><h3>Treatable causes before labels</h3><p>The note asks for B12, thyroid, depression and hearing checks by name. ~1 in 5 dementia cases had a treatable contributor (NIMHANS).</p></div>
+    <div class="box top card"><span class="ico ch"><i data-i="Route"></i></span><h3>Closes the loop</h3><p>Routes to a scheme they qualify for, then 7- and 30-day follow-ups. In Durg, follow-up rose from <b>37% to 68%</b> when screening was linked to a health ID.</p></div>
+    <div class="box top card"><span class="ico cr"><i data-i="Lock"></i></span><h3>Private by design</h3><p>Results stay on the phone. Family results travel inside the link. No elder audio or health data goes to any AI model.</p></div>
+    <div class="box top card"><span class="ico cv"><i data-i="Languages"></i></span><h3>23 languages listed</h3><p>All 22 official languages plus English. 12 full packs, 11 with recorded voice, honest fallbacks for the rest.</p></div>
   </div>
-  <p class="foot">Sources: WHO ICOPE Handbook 2nd ed. (2024); ARIC/CHAP education-decline studies; WHO India (Durg NCD digitisation, Feb 2025).</p>
+  <p class="foot">Sources: WHO ICOPE Handbook 2nd ed. (2024); ARIC/CHAP education-decline studies; TREATDEM (NIMHANS); WHO India (Durg NCD digitisation, Feb 2025).</p>
 </section>
 
-<section data-n="7">
+<!-- 10 -->
+<section data-n="10">
   <img class="logo-sm" src="../../public/icon.svg" alt="" />
-  <p class="kicker">Evidence base</p>
+  <p class="k">Evidence base</p>
   <h2>Every part is an established method, now delivered by voice.</h2>
-  <table>
-    <tr><th>Part</th><th>Method</th><th>Evidence in Indian or low-literacy settings</th></tr>
-    <tr><td>Hearing</td><td>Digits-in-noise (Smits 2013), 24 adaptive triplets</td><td>Hindi DIN-H (2024): referral cutoff −5.6 dB from 106 normal-hearing adults. As a telephone test: sensitivity 0.91, specificity 0.93.</td></tr>
-    <tr><td>Word learning and recall</td><td>10/66 adaptation of CERAD (Hindi list)</td><td>The 10/66 algorithm, including India, had 94% sensitivity in low-education groups. ICMR-NCTB delayed recall: AUC 0.79–0.94.</td></tr>
-    <tr><td>Animal naming</td><td>Category fluency, 60 s</td><td>ICMR-NCTB: AUC 0.77–0.99 by language. LASI-DAD norms by education.</td></tr>
-    <tr><td>Mood</td><td>GDS-5 (GDS-H wording), PHQ-2</td><td>Rural Hindi sample, median schooling 0: GDS-5 87% / 87%.</td></tr>
-    <tr><td>Family view</td><td>Brief CSI-D, 6 items</td><td>India: AUROC 0.97 (clinic sample, likely optimistic).</td></tr>
-    <tr><td>Healthy ageing</td><td>WHO ICOPE Step 1</td><td>India was in WHO's first ICOPE pilot. AIIMS Delhi screens 4,500+ elders a year.</td></tr>
-  </table>
-  <p class="foot">Thresholds in the prototype are provisional until our own validation study (slide 12).</p>
+  <div class="g3" style="margin-top: 16px; gap: 14px;">
+    <div class="box metric"><div class="hd" style="margin:0"><span class="ico sm cv"><i data-i="Ear"></i></span><h3>Hearing</h3></div><span class="m">Digits-in-noise (Smits 2013), 24 triplets</span><span class="num n32" style="margin-top:6px">0.91 / 0.93</span><p>Sensitivity / specificity as a telephone test. Hindi DIN-H (2024): cutoff −5.6 dB.</p></div>
+    <div class="box metric"><div class="hd" style="margin:0"><span class="ico sm cc"><i data-i="MessageSquareText"></i></span><h3>Word learning and recall</h3></div><span class="m">10/66 adaptation of CERAD, Hindi list</span><span class="num n32" style="margin-top:6px">94%</span><p>10/66 algorithm sensitivity in low-education groups, India included. ICMR-NCTB recall AUC 0.79–0.94.</p></div>
+    <div class="box metric"><div class="hd" style="margin:0"><span class="ico sm cg"><i data-i="PawPrint"></i></span><h3>Animal naming</h3></div><span class="m">Category fluency, 60 seconds</span><span class="num n32" style="margin-top:6px">AUC 0.77–0.99</span><p>ICMR-NCTB, by language. LASI-DAD norms by education.</p></div>
+    <div class="box metric"><div class="hd" style="margin:0"><span class="ico sm ch"><i data-i="Smile"></i></span><h3>Mood</h3></div><span class="m">GDS-5 (GDS-H wording), PHQ-2</span><span class="num n32" style="margin-top:6px">87% / 87%</span><p>GDS-5 in a rural Hindi sample with median schooling of 0 years.</p></div>
+    <div class="box metric"><div class="hd" style="margin:0"><span class="ico sm cr"><i data-i="Users"></i></span><h3>Family view</h3></div><span class="m">Brief CSI-D, 6 informant items</span><span class="num n32" style="margin-top:6px">0.97</span><p>AUROC in India (a clinic sample, likely optimistic).</p></div>
+    <div class="box metric"><div class="hd" style="margin:0"><span class="ico sm cv"><i data-i="Globe"></i></span><h3>Healthy ageing</h3></div><span class="m">WHO ICOPE Step 1</span><span class="num n32" style="margin-top:6px">4,500+ / year</span><p>Elders screened at AIIMS Delhi. India was in WHO's first ICOPE pilot.</p></div>
+  </div>
+  <div class="box gb row" style="margin-top: 16px; padding: 14px 18px;">
+    <span class="ico cv"><i data-i="AudioLines"></i></span>
+    <p style="font-size: 16px;"><b>None of these needs reading.</b> Each was designed to be spoken and heard, so voice is the natural way to deliver them, not an add-on.</p>
+  </div>
+  <p class="foot">Thresholds in the prototype are provisional until our own validation study (slide 17).</p>
 </section>
 
-<section data-n="8">
+<!-- 11 -->
+<section data-n="11">
   <img class="logo-sm" src="../../public/icon.svg" alt="" />
-  <p class="kicker">Addressable market</p>
-  <h2>A screening line item that states already need, priced below a single private test.</h2>
-  <div class="cols">
-    <table>
-      <tr><th>Layer</th><th>Arithmetic</th><th>Per year</th></tr>
-      <tr><td><b>TAM</b></td><td>17.2 crore people over 60 (2026, interpolated) × 1 check × ₹25</td><td><b>₹430 crore</b></td></tr>
-      <tr><td><b>SAM</b></td><td>Never schooled (56.5%), where text tools fail: 9.7 crore × ₹25</td><td><b>₹243 crore</b></td></tr>
-      <tr><td><b>SOM (year 3)</b></td><td>2% of 1.86 lakh AAMs ≈ 3,700 × ~550 elders × 50% uptake ≈ 10 lakh checks × ₹25</td><td><b>₹2.5 crore</b></td></tr>
-    </table>
-    <div>
-      <p><b>Why ₹25 per completed check</b></p>
-      <ul class="small">
-        <li>The ASHA incentive is ₹10 per CBAC form.</li>
-        <li>AI screening at state volume costs about ₹100 per screen (Niramai).</li>
-        <li>A private audiometry test costs ₹400–1,800 in Bengaluru, and a neuropsychiatrist consult ₹1,500–2,000.</li>
-      </ul>
-      <p class="small muted" style="margin-top:14px;">Adjacent value: the India hearing-aid market is about US$250 million a year, and Rashtriya Vayoshri Yojana has given 46 lakh+ devices to 8.5 lakh seniors since 2017. ShrutiSmriti finds the people those camps are meant for.</p>
+  <p class="k">Built and running</p>
+  <h2>A working product today, on a laptop and on a phone.</h2>
+  <div class="g2" style="grid-template-columns: 1fr 300px; gap: 22px; margin-top: 12px; align-items: start;">
+    <img src="../readme/hero.png" alt="ShrutiSmriti on a laptop showing a result in Kannada, and on a phone during the animal-naming step" style="width: 100%; border-radius: 16px; border: 1px solid rgba(255,255,255,.12); box-shadow: 0 30px 80px rgba(0,0,0,.5);" />
+    <div class="col" style="gap: 10px;">
+      <div class="box row"><span class="ico sm cv"><i data-i="CircleCheck"></i></span><p>Full check in <b>4 answer modes</b></p></div>
+      <div class="box row"><span class="ico sm cc"><i data-i="FlaskConical"></i></span><p><b>118</b> unit tests · <b>11</b> browser probes</p></div>
+      <div class="box row"><span class="ico sm ch"><i data-i="SunMoon"></i></span><p>Night and <b>daylight</b> themes</p></div>
+      <div class="box row"><span class="ico sm cg"><i data-i="Smartphone"></i></span><p>390 px to 1440 px, installable</p></div>
+      <div class="box row"><span class="ico sm cr"><i data-i="Container"></i></span><p><b>docker compose up</b>, no keys</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 12 -->
+<section data-n="12">
+  <img class="logo-sm" src="../../public/icon.svg" alt="" />
+  <p class="k">Architecture and privacy</p>
+  <h2>Everything that decides a result runs on the phone. Nothing stores it on a server.</h2>
+  <div class="row" style="align-items: stretch; gap: 10px; margin-top: 16px;">
+    <div class="box gb" style="flex: 1.3; padding: 16px;">
+      <div class="hd"><span class="ico cv"><i data-i="Smartphone"></i></span><div><h3>The phone (browser)</h3><span class="lbl">decides and stores</span></div></div>
+      <div class="col" style="gap: 8px;">
+        <div class="box row" style="padding: 9px 12px;"><span class="ico sm ch"><i data-i="Sparkles"></i></span><p><b>Wispr Flow</b> types the elder's words into the answer box</p></div>
+        <div class="box row" style="padding: 9px 12px;"><span class="ico sm cc"><i data-i="LayoutDashboard"></i></span><p><b>React 19</b> app: 9 steps, result, follow-ups</p></div>
+        <div class="box row" style="padding: 9px 12px;"><span class="ico sm cv"><i data-i="Cpu"></i></span><p><b>Pure core:</b> parse · staircase · scoring · router · follow-up</p></div>
+        <div class="box row" style="padding: 9px 12px;"><span class="ico sm cg"><i data-i="Database"></i></span><p><b>IndexedDB:</b> results stay here</p></div>
+      </div>
+    </div>
+    <div class="right"><i data-i="ArrowLeftRight"></i></div>
+    <div class="box" style="flex: 1; padding: 16px;">
+      <div class="hd"><span class="ico cc"><i data-i="Server"></i></span><div><h3>Server</h3><span class="lbl">Docker or Vercel</span></div></div>
+      <div class="col" style="gap: 8px;">
+        <div class="box row" style="padding: 9px 12px;"><span class="ico sm cv"><i data-i="AudioLines"></i></span><p><b>471 voice clips</b>, 11 languages, rendered once (≤ ₹34)</p></div>
+        <div class="box row" style="padding: 9px 12px;"><span class="ico sm cc"><i data-i="Mic"></i></span><p><b>/api/stt</b>, only in Sarvam mode</p></div>
+        <div class="box row" style="padding: 9px 12px;"><span class="ico sm ch"><i data-i="PawPrint"></i></span><p><b>/api/animal-map</b>, one word only</p></div>
+      </div>
+    </div>
+    <div class="right"><i data-i="ArrowRight"></i></div>
+    <div class="box" style="flex: .8; padding: 16px; border-style: dashed;">
+      <div class="hd"><span class="ico cg"><i data-i="Plug"></i></span><div><h3>Optional</h3><span class="lbl">off by default</span></div></div>
+      <div class="col" style="gap: 8px;">
+        <div class="box" style="padding: 9px 12px;"><p><b>Sarvam Saaras</b><br/>speech-to-text, 22 languages</p></div>
+        <div class="box" style="padding: 9px 12px;"><p><b>Groq free tier</b><br/>maps one unfamiliar animal word</p></div>
+      </div>
+    </div>
+  </div>
+  <div class="box" style="margin-top: 14px; padding: 12px 16px;">
+    <span class="lbl" style="display:block; margin-bottom: 8px;">The path of one answer</span>
+    <div class="flowstrip">
+      <span class="chip v"><i data-i="Mic"></i>Elder speaks</span><i data-i="ChevronRight" class="arrow"></i>
+      <span class="chip">Listening service writes text</span><i data-i="ChevronRight" class="arrow"></i>
+      <span class="chip">Parsed on the phone</span><i data-i="ChevronRight" class="arrow"></i>
+      <span class="chip">Scored on the phone</span><i data-i="ChevronRight" class="arrow"></i>
+      <span class="chip">Saved on the phone</span><i data-i="ChevronRight" class="arrow"></i>
+      <span class="chip c"><i data-i="Link"></i>Shared only as a link</span>
+    </div>
+  </div>
+  <div class="chips" style="margin-top: 12px;">
+    <span class="chip g"><i data-i="IndianRupee"></i>₹0 per check</span>
+    <span class="chip v"><i data-i="UserX"></i>No account, no server database</span>
+    <span class="chip c"><i data-i="Link"></i>Family results travel inside the link</span>
+    <span class="chip r"><i data-i="ShieldOff"></i>No elder audio or health data to any AI model</span>
+  </div>
+</section>
+
+<!-- 13 -->
+<section data-n="13">
+  <img class="logo-sm" src="../../public/icon.svg" alt="" />
+  <p class="k">Addressable market</p>
+  <h2>A screening line item states already need, priced below a single private test.</h2>
+  <div class="g2" style="grid-template-columns: 430px 1fr; gap: 30px; margin-top: 10px; align-items: center;">
+    <svg viewBox="0 0 430 400" width="430" role="img" aria-label="TAM 430 crore rupees a year, SAM 243 crore, SOM 2.5 crore in year 3">
+      <defs>
+        <linearGradient id="mg1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#9a7bff" stop-opacity=".30"/><stop offset="1" stop-color="#2fd5f0" stop-opacity=".10"/></linearGradient>
+        <linearGradient id="mg2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#9a7bff" stop-opacity=".45"/><stop offset="1" stop-color="#5b8cff" stop-opacity=".25"/></linearGradient>
+      </defs>
+      <g font-family="Atkinson Hyperlegible" text-anchor="middle">
+        <circle cx="215" cy="200" r="195" fill="url(#mg1)" stroke="rgba(143,166,255,.55)"/>
+        <circle cx="215" cy="248" r="145" fill="url(#mg2)" stroke="rgba(143,166,255,.75)"/>
+        <circle cx="215" cy="322" r="68" fill="#ffb020" fill-opacity=".92"/>
+        <text x="215" y="40" font-family="Space Grotesk Variable" font-weight="700" font-size="24" fill="#fff">TAM ₹430 crore</text>
+        <text x="215" y="62" font-size="13" fill="#bac0de">17.2 crore people over 60 × ₹25</text>
+        <text x="215" y="140" font-family="Space Grotesk Variable" font-weight="700" font-size="24" fill="#fff">SAM ₹243 crore</text>
+        <text x="215" y="162" font-size="13" fill="#d7dcf5">never schooled (56.5%): 9.7 crore × ₹25</text>
+        <text x="215" y="210" font-size="13" fill="#d7dcf5">where text tools fail</text>
+        <text x="215" y="318" font-family="Space Grotesk Variable" font-weight="700" font-size="17" fill="#191308">SOM ₹2.5 crore</text>
+        <text x="215" y="338" font-size="12.5" fill="#191308">year 3 · 10 lakh checks</text>
+      </g>
+    </svg>
+    <div class="col" style="gap: 12px;">
+      <span class="lbl">Why ₹25 per completed check · log scale</span>
+      <div>
+        <div class="pbar"><span>ASHA incentive per CBAC form</span><div class="b"><i style="width:30%"></i><span>₹10</span></div></div>
+        <div class="pbar us"><span><b>ShrutiSmriti, per check</b></span><div class="b"><i style="width:42%"></i><span>₹25</span></div></div>
+        <div class="pbar"><span>AI screening at state volume</span><div class="b"><i style="width:60%"></i><span>~₹100</span></div></div>
+        <div class="pbar"><span>Private audiometry, Bengaluru</span><div class="b"><i style="width:80%"></i><span>₹400–1,800</span></div></div>
+        <div class="pbar"><span>Neuropsychiatrist consult</span><div class="b"><i style="width:94%"></i><span>₹1,500–2,000</span></div></div>
+      </div>
+      <div class="box row" style="align-items: flex-start;"><span class="ico ch"><i data-i="Ear"></i></span><p><b>Adjacent value.</b> India's hearing-aid market is ~US$250 million a year, and RVY has given <b>46 lakh+ devices</b> to 8.5 lakh seniors since 2017. ShrutiSmriti finds the people those camps are meant for.</p></div>
+      <p class="dim" style="font-size: 13px;">SOM: 2% of 1.86 lakh AAMs ≈ 3,700 × ~550 elders × 50% uptake ≈ 10 lakh checks a year.</p>
     </div>
   </div>
   <p class="foot">Sources: UNFPA 2023; LASI W1; AAM dashboard; NHM ASHA incentives (Jul 2025); Niramai/BII; 1mg, Practo listings; MarketsandMarkets/IMARC; MoSJE RVY data (Oct 2025).</p>
 </section>
 
-<section class="dense" data-n="9">
+<!-- 14 -->
+<section data-n="14">
   <img class="logo-sm" src="../../public/icon.svg" alt="" />
-  <p class="kicker">Go-to-market</p>
+  <p class="k">Go-to-market</p>
   <h2>Prove it in Karnataka, ride existing programmes, and stay free for families.</h2>
-  <div class="cols">
-    <ol>
-      <li><b>Pilot (months 0–3):</b> two Ayushman Arogya Mandirs in Bengaluru and one in rural Karnataka, with 500 elders, alongside the validation study.</li>
-      <li><b>State pilots:</b> Karnataka's Government First programme gives work orders of up to ₹25 lakh. Kerala plans yearly memory screening for everyone over 60 and is seeking a validated tool (Oct 2026).</li>
-      <li><b>Scale:</b> a per-completed-check line in the state NHM plan (PIP), procured like other digital screening.</li>
-      <li><b>Fulfilment partners:</b> ALIMCO / Rashtriya Vayoshri Yojana camps for hearing aids, NPHCE clinics and Nightingales Medical Trust memory clinics in Bengaluru.</li>
-    </ol>
-    <div class="card">
-      <h3>Distribution that grows itself</h3>
-      <ul class="small">
-        <li><b>Family mode is free.</b> A WhatsApp link from a child in the city to a parent in the village spreads the check and builds demand at the health centre.</li>
-        <li><b>CSR:</b> Schedule VII covers preventive health and senior citizens. HelpAge India already trains frontline workers on dementia.</li>
-        <li><b>Later:</b> insurers' senior plans and memory clinics, as a pre-screen.</li>
-      </ul>
+  <div class="phases" style="margin-top: 14px;">
+    <div class="phase on"><span class="lbl">Months 0–3</span><h3>Pilot</h3><p>2 Ayushman Arogya Mandirs in Bengaluru + 1 rural. 500 elders, with the validation study.</p></div>
+    <div class="phase"><span class="lbl">Year 1</span><h3>State pilots</h3><p>Karnataka Government First: work orders up to ₹25 lakh. Kerala seeks a validated tool for yearly 60+ screening.</p></div>
+    <div class="phase"><span class="lbl">Year 2+</span><h3>Scale</h3><p>A per-completed-check line in the state NHM plan (PIP), procured like other digital screening.</p></div>
+    <div class="phase"><span class="lbl">Throughout</span><h3>Fulfilment</h3><p>ALIMCO / RVY camps, NPHCE clinics, Nightingales Medical Trust memory clinics.</p></div>
+  </div>
+  <div class="g2" style="grid-template-columns: 1.1fr 1fr; gap: 24px; margin-top: 18px; align-items: center;">
+    <div class="box" style="padding: 10px 14px;">
+      <span class="lbl" style="display:block;margin:4px 0 0 4px;">Distribution that grows itself</span>
+      <svg viewBox="0 0 560 250" width="100%" role="img" aria-label="Growth loop: a child sends a WhatsApp link, the parent takes the check, the result and help come back, demand grows at the health centre, ASHAs screen more elders">
+        <defs><marker id="ah2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#7f92ff"/></marker></defs>
+        <ellipse cx="280" cy="128" rx="190" ry="82" fill="none" stroke="rgba(143,166,255,.4)" stroke-width="2" stroke-dasharray="6 6"/>
+        <path d="M150 64 Q 210 40 260 44" fill="none" stroke="#7f92ff" stroke-width="2.5" marker-end="url(#ah2)"/>
+        <path d="M455 96 Q 474 128 456 160" fill="none" stroke="#7f92ff" stroke-width="2.5" marker-end="url(#ah2)"/>
+        <path d="M330 212 Q 280 222 228 212" fill="none" stroke="#7f92ff" stroke-width="2.5" marker-end="url(#ah2)"/>
+        <path d="M100 164 Q 84 128 104 96" fill="none" stroke="#7f92ff" stroke-width="2.5" marker-end="url(#ah2)"/>
+        <g font-family="Atkinson Hyperlegible" font-size="14.5" text-anchor="middle" fill="#eef0fb">
+          <rect x="190" y="22" width="200" height="44" rx="22" fill="#171c4a" stroke="#7f92ff"/><text x="290" y="49">Child sends a WhatsApp link</text>
+          <rect x="380" y="106" width="170" height="44" rx="22" fill="#171c4a" stroke="#7f92ff"/><text x="465" y="133">Parent takes the check</text>
+          <rect x="190" y="192" width="200" height="44" rx="22" fill="#2a2410" stroke="#ffb020"/><text x="290" y="219">Result and help come back</text>
+          <rect x="10" y="106" width="170" height="44" rx="22" fill="#171c4a" stroke="#7f92ff"/><text x="95" y="133">Demand at the centre</text>
+          <text x="280" y="134" font-family="Space Grotesk Variable" font-weight="700" font-size="17" fill="#cbd5ff">Family mode is free</text>
+        </g>
+      </svg>
+    </div>
+    <div class="col" style="gap: 10px;">
+      <div class="box row" style="align-items: flex-start;"><span class="ico cg"><i data-i="HandCoins"></i></span><p><b>CSR:</b> Schedule VII covers preventive health and senior citizens.</p></div>
+      <div class="box row" style="align-items: flex-start;"><span class="ico cv"><i data-i="GraduationCap"></i></span><p><b>HelpAge India</b> already trains frontline workers on dementia.</p></div>
+      <div class="box row" style="align-items: flex-start;"><span class="ico ch"><i data-i="ShieldPlus"></i></span><p><b>Later:</b> insurers' senior plans and memory clinics, as a pre-screen.</p></div>
     </div>
   </div>
   <p class="foot">Sources: YourStory (Karnataka Government First, Nov 2026); Outlook Money (Kerala dementia plan, Oct 2026); CSR Schedule VII; HelpAge India.</p>
 </section>
 
-<section data-n="10">
+<!-- 15 -->
+<section data-n="15">
   <img class="logo-sm" src="../../public/icon.svg" alt="" />
-  <p class="kicker">Third-party dependencies</p>
+  <p class="k">Third-party dependencies</p>
   <h2>What we rely on, what it costs, and what happens if it goes away.</h2>
-  <table>
-    <tr><th>Dependency</th><th>Used for</th><th>Cost</th><th>Risk and fallback</th></tr>
-    <tr><td>Wispr Flow</td><td>Main voice input: Flow types the elder's words into the answer box</td><td>Free Basic tier; Pro is per seat (about US$12–15/month). API access by approval.</td><td>Needs Android 13+ or a laptop; Indic accuracy still maturing. Fallbacks: browser listener, Sarvam, tap. Ask Wispr for a public-health programme.</td></tr>
-    <tr><td>Chrome Web Speech API</td><td>Auto-timed hearing rounds; fallback listening</td><td>Free, no key</td><td>Chrome only, about 10 Indian language codes, audio goes to Google, no service guarantee.</td></tr>
-    <tr><td>Sarvam AI</td><td>Bulbul voice, pre-rendered once (471 clips, 11 languages); optional Saaras speech-to-text</td><td>Pre-render ≤ ₹34, one time. Speech-to-text ₹0.49/min (₹100 free credit ≈ 200 min).</td><td>Paid at scale; 60 requests/min. Fallback: AI4Bharat IndicConformer (MIT) and Indic Parler-TTS (Apache-2.0), self-hosted.</td></tr>
-    <tr><td>Groq / Gemini (optional)</td><td>Map one unfamiliar animal word</td><td>Free tiers</td><td>Gemini free terms forbid health data, so only single words are sent. Removable: the built-in lexicon works alone.</td></tr>
-    <tr><td>Vercel</td><td>Live demo hosting</td><td>Free Hobby plan</td><td>Non-commercial only. Production moves to state or NIC cloud via the Docker image.</td></tr>
-  </table>
+  <div class="row lbl" style="display:grid; grid-template-columns: 210px 1fr 230px 1.25fr; gap: 16px; padding: 10px 16px 6px;"><span>Dependency</span><span>Used for</span><span>Cost</span><span>Risk and fallback</span></div>
+  <div class="box dep"><div class="row" style="gap:10px"><span class="ico sm ch"><i data-i="Sparkles"></i></span><h3>Wispr Flow</h3></div><p>Main voice input: types the elder's words into the answer box</p><span class="chip h">Free Basic · Pro ~US$12–15 a month</span><p><span class="risk m"><i></i><i></i><i></i></span>Needs Android 13+ or a laptop; Indic accuracy maturing; API by approval. <b>Fallback:</b> browser, Sarvam, tap.</p></div>
+  <div class="box dep"><div class="row" style="gap:10px"><span class="ico sm cv"><i data-i="Chrome"></i></span><h3>Chrome Web Speech</h3></div><p>Auto-timed hearing rounds; fallback listening</p><span class="chip g">Free, no key</span><p><span class="risk m"><i></i><i></i><i></i></span>Chrome only, ~10 Indian language codes, audio goes to Google, no guarantee.</p></div>
+  <div class="box dep"><div class="row" style="gap:10px"><span class="ico sm cc"><i data-i="AudioLines"></i></span><h3>Sarvam AI</h3></div><p>Bulbul voice, rendered once (471 clips); optional Saaras speech-to-text</p><span class="chip c">≤ ₹34 once · STT ₹0.49/min</span><p><span class="risk l"><i></i><i></i><i></i></span>Paid at scale, 60 requests/min. <b>Fallback:</b> AI4Bharat IndicConformer (MIT), Indic Parler-TTS (Apache-2.0), self-hosted.</p></div>
+  <div class="box dep"><div class="row" style="gap:10px"><span class="ico sm cg"><i data-i="PawPrint"></i></span><h3>Groq (optional)</h3></div><p>Maps one unfamiliar animal word</p><span class="chip g">Free tier</span><p><span class="risk l"><i></i><i></i><i></i></span>Single words only. Gemini is not used: its free terms forbid health data. <b>Removable:</b> the built-in lexicon works alone.</p></div>
+  <div class="box dep"><div class="row" style="gap:10px"><span class="ico sm cr"><i data-i="Triangle"></i></span><h3>Vercel</h3></div><p>Live demo hosting</p><span class="chip g">Free Hobby plan</span><p><span class="risk l"><i></i><i></i><i></i></span>Non-commercial only. Production moves to state or NIC cloud via the Docker image.</p></div>
+  <div class="legend" style="margin-top: 10px;"><span><span class="risk l"><i></i><i></i><i></i></span>low risk</span><span><span class="risk m"><i></i><i></i><i></i></span>medium risk</span><span class="dim">Every dependency has a working fallback; the core check needs none of them.</span></div>
 </section>
 
-<section data-n="11">
+<!-- 16 -->
+<section data-n="16">
   <img class="logo-sm" src="../../public/icon.svg" alt="" />
-  <p class="kicker">Regulation and safety</p>
-  <h2>Framed as an awareness and referral check, on a clear path to a Class B licence.</h2>
-  <div class="cols">
-    <ul>
-      <li><b>CDSCO Medical Device Software guidance</b> (21 Jul 2026) classes software by purpose. Screening and triage is a medical purpose. A memory referral is likely Class B; hearing is likely Class A.</li>
-      <li>The prototype never names a disease, always says "not a diagnosis", and asks for clinical assessment. The licence follows the validation study.</li>
-      <li><b>DPDP Rules 2025:</b> the notice is read aloud in the elder's language, consent is given by voice, and data stays on the device by design.</li>
-    </ul>
-    <div class="card">
-      <h3>Honest about accuracy</h3>
-      <p>Where 7.4% have dementia, even a check that is 85% sensitive and 85% specific gives about 1 true case per 3 "red" results. ShrutiSmriti is a triage step that brings the right people to a doctor sooner, rechecks amber before referral, and keeps every recording for review.</p>
+  <p class="k">Regulation and safety</p>
+  <h2>An awareness and referral check today, on a clear path to a Class B licence.</h2>
+  <div class="g2" style="grid-template-columns: 1fr 1.05fr; gap: 26px; margin-top: 14px;">
+    <div class="col" style="gap: 10px;">
+      <div class="box">
+        <div class="hd"><span class="ico cv"><i data-i="Landmark"></i></span><div><h3>CDSCO Medical Device Software guidance</h3><span class="lbl">21 Jul 2026 · classes software by purpose</span></div></div>
+        <div class="g4" style="gap: 8px; margin-top: 6px;">
+          <div class="box good" style="padding: 10px; text-align: center;"><span class="num n26">A</span><p style="font-size:13px">Hearing screen, likely</p></div>
+          <div class="box haldi" style="padding: 10px; text-align: center;"><span class="num n26">B</span><p style="font-size:13px">Memory referral, likely</p></div>
+          <div class="box" style="padding: 10px; text-align: center; opacity: .5;"><span class="num n26">C</span><p style="font-size:13px">—</p></div>
+          <div class="box" style="padding: 10px; text-align: center; opacity: .5;"><span class="num n26">D</span><p style="font-size:13px">—</p></div>
+        </div>
+      </div>
+      <div class="box">
+        <ul class="ticks">
+          <li><i data-i="CircleCheck"></i><span>Never names a disease; always says <b>"not a diagnosis"</b>.</span></li>
+          <li><i data-i="CircleCheck"></i><span>Asks for clinical assessment. The licence follows the validation study.</span></li>
+        </ul>
+      </div>
+      <div class="box">
+        <div class="hd"><span class="ico cg"><i data-i="FileLock2"></i></span><h3>DPDP Rules 2025</h3></div>
+        <div class="row" style="gap: 6px; flex-wrap: wrap;">
+          <span class="chip"><i data-i="Volume2"></i>Notice read aloud</span><i data-i="ChevronRight" class="dim"></i>
+          <span class="chip"><i data-i="Mic"></i>Consent by voice</span><i data-i="ChevronRight" class="dim"></i>
+          <span class="chip g"><i data-i="Smartphone"></i>Data stays on the device</span>
+        </div>
+      </div>
+    </div>
+    <div class="box gb" style="padding: 18px 20px;">
+      <div class="hd"><span class="ico cr"><i data-i="Target"></i></span><div><h3>Honest about accuracy</h3><span class="lbl">100 elders · 7.4% have dementia · 85% sens. · 85% spec.</span></div></div>
+      <div class="dots" id="dots" style="margin-top: 10px;"></div>
+      <div class="legend">
+        <span><i style="background:#fb7185"></i>~6 true red</span>
+        <span><i style="background:#fbbf24"></i>~14 red, no dementia</span>
+        <span><i style="border:2px solid #fb7185"></i>~1 missed</span>
+      </div>
+      <p style="font-size: 15px; color: var(--ink2); margin-top: 12px; line-height: 1.42;"><b>About 1 true case per 3 red results.</b> So ShrutiSmriti is a triage step: it rechecks amber before referral, and a doctor makes the diagnosis.</p>
+      <div class="chips" style="margin-top: 12px;"><span class="chip h"><i data-i="RotateCcw"></i>Recheck amber first</span><span class="chip v"><i data-i="Stethoscope"></i>A doctor confirms</span><span class="chip c"><i data-i="Microscope"></i>The study measures real accuracy</span></div>
     </div>
   </div>
   <p class="foot">Sources: CDSCO/MD/GD/MDSW/01/2026; DPDP Rules notified 13–14 Nov 2025.</p>
 </section>
 
-<section data-n="12">
+<!-- 17 -->
+<section data-n="17">
   <img class="logo-sm" src="../../public/icon.svg" alt="" />
-  <p class="kicker">How we will know it works</p>
+  <p class="k">How we will know it works</p>
   <h2>A validation study first, then measured impact in the field.</h2>
-  <div class="cols">
-    <div>
-      <p><b>Validation (STARD 2015, TRIPOD+AI, registered on CTRI)</b></p>
-      <ul class="small">
-        <li>About 465 elders: 100 with dementia, 115 with MCI, 250 normal. At least half never schooled. Kannada and Hindi.</li>
-        <li>Reference standard: consensus diagnosis (ICMR-NCTB, CDR, informant), pure-tone audiometry, psychiatrist interview.</li>
-        <li>With a Bengaluru memory clinic; we would approach NIMHANS and CBR-IISc.</li>
-      </ul>
+  <div class="g2" style="grid-template-columns: 1fr 1fr; gap: 26px; margin-top: 14px;">
+    <div class="col" style="gap: 10px;">
+      <div class="box">
+        <div class="hd"><span class="ico cv"><i data-i="Microscope"></i></span><div><h3>About 465 elders</h3><span class="lbl">STARD 2015 · TRIPOD+AI · to be registered on CTRI</span></div></div>
+        <div class="stack"><div style="flex:100;background:#fb7185">100 dementia</div><div style="flex:115;background:#fbbf24;color:#191308">115 MCI</div><div style="flex:250;background:linear-gradient(135deg,#5b8cff,#2fd5f0)">250 without either</div></div>
+        <div class="chips"><span class="chip h"><i data-i="BookX"></i>At least half never schooled</span><span class="chip v"><i data-i="Languages"></i>Kannada and Hindi</span></div>
+      </div>
+      <div class="box">
+        <span class="lbl">Compared against</span>
+        <ul class="ticks" style="margin-top: 8px;">
+          <li><i data-i="Brain"></i><span>Consensus diagnosis: ICMR-NCTB, CDR and an informant</span></li>
+          <li><i data-i="Ear"></i><span>Pure-tone audiometry</span></li>
+          <li><i data-i="Stethoscope"></i><span>A psychiatrist's interview</span></li>
+        </ul>
+      </div>
+      <div class="box row" style="padding: 12px 16px;"><span class="ico sm cg"><i data-i="Handshake"></i></span><p>With a Bengaluru memory clinic; we would approach <b>NIMHANS</b> and <b>CBR-IISc</b>.</p></div>
     </div>
-    <table>
-      <tr><th>Measure</th><th>Target</th></tr>
-      <tr><td>Dementia cases flagged</td><td>≥ 85%, with less than 5 points' gap between people who can and cannot read</td></tr>
-      <tr><td>Automatic vs trained human scoring</td><td>Agreement (kappa) ≥ 0.9</td></tr>
-      <tr><td>Completion</td><td>≥ 90% finish, in 8 minutes or less</td></tr>
-      <tr><td>Referral completion</td><td>≥ 60% of red results see a doctor within 30 days</td></tr>
-      <tr><td>Treatable causes</td><td>Every red result gets B12 and TSH ordered; count treated</td></tr>
-    </table>
+    <div class="col" style="gap: 9px;">
+      <span class="lbl">Targets</span>
+      <div class="box kpi"><span class="num n32">≥ 85%</span><p>dementia cases flagged, with a <b>gap under 5 points</b> between people who can and cannot read</p></div>
+      <div class="box kpi"><span class="num n32">κ ≥ 0.9</span><p>agreement between automatic and trained human scoring</p></div>
+      <div class="box kpi"><span class="num n32">≥ 90%</span><p>finish the check, in <b>8 minutes or less</b></p></div>
+      <div class="box kpi"><span class="num n32">≥ 60%</span><p>of red results see a doctor <b>within 30 days</b> (tracked by the follow-up plan)</p></div>
+      <div class="box kpi"><span class="num n32">Every red</span><p>gets B12 and TSH ordered; the number treated is counted</p></div>
+    </div>
   </div>
 </section>
 
-<section data-n="13">
+<!-- 18 -->
+<section data-n="18">
   <img class="logo-sm" src="../../public/icon.svg" alt="" />
-  <p class="kicker">Roadmap</p>
+  <p class="k">Roadmap</p>
   <h2>From a working prototype to the screening tool states are looking for.</h2>
-  <div class="cols3">
-    <div class="card"><h3>Next 3 months</h3><ul class="small"><li>Native-speaker review of every language pack.</li><li>Pilot at 3 Ayushman Arogya Mandirs.</li><li>Validation study started.</li></ul></div>
-    <div class="card"><h3>6–12 months</h3><ul class="small"><li>ABHA-linked referral tracking.</li><li>Anonymised district dashboard for NPHCE officers.</li><li>Direct Wispr Flow API integration.</li></ul></div>
-    <div class="card"><h3>Beyond</h3><ul class="small"><li>On-device Indian speech recognition (IndicConformer) for villages without network.</li><li>A caregiver voice track.</li><li>A CDSCO Class B licence.</li></ul></div>
+  <div class="road" style="margin-top: 16px;">
+    <div class="box"><div class="hd"><span class="ico ch"><i data-i="Rocket"></i></span><div><h3>Next 3 months</h3><span class="lbl">pilot and study</span></div></div>
+      <ul class="ticks"><li><i data-i="Languages"></i><span>Native-speaker review of every language pack</span></li><li><i data-i="Building2"></i><span>Pilot at 3 Ayushman Arogya Mandirs</span></li><li><i data-i="Microscope"></i><span>Validation study started</span></li></ul></div>
+    <div class="box"><div class="hd"><span class="ico cv"><i data-i="Network"></i></span><div><h3>6–12 months</h3><span class="lbl">connect to the system</span></div></div>
+      <ul class="ticks"><li><i data-i="IdCard"></i><span>ABHA-linked referral tracking</span></li><li><i data-i="ChartColumn"></i><span>Anonymised district dashboard for NPHCE officers</span></li><li><i data-i="Sparkles"></i><span>Direct Wispr Flow API integration</span></li></ul></div>
+    <div class="box"><div class="hd"><span class="ico cc"><i data-i="Telescope"></i></span><div><h3>Beyond</h3><span class="lbl">offline and licensed</span></div></div>
+      <ul class="ticks"><li><i data-i="WifiOff"></i><span>On-device Indian speech recognition (IndicConformer) for villages without network</span></li><li><i data-i="MessageCircleHeart"></i><span>A caregiver voice track</span></li><li><i data-i="BadgeCheck"></i><span>A CDSCO Class B licence</span></li></ul></div>
   </div>
-  <p style="margin-top:30px;"><b>What the prototype does today:</b> the full voice check in tap, Flow, browser and Sarvam modes; hearing staircase; a slower, louder voice after a hearing referral; scoring with 118 unit tests and 11 browser probes; result card, doctor's note, entitlement router, 7/30-day and 6-month follow-ups with calendar reminders, family mode and self-check; night and daylight themes. It runs with <b>docker compose up</b> and no keys.</p>
+  <div class="box gb" style="margin-top: 18px; padding: 16px 18px;">
+    <span class="lbl" style="display:block; margin-bottom: 10px;">Built and tested today</span>
+    <div class="chips">
+      <span class="chip"><i data-i="Check"></i>Voice check in 4 answer modes</span>
+      <span class="chip"><i data-i="Check"></i>Hearing staircase</span>
+      <span class="chip"><i data-i="Check"></i>Slower, louder voice after a referral</span>
+      <span class="chip"><i data-i="Check"></i>Result, ICOPE card, doctor's note</span>
+      <span class="chip"><i data-i="Check"></i>Entitlement router</span>
+      <span class="chip"><i data-i="Check"></i>7/30-day and 6-month follow-ups</span>
+      <span class="chip"><i data-i="Check"></i>Calendar reminders</span>
+      <span class="chip"><i data-i="Check"></i>Family mode</span>
+      <span class="chip"><i data-i="Check"></i>Hearing self-check</span>
+      <span class="chip"><i data-i="Check"></i>Night and daylight themes</span>
+      <span class="chip g"><i data-i="Check"></i>118 unit tests · 11 browser probes</span>
+      <span class="chip g"><i data-i="Check"></i>docker compose up, no keys</span>
+    </div>
+  </div>
 </section>
 
-<section data-n="14">
+<!-- 19 -->
+<section data-n="19">
   <img class="logo-sm" src="../../public/icon.svg" alt="" />
-  <p class="kicker">Sources</p>
-  <h2>Where the numbers come from</h2>
-  <ul class="small" style="columns:2; column-gap:40px;">
-    <li>LASI-DAD prevalence: pmc.ncbi.nlm.nih.gov/articles/PMC10338640</li>
-    <li>LASI Wave 1 factsheet: iipsindia.ac.in (LASI_W1_Elderly_India.pdf)</li>
-    <li>MoHFW MNS training manual for Medical Officers: nhsrcindia.org</li>
-    <li>10/66 algorithm: doi.org/10.1016/S0140-6736(03)12772-9</li>
-    <li>ICMR-NCTB: frontiersin.org/journals/neurology (fneur.2021.661269)</li>
-    <li>Hindi DIN: doi.org/10.1007/s12070-024-04606-x</li>
-    <li>Antiphasic DIN: doi.org/10.1097/aud.0000000000000775</li>
-    <li>Telephone DIN: pubmed.ncbi.nlm.nih.gov/14974624</li>
-    <li>GDS in rural Hindi speakers: pubmed.ncbi.nlm.nih.gov/38689281</li>
-    <li>Brief CSI-D: pmc.ncbi.nlm.nih.gov/articles/PMC3427892</li>
-    <li>WHO ICOPE Handbook, 2nd ed. (2024)</li>
-    <li>Lancet Commission on dementia (2024)</li>
-    <li>TREATDEM, NIMHANS: Canadian Journal of Neurological Sciences</li>
-    <li>SANSCOG, CBR-IISc: cbr-iisc.ac.in</li>
-    <li>UNFPA India Ageing Report 2023</li>
-    <li>AAM dashboard: aam.mohfw.gov.in</li>
-    <li>Rashtriya Vayoshri Yojana: alimco.in; newsonair.gov.in</li>
-    <li>CDSCO MDSW guidance (Jul 2026): cdsco.gov.in</li>
-    <li>Sarvam pricing: docs.sarvam.ai; Wispr Flow languages: docs.wisprflow.ai</li>
-    <li>Karnataka Government First: yourstory.com (Nov 2026)</li>
-  </ul>
+  <p class="k">Sources</p>
+  <h2>Where the numbers come from.</h2>
+  <div class="src" style="margin-top: 16px;">
+    <h4><i data-i="Users"></i>Prevalence and population</h4>
+    <ul>
+      <li>LASI-DAD prevalence <span>· pmc.ncbi.nlm.nih.gov/articles/PMC10338640</span></li>
+      <li>LASI Wave 1 factsheet <span>· iipsindia.ac.in (LASI_W1_Elderly_India.pdf)</span></li>
+      <li>UNFPA India Ageing Report 2023</li>
+      <li>Lancet Commission on dementia (2024)</li>
+      <li>TREATDEM, NIMHANS <span>· Canadian Journal of Neurological Sciences</span></li>
+      <li>SANSCOG, CBR-IISc <span>· cbr-iisc.ac.in</span></li>
+    </ul>
+    <h4><i data-i="FlaskConical"></i>Methods</h4>
+    <ul>
+      <li>10/66 algorithm <span>· doi.org/10.1016/S0140-6736(03)12772-9</span></li>
+      <li>ICMR-NCTB <span>· frontiersin.org/journals/neurology (fneur.2021.661269)</span></li>
+      <li>Hindi DIN <span>· doi.org/10.1007/s12070-024-04606-x</span></li>
+      <li>Antiphasic DIN <span>· doi.org/10.1097/aud.0000000000000775</span></li>
+      <li>Telephone DIN <span>· pubmed.ncbi.nlm.nih.gov/14974624</span></li>
+      <li>GDS in rural Hindi speakers <span>· pubmed.ncbi.nlm.nih.gov/38689281</span></li>
+      <li>Brief CSI-D <span>· pmc.ncbi.nlm.nih.gov/articles/PMC3427892</span></li>
+      <li>WHO ICOPE Handbook, 2nd ed. (2024)</li>
+    </ul>
+    <h4><i data-i="Landmark"></i>Programmes and regulation</h4>
+    <ul>
+      <li>MoHFW MNS training manual for Medical Officers <span>· nhsrcindia.org</span></li>
+      <li>AAM dashboard <span>· aam.mohfw.gov.in</span></li>
+      <li>Rashtriya Vayoshri Yojana <span>· alimco.in; newsonair.gov.in</span></li>
+      <li>CDSCO MDSW guidance (Jul 2026) <span>· cdsco.gov.in</span></li>
+      <li>DPDP Rules, notified 13–14 Nov 2025</li>
+    </ul>
+    <h4><i data-i="Store"></i>Market and vendors</h4>
+    <ul>
+      <li>Karnataka Government First <span>· yourstory.com (Nov 2026)</span></li>
+      <li>Kerala dementia plan <span>· Outlook Money (Oct 2026)</span></li>
+      <li>Sarvam pricing <span>· docs.sarvam.ai</span>; Wispr Flow languages <span>· docs.wisprflow.ai</span></li>
+      <li>Hearing-aid market <span>· MarketsandMarkets / IMARC</span></li>
+    </ul>
+  </div>
   <p class="foot">ShrutiSmriti · built by voice with Wispr Flow · an awareness and referral check, not a diagnosis.</p>
 </section>
 
+<script>
+// Slide 7: the hearing staircase (simulated listener with normal hearing).
+(() => {
+  const ok = [1,1,1,0,1,0,1,1,0,1,0,0,1,1,0,1,0,1,1,0,0,1,0,1];
+  const snr = []; let s = 0;
+  ok.forEach((c, i) => { snr.push(s); const step = i < 3 ? 4 : 2; s += c ? -step : step; });
+  const srt = snr.slice(4).reduce((a, b) => a + b, 0) / 20;
+  const W = 660, H = 340, L = 58, R = 16, T = 16, B = 34, MAX = 4, MIN = -20;
+  const x = (i) => L + i * (W - L - R) / 23;
+  const y = (d) => T + (MAX - d) * (H - T - B) / (MAX - MIN);
+  const NS = "http://www.w3.org/2000/svg", svg = document.getElementById("stair");
+  const el = (tag, a, text) => { const e = document.createElementNS(NS, tag); for (const k in a) e.setAttribute(k, a[k]); if (text != null) e.textContent = text; svg.appendChild(e); return e; };
+  const defs = el("defs", {});
+  const g = document.createElementNS(NS, "linearGradient"); g.setAttribute("id", "sg"); g.setAttribute("x1", "0"); g.setAttribute("x2", "1");
+  [["0", "#9a7bff"], ["1", "#2fd5f0"]].forEach(([o, c]) => { const st = document.createElementNS(NS, "stop"); st.setAttribute("offset", o); st.setAttribute("stop-color", c); g.appendChild(st); });
+  defs.appendChild(g);
+  for (const t of [0, -5, -10, -15, -20]) { el("line", { x1: L, x2: W - R, y1: y(t), y2: y(t), stroke: "rgba(255,255,255,.08)" }); el("text", { x: L - 10, y: y(t) + 5, "text-anchor": "end", "font-size": 13, fill: "#8890b4", "font-family": "Atkinson Hyperlegible" }, `${t} dB`); }
+  el("rect", { x: L, y: T, width: W - L - R, height: y(-5.6) - T, fill: "#fb7185", opacity: 0.07 });
+  el("line", { x1: L, x2: W - R, y1: y(-5.6), y2: y(-5.6), stroke: "#fb7185", "stroke-dasharray": "7 6", "stroke-width": 2 });
+  el("text", { x: W - R, y: y(-5.6) - 8, "text-anchor": "end", "font-size": 14, fill: "#fb7185", "font-family": "Atkinson Hyperlegible" }, "refer above −5.6 dB");
+  el("line", { x1: x(4), x2: x(23), y1: y(srt), y2: y(srt), stroke: "#ffb020", "stroke-width": 3 });
+  el("text", { x: x(4), y: y(-17.8), "font-size": 15, "font-weight": 700, fill: "#ffb020", "font-family": "Space Grotesk Variable" }, `threshold ${srt.toFixed(1)} dB: pass`);
+  el("polyline", { points: snr.map((d, i) => `${x(i)},${y(d)}`).join(" "), fill: "none", stroke: "url(#sg)", "stroke-width": 3, "stroke-linejoin": "round" });
+  snr.forEach((d, i) => el("circle", { cx: x(i), cy: y(d), r: 6.5, fill: ok[i] ? "#8fa6ff" : "#0c1030", stroke: "#8fa6ff", "stroke-width": 2.5 }));
+  el("text", { x: L, y: H - 8, "font-size": 13, fill: "#8890b4", "font-family": "Atkinson Hyperlegible" }, "round 1");
+  el("text", { x: W - R, y: H - 8, "text-anchor": "end", "font-size": 13, fill: "#8890b4", "font-family": "Atkinson Hyperlegible" }, "round 24");
+})();
+// Slide 16: 100 elders, a check with 85% sensitivity and specificity where 7.4% have dementia.
+(() => {
+  const box = document.getElementById("dots");
+  const kinds = [...Array(6).fill("tp"), "fn", ...Array(14).fill("fp"), ...Array(79).fill("")];
+  for (const k of kinds) { const i = document.createElement("i"); if (k) i.className = k; box.appendChild(i); }
+})();
+</script>
 </body>
 </html>

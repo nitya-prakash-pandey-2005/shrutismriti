@@ -8,3 +8,4 @@ dist/
 .vercel/
 docs/screens/*.tmp.png
 docs/deck/slide-*.png
+docs/deck/deck.build.html
