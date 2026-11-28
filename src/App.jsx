@@ -30,7 +30,7 @@ export default function App() {
   return (
     <div className="shell">
       <header className="topbar">
-        <a className="brand" href="#/"><b>ShrutiSmriti</b><span lang="hi">श्रुति स्मृति</span></a>
+        <a className="brand" href="#/"><img src="/icon.svg" alt="" width="32" height="32" /><b>ShrutiSmriti</b><span lang="hi">श्रुति स्मृति</span></a>
         <nav aria-label="Main">
           {NAV.map(([to, label]) => <a key={to} href={`#${to}`} aria-current={here === to ? "page" : undefined}>{label}</a>)}
         </nav>

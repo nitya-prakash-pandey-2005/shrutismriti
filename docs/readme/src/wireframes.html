@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><link rel="stylesheet" href="base.css">
+<style>
+  body { width: 1600px; padding: 56px 64px 48px; background: #f6f7f5; }
+  .sheet { display: grid; grid-template-columns: repeat(4, 1fr); gap: 40px; }
+  .col h2 { font-size: 26px; margin: 0 0 4px; }
+  .col .sub { color: var(--ink3); font-size: 18px; margin: 0 0 16px; }
+  .phone { width: 300px; height: 610px; border: 3px solid #2b2f38; border-radius: 34px; padding: 18px 16px; background: #fff; position: relative; display: flex; flex-direction: column; gap: 10px; }
+  .phone::before { content: ""; position: absolute; top: 8px; left: 50%; transform: translateX(-50%); width: 70px; height: 6px; border-radius: 6px; background: #2b2f38; }
+  .bar { height: 26px; display: flex; align-items: center; gap: 8px; margin-top: 8px; }
+  .logo { width: 22px; height: 22px; border-radius: 6px; background: var(--indigo); }
+  .t { height: 12px; border-radius: 6px; background: #c9cfcc; }
+  .t.dark { background: #8b93a1; }
+  .t.big { height: 20px; background: #2b2f38; }
+  .box { border: 2px dashed #b9c0bd; border-radius: 12px; }
+  .solid { border: 2px solid #c9cfcc; border-radius: 12px; }
+  .btn { height: 40px; border-radius: 999px; background: var(--indigo); }
+  .btn.ghost { background: transparent; border: 2px solid var(--indigo); }
+  .chips { display: flex; gap: 6px; flex-wrap: wrap; }
+  .chip { height: 26px; border-radius: 999px; border: 2px solid #c9cfcc; flex: 1; }
+  .chip.on { border-color: var(--indigo); background: var(--wash); }
+  .grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 5px; }
+  .grid div { height: 26px; border-radius: 6px; border: 2px solid #d7dcda; }
+  .grid div.on { border-color: var(--indigo); background: var(--wash); }
+  .progress { display: grid; grid-template-columns: repeat(9, 1fr); gap: 4px; }
+  .progress div { height: 6px; border-radius: 4px; background: #d7dcda; }
+  .progress div.done { background: var(--indigo); }
+  .pad { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+  .pad div { height: 38px; border-radius: 8px; border: 2px solid #c9cfcc; display: grid; place-items: center; font-weight: 700; color: #8b93a1; }
+  .verdict { border-radius: 12px; border: 2px solid var(--alert); background: #fbe5e2; padding: 10px; display: flex; flex-direction: column; gap: 7px; }
+  .dom { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+  .dom div { height: 40px; border-radius: 8px; border: 2px solid #d7dcda; border-left-width: 6px; }
+  .dom .care { border-left-color: var(--warn); } .dom .ok { border-left-color: var(--ok); }
+  .n { position: absolute; width: 30px; height: 30px; border-radius: 50%; background: var(--haldi); color: #15181e; font-weight: 700; font-size: 16px; display: grid; place-items: center; box-shadow: 0 0 0 3px #fff; }
+  ol { margin: 18px 0 0; padding-left: 22px; font-size: 17px; line-height: 1.45; color: var(--ink2); }
+  ol li::marker { font-weight: 700; color: var(--ink); }
+  svg text { font-family: inherit; }
+</style></head>
+<body>
+<div class="sheet">
+
+  <section class="col">
+    <h2>1 · Setup</h2><p class="sub">The helper fills this in once</p>
+    <div class="phone">
+      <div class="bar"><div class="logo"></div><div class="t dark" style="width:110px"></div></div>
+      <div class="t big" style="width:80%"></div>
+      <div class="t" style="width:60%"></div>
+      <div class="solid" style="height:38px"></div>
+      <div class="solid" style="height:38px;width:50%"></div>
+      <div class="chips"><div class="chip on"></div><div class="chip"></div><div class="chip"></div></div>
+      <div class="grid"><div class="on"></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div></div>
+      <div class="chips"><div class="chip on"></div><div class="chip"></div><div class="chip"></div><div class="chip"></div></div>
+      <div class="chips"><div class="chip on"></div><div class="chip"></div></div>
+      <div style="flex:1"></div>
+      <div class="btn"></div>
+      <span class="n" style="left:-14px;top:120px">1</span>
+      <span class="n" style="left:-14px;top:236px">2</span>
+      <span class="n" style="left:-14px;top:340px">3</span>
+      <span class="n" style="left:-14px;top:378px">4</span>
+    </div>
+    <ol>
+      <li>Name, age, gender and <b>years of school</b>, which sets fair expectations.</li>
+      <li>All 22 official languages plus English. Borrowed packs are marked.</li>
+      <li>How the elder answers: <b>Wispr Flow</b>, phone listening, Sarvam or tap.</li>
+      <li>Earphones on: needed for the hearing check.</li>
+    </ol>
+  </section>
+
+  <section class="col">
+    <h2>2 · A spoken step</h2><p class="sub">Every question works the same way</p>
+    <div class="phone">
+      <div class="bar"><div class="logo"></div><div class="t dark" style="width:110px"></div></div>
+      <div class="progress"><div class="done"></div><div class="done"></div><div class="done"></div><div></div><div></div><div></div><div></div><div></div><div></div></div>
+      <div class="t big" style="width:95%"></div><div class="t big" style="width:88%"></div><div class="t big" style="width:60%"></div>
+      <div class="t" style="width:90%"></div>
+      <div class="btn ghost" style="width:46%;height:34px"></div>
+      <div class="box" style="height:150px;padding:12px;display:flex;flex-direction:column;gap:8px">
+        <div class="t dark" style="width:70%"></div>
+        <div class="t" style="width:90%"></div>
+        <div class="solid" style="flex:1;border-style:dashed"></div>
+      </div>
+      <div class="chips"><div class="chip on"></div><div class="chip"></div><div class="chip"></div><div class="chip"></div></div>
+      <div class="chips"><div class="chip" style="height:40px"></div><div class="chip" style="height:40px"></div><div class="chip" style="height:40px;flex:.6"></div></div>
+      <span class="n" style="left:-14px;top:60px">1</span>
+      <span class="n" style="left:-14px;top:100px">2</span>
+      <span class="n" style="left:-14px;top:258px">3</span>
+      <span class="n" style="left:-14px;top:392px">4</span>
+      <span class="n" style="left:-14px;top:435px">5</span>
+    </div>
+    <ol>
+      <li>Nine-step progress, which survives a page reload.</li>
+      <li>The question, <b>spoken aloud</b> and shown large in the elder's script, with an English line for the helper.</li>
+      <li>The answer box. Wispr Flow types what the elder says; it never counts a listening failure as an answer.</li>
+      <li>Switch how the answer is captured at any time.</li>
+      <li>Yes · No · Not sure taps, always there as a fallback.</li>
+    </ol>
+  </section>
+
+  <section class="col">
+    <h2>3 · Hearing in noise</h2><p class="sub">The test draws itself</p>
+    <div class="phone">
+      <div class="bar"><div class="logo"></div><div class="t dark" style="width:110px"></div></div>
+      <div class="t big" style="width:85%"></div><div class="t big" style="width:55%"></div>
+      <div class="solid" style="height:170px;padding:8px">
+        <svg viewBox="0 0 250 150" width="100%" height="100%">
+          <line x1="10" x2="245" y1="74" y2="74" stroke="#ae2a1f" stroke-dasharray="5 4" stroke-width="1.5"/>
+          <polyline points="12,40 22,62 32,84 42,104 52,96 62,104 72,96 82,104 92,112 102,104 112,112 122,104 132,96 142,104 152,112" fill="none" stroke="#26368a" stroke-width="2"/>
+          <g fill="#26368a"><circle cx="12" cy="40" r="3.5"/><circle cx="22" cy="62" r="3.5"/><circle cx="32" cy="84" r="3.5"/><circle cx="52" cy="96" r="3.5"/><circle cx="72" cy="96" r="3.5"/><circle cx="82" cy="104" r="3.5"/><circle cx="102" cy="104" r="3.5"/><circle cx="132" cy="96" r="3.5"/><circle cx="142" cy="104" r="3.5"/></g>
+          <g fill="#fff" stroke="#26368a" stroke-width="2"><circle cx="42" cy="104" r="3.5"/><circle cx="62" cy="104" r="3.5"/><circle cx="92" cy="112" r="3.5"/><circle cx="112" cy="112" r="3.5"/><circle cx="122" cy="104" r="3.5"/><circle cx="152" cy="112" r="3.5"/></g>
+          <circle cx="162" cy="104" r="7" fill="none" stroke="#f2b705" stroke-width="3"/>
+        </svg>
+      </div>
+      <div class="t dark" style="width:70%"></div>
+      <div class="box" style="height:44px"></div>
+      <div class="pad"><div>1</div><div>2</div><div>3</div><div>4</div><div>5</div><div>6</div><div>7</div><div>8</div><div>9</div></div>
+      <span class="n" style="left:-14px;top:150px">1</span>
+      <span class="n" style="right:-14px;top:186px">2</span>
+      <span class="n" style="left:-14px;top:318px">3</span>
+      <span class="n" style="left:-14px;top:420px">4</span>
+    </div>
+    <ol>
+      <li>Each round: three digits in speech-shaped noise. Filled means all three were right.</li>
+      <li>The referral line at −5.6 dB (Hindi DIN-H).</li>
+      <li>The elder says the digits; listening stops by itself after three.</li>
+      <li>A 1–9 pad, so a failed microphone never becomes a wrong answer.</li>
+    </ol>
+  </section>
+
+  <section class="col">
+    <h2>4 · Result and help</h2><p class="sub">Spoken in their language</p>
+    <div class="phone">
+      <div class="bar"><div class="logo"></div><div class="t dark" style="width:110px"></div></div>
+      <div class="verdict"><div class="t" style="width:30%;background:#ae2a1f"></div><div class="t big" style="width:92%"></div><div class="t big" style="width:70%"></div><div class="t" style="width:85%"></div></div>
+      <div class="dom"><div class="care"></div><div class="care"></div><div class="ok"></div><div class="ok"></div><div class="ok"></div><div class="ok"></div></div>
+      <div class="solid" style="height:96px;padding:10px;display:flex;flex-direction:column;gap:7px"><div class="t" style="width:40%;background:#17734a"></div><div class="t dark" style="width:85%"></div><div class="t" style="width:95%"></div><div class="t" style="width:80%"></div></div>
+      <div class="solid" style="height:62px;padding:10px;display:flex;flex-direction:column;gap:7px"><div class="t dark" style="width:75%"></div><div class="t" style="width:90%"></div></div>
+      <div style="flex:1"></div>
+      <div class="chips"><div class="btn" style="flex:1"></div><div class="btn ghost" style="flex:1"></div></div>
+      <span class="n" style="left:-14px;top:70px">1</span>
+      <span class="n" style="left:-14px;top:186px">2</span>
+      <span class="n" style="left:-14px;top:356px">3</span>
+      <span class="n" style="left:-14px;top:540px">4</span>
+    </div>
+    <ol>
+      <li>Green, amber or red, spoken aloud. Never the word "dementia".</li>
+      <li>WHO ICOPE card: memory, hearing, mood, moving, eating, seeing.</li>
+      <li>Help they can get: free hearing aid (RVY), Vay Vandana, NPHCE clinic, Tele-MANAS, Elderline.</li>
+      <li>Doctor's note (rule out B12, thyroid, depression, hearing) and a link back to family.</li>
+    </ol>
+  </section>
+</div>
+</body></html>
