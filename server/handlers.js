@@ -17,8 +17,12 @@ export async function health() {
   };
 }
 
+/** Sarvam accepts plain audio types only: "audio/webm;codecs=opus" must be sent as "audio/webm". */
+export const cleanMime = (mime) => (String(mime || "").split(";")[0].trim().toLowerCase() || "audio/webm");
+
 /** Speech-to-text through Sarvam (Saaras). body: audio bytes. */
-export async function stt({ body, mime = "audio/webm", lang = "unknown" }) {
+export async function stt({ body, mime: rawMime = "audio/webm", lang = "unknown" }) {
+  const mime = cleanMime(rawMime);
   const key = env("SARVAM_API_KEY");
   if (!key) return { status: 503, json: { error: "key not set" } };
   if (!body?.length) return { status: 400, json: { error: "No audio received" } };

@@ -41,3 +41,11 @@ test("the word helper never uses Gemini's free tier (its terms forbid health dat
   process.env.GEMINI_API_KEY = "test-only";
   try { assert.equal((await health()).json.llm, false); } finally { delete process.env.GEMINI_API_KEY; }
 });
+
+test("audio types are cleaned for Sarvam (it rejects codec parameters)", async () => {
+  const { cleanMime } = await import("../server/handlers.js");
+  assert.equal(cleanMime("audio/webm;codecs=opus"), "audio/webm");
+  assert.equal(cleanMime("audio/mp4; codecs=mp4a.40.2"), "audio/mp4");
+  assert.equal(cleanMime(""), "audio/webm");
+  assert.equal(cleanMime(undefined), "audio/webm");
+});

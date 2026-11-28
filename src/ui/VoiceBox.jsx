@@ -3,14 +3,31 @@
 //  speech - the browser's built-in recogniser, started and stopped automatically
 //  server - recording sent to Sarvam speech-to-text (needs a server key)
 //  tap    - the helper taps what was said (always available as a fallback)
+//
+// Rules that keep scores honest:
+//  - a listening failure is never an answer: it shows the problem and switches to tapping;
+//  - each listen has a token, so an old listener that ends late can never answer the next question;
+//  - word recall waits through pauses; digits finish as soon as three are heard.
 import { forwardRef, useCallback, useEffect, useImperativeHandle, useRef, useState } from "react";
-import { hasWebSpeech, listenFor, recordAndTranscribe } from "../voice/listen.js";
+import { hasWebSpeech, listenFor, startRecording } from "../voice/listen.js";
 import { bcp, dirOf } from "../lib/i18n.js";
 import { useHealth } from "../lib/health.js";
 
-const SETTLE = { digits: 900, yesno: 900, words: 2600, free: 2200, animals: null };
-const SPEECH_MS = { digits: 7000, yesno: 6000, words: 30000, free: 12000, animals: 60000 };
-const SERVER_MS = { digits: 4500, yesno: 3500, words: 15000, free: 8000, animals: 60000 };
+// Flow: wait this long after the last typed change before answering (null = only the Done button).
+const FLOW_SETTLE = { digits: 900, yesno: 900, words: null, free: null, animals: null };
+// Browser listening: give up after this long; and stop after this much silence once something was heard.
+const SPEECH_MS = { digits: 8000, yesno: 6000, words: 40000, free: 15000, animals: 60000 };
+const SPEECH_SILENCE = { digits: 2500, yesno: null, words: 9000, free: 5000, animals: null };
+const SERVER_MS = { digits: 4500, yesno: 3500, words: 20000, free: 8000, animals: 60000 };
+
+const FAIL_TEXT = {
+  "not-allowed": "The microphone is blocked here (or the page is not on https).",
+  "service-not-allowed": "This browser does not allow speech listening here.",
+  "language-not-supported": "This browser cannot listen in this language.",
+  "audio-capture": "No microphone was found.",
+  network: "Listening needs the internet and the connection dropped.",
+  "no-web-speech": "This browser cannot listen.",
+};
 
 const MicIcon = () => (
   <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round">
@@ -22,74 +39,122 @@ const MicIcon = () => (
 const MODE_LABEL = { flow: "Wispr Flow", speech: "Phone listens", server: "Sarvam", tap: "Tap" };
 
 const VoiceBox = forwardRef(function VoiceBox(
-  { code, kind = "free", mode, onModeChange, armed = false, listenMs, onAnswer, onPartial, words = [], disabled = false },
+  { code, kind = "free", mode, onModeChange, armed = false, listenMs, onAnswer, onPartial, words = [], disabled = false, isComplete },
   ref,
 ) {
   const health = useHealth();
   const [text, setText] = useState("");
   const [live, setLive] = useState(false);
+  const [closing, setClosing] = useState(false);
   const [err, setErr] = useState("");
   const [tapped, setTapped] = useState([]);
   const handle = useRef(null);
-  const settle = useRef(null);
+  const token = useRef(0);
+  const timers = useRef({});
   const answered = useRef(false);
+  const liveRef = useRef(false);
   const textRef = useRef("");
+  const lastInput = useRef(0);
   const area = useRef(null);
-  const ms = listenMs ?? SPEECH_MS[kind];
+  const onAnswerRef = useRef(onAnswer);
+  onAnswerRef.current = onAnswer;
 
-  const finish = useCallback((value) => {
+  const clearTimers = () => { Object.values(timers.current).forEach(clearTimeout); clearInterval(timers.current.grace); timers.current = {}; };
+  const setLiveBoth = (v) => { liveRef.current = v; setLive(v); };
+
+  const deliver = useCallback((value) => {
     if (answered.current) return;
     answered.current = true;
-    clearTimeout(settle.current);
+    clearTimers();
+    token.current++;
     handle.current?.stop?.();
-    setLive(false);
-    onAnswer?.(value ?? textRef.current);
-  }, [onAnswer]);
+    setLiveBoth(false);
+    setClosing(false);
+    onAnswerRef.current?.(value ?? textRef.current);
+  }, []);
 
-  useImperativeHandle(ref, () => ({ finish: () => finish() }), [finish]);
+  const failed = useCallback((reason) => {
+    token.current++;
+    handle.current = null;
+    setLiveBoth(false);
+    setErr(`${FAIL_TEXT[reason] || `Listening problem: ${reason}.`} Switched to tapping. Wispr Flow also works.`);
+    onModeChange?.("tap");
+  }, [onModeChange]);
+
+  /**
+   * finish(): end the answer now. In Sarvam mode it stops the recording and waits for the transcript.
+   * finish(undefined, { graceMs }): in Flow mode, wait for a late paste (Flow types after Fn is released).
+   */
+  const finish = useCallback((value, { graceMs = 0 } = {}) => {
+    if (answered.current) return;
+    if (value === undefined && mode === "server" && liveRef.current) { setClosing(true); handle.current?.stop?.(); return; }
+    if (value === undefined && mode === "flow" && graceMs > 0) {
+      setClosing(true);
+      const started = Date.now();
+      clearInterval(timers.current.grace);
+      timers.current.grace = setInterval(() => {
+        const quiet = Date.now() - Math.max(lastInput.current, started);
+        if (quiet >= 2500 || Date.now() - started >= graceMs) deliver();
+      }, 250);
+      return;
+    }
+    deliver(value);
+  }, [mode, deliver]);
+
+  useImperativeHandle(ref, () => ({ finish }), [finish]);
 
   const update = (t) => {
     textRef.current = t;
+    lastInput.current = Date.now();
     setText(t);
     onPartial?.(t);
   };
 
   const startSpeech = useCallback(() => {
-    if (!hasWebSpeech()) { setErr("This browser cannot listen. Use Wispr Flow, Sarvam or tap."); return; }
+    if (!hasWebSpeech()) { failed("no-web-speech"); return; }
     setErr("");
-    setLive(true);
-    const lastChange = { t: Date.now() };
+    setLiveBoth(true);
+    const mine = ++token.current;
+    const silence = SPEECH_SILENCE[kind];
     const h = listenFor({
       lang: bcp(code),
-      ms,
-      stopOnFinal: kind === "digits" || kind === "yesno",
+      ms: listenMs ?? SPEECH_MS[kind],
+      stopOnFinal: kind === "yesno",
       onText: (t) => {
+        if (mine !== token.current) return;
         update(t);
-        lastChange.t = Date.now();
-        if (SETTLE[kind] && kind !== "digits" && kind !== "yesno") {
-          clearTimeout(settle.current);
-          settle.current = setTimeout(() => h.stop(), 3500);
+        if (kind === "digits" && isComplete?.(t)) { h.stop(); return; }
+        if (silence && t.trim()) {
+          clearTimeout(timers.current.silence);
+          timers.current.silence = setTimeout(() => h.stop(), silence);
         }
       },
-      onError: (e) => setErr(e === "not-allowed" ? "The microphone is blocked. Allow it, or tap the answer." : e === "language-not-supported" ? "This browser cannot listen in this language. Use Wispr Flow or Sarvam." : `Listening problem: ${e}`),
     });
     handle.current = h;
-    h.done.then((t) => { setLive(false); if (kind !== "animals") finish(t); });
-  }, [code, kind, ms, finish]);
+    h.done.then(({ text: t, error }) => {
+      if (mine !== token.current) return; // a newer listen, an unmount or a mode switch: ignore
+      if (error) { failed(error); return; }
+      setLiveBoth(false);
+      if (kind === "animals") return; // the minute decides when animals end
+      deliver(t);
+    });
+  }, [code, kind, listenMs, isComplete, deliver, failed]); // eslint-disable-line react-hooks/exhaustive-deps
 
-  const startServer = useCallback(async () => {
+  const startServer = useCallback(() => {
     setErr("");
-    setLive(true);
-    try {
-      const t = await recordAndTranscribe({ lang: bcp(code), ms: listenMs ?? SERVER_MS[kind] });
+    setLiveBoth(true);
+    const mine = ++token.current;
+    const h = startRecording({ lang: bcp(code), ms: listenMs ?? SERVER_MS[kind] });
+    handle.current = h;
+    h.result.then((t) => {
+      if (mine !== token.current) return;
       update(t);
-      setLive(false);
-      finish(t);
-    } catch (e) {
-      setLive(false);
-      setErr(/key not set/.test(e.message) ? "Sarvam: key not set on the server. Choose another way." : e.message);
-    }
-  }, [code, kind, listenMs, finish]);
+      deliver(t);
+    }).catch((e) => {
+      if (mine !== token.current) return;
+      failed(/key not set/.test(e.message) ? "Sarvam: key not set on the server" : e.message);
+    });
+  }, [code, kind, listenMs, deliver, failed]); // eslint-disable-line react-hooks/exhaustive-deps
 
   // reset for every new question
   useEffect(() => {
@@ -97,36 +162,48 @@ const VoiceBox = forwardRef(function VoiceBox(
     textRef.current = "";
     setText("");
     setTapped([]);
-    setErr("");
-    return () => { clearTimeout(settle.current); handle.current?.stop?.(); };
+    setClosing(false);
   }, [armed, kind, code]);
 
-  // start listening automatically once the prompt has been spoken
+  // listen once the prompt has been spoken; stop the old listener on mode change or unmount
   useEffect(() => {
-    if (!armed || disabled) return;
+    if (!armed || disabled) return undefined;
     if (mode === "speech") startSpeech();
     else if (mode === "server") startServer();
     else if (mode === "flow") area.current?.focus();
+    return () => {
+      token.current++;
+      clearTimers();
+      handle.current?.abort?.();
+      handle.current?.stop?.();
+      handle.current = null;
+      setLiveBoth(false);
+    };
   }, [armed, mode, disabled]); // eslint-disable-line react-hooks/exhaustive-deps
+
+  // nothing may answer after the box is gone
+  useEffect(() => () => { answered.current = true; }, []);
 
   const onFlowInput = (e) => {
     const t = e.target.value;
     update(t);
-    const wait = SETTLE[kind];
-    if (wait == null) return;
-    clearTimeout(settle.current);
-    if (t.trim()) settle.current = setTimeout(() => finish(t), wait);
+    const wait = FLOW_SETTLE[kind];
+    clearTimeout(timers.current.settle);
+    if (wait != null && t.trim()) {
+      const incomplete = kind === "digits" && isComplete && !isComplete(t);
+      timers.current.settle = setTimeout(() => deliver(t), incomplete ? 3000 : wait);
+    }
   };
 
   const tapDigit = (d) => {
-    const next = [...tapped, d].slice(0, 3);
-    setTapped(next);
-    if (next.length === 3) setTimeout(() => finish(next.join(" ")), 250);
+    const nextTaps = [...tapped, d].slice(0, 3);
+    setTapped(nextTaps);
+    if (nextTaps.length === 3) setTimeout(() => deliver(nextTaps.join(" ")), 250);
   };
 
   const toggleWord = (w) => setTapped((cur) => (cur.includes(w.id) ? cur.filter((x) => x !== w.id) : [...cur, w.id]));
-
   const modes = ["flow", "speech", ...(health?.stt ? ["server"] : []), "tap"];
+  const showDone = (mode === "flow" || mode === "speech" || mode === "server") && (kind === "words" || kind === "free");
 
   return (
     <div className={`voice${live ? " live" : ""}`}>
@@ -139,9 +216,10 @@ const VoiceBox = forwardRef(function VoiceBox(
             </button>
           )}
           <div className="state">
-            {mode === "flow" && <>Answer box is ready for Wispr Flow<small>The elder speaks while Flow listens. Flow types the words here.</small></>}
-            {mode === "speech" && (live ? <>Listening…<small>Speak now. It stops by itself.</small></> : <>Tap the microphone to listen<small>Chrome listens in this language.</small></>)}
-            {mode === "server" && (live ? <>Recording…<small>Sarvam will write down what was said.</small></> : <>Tap the microphone to record</>)}
+            {closing && <>Finishing…<small>{mode === "flow" ? "Release Wispr Flow now so it can type the last words." : "Writing down what was said."}</small></>}
+            {!closing && mode === "flow" && <>Answer box is ready for Wispr Flow<small>The elder speaks while Flow listens. Flow types the words here.</small></>}
+            {!closing && mode === "speech" && (live ? <>Listening…<small>Speak now. It stops by itself.</small></> : <>Tap the microphone to listen<small>Chrome listens in this language.</small></>)}
+            {!closing && mode === "server" && (live ? <>Recording…<small>Sarvam will write down what was said.</small></> : <>Tap the microphone to record</>)}
           </div>
         </div>
       )}
@@ -160,12 +238,12 @@ const VoiceBox = forwardRef(function VoiceBox(
           />
           <div className="flowhint">
             <span>Hold <kbd>Fn</kbd> on a laptop, or tap the Flow bubble on Android, then speak.</span>
-            {kind !== "digits" && kind !== "yesno" && kind !== "animals" && <button type="button" className="btn small quiet" onClick={() => finish()}>Done</button>}
           </div>
         </>
       )}
 
       {(mode === "speech" || mode === "server") && <p className="heard" lang={code} dir={dirOf(code)} aria-live="polite">{text}</p>}
+      {showDone && <div className="row" style={{ marginTop: 10 }}><button type="button" className="btn small" onClick={() => finish()}>Done: they have finished</button></div>}
 
       {kind === "digits" && (
         <>
@@ -182,7 +260,7 @@ const VoiceBox = forwardRef(function VoiceBox(
             {words.map((w) => <button type="button" key={w.id} aria-pressed={tapped.includes(w.id)} onClick={() => toggleWord(w)} lang={code}>{w.forms[0]}</button>)}
           </div>
           <div className="row" style={{ marginTop: 12 }}>
-            <button type="button" className="btn" onClick={() => finish(words.filter((w) => tapped.includes(w.id)).map((w) => w.forms[0]).join(" "))}>Done</button>
+            <button type="button" className="btn" onClick={() => deliver(words.filter((w) => tapped.includes(w.id)).map((w) => w.forms[0]).join(" "))}>Done</button>
           </div>
         </>
       )}
@@ -190,13 +268,13 @@ const VoiceBox = forwardRef(function VoiceBox(
       {(kind === "free" || kind === "animals") && mode === "tap" && (
         <textarea aria-label="Type what was said" lang={code} dir={dirOf(code)} value={text} onChange={(e) => update(e.target.value)} placeholder="Type what was said…" />
       )}
-      {kind === "free" && mode === "tap" && <div className="row" style={{ marginTop: 12 }}><button type="button" className="btn" onClick={() => finish()}>Done</button></div>}
+      {kind === "free" && mode === "tap" && <div className="row" style={{ marginTop: 12 }}><button type="button" className="btn" onClick={() => deliver()}>Done</button></div>}
 
       {err && <p className="warnnote" role="alert" style={{ marginTop: 12 }}>{err}</p>}
 
       {onModeChange && (
         <div className="modes" role="group" aria-label="How the answer is captured">
-          {modes.map((m) => <button type="button" key={m} aria-pressed={mode === m} onClick={() => onModeChange(m)}>{MODE_LABEL[m]}</button>)}
+          {modes.map((m) => <button type="button" key={m} aria-pressed={mode === m} onClick={() => { setErr(""); onModeChange(m); }}>{MODE_LABEL[m]}</button>)}
         </div>
       )}
     </div>

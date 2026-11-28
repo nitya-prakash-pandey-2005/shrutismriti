@@ -1,17 +1,27 @@
 // Speaking to the elder. Prefers the pre-rendered human-quality voice (public/voice/<code>/<key>.mp3,
 // listed in public/voice/manifest.json), then the device's own voice, then silence (text stays on screen).
+//
+// Every say() resolves exactly once: "recorded" or "device" when it finished, "stopped" when it was cut off,
+// "none" when no voice exists. An utterance can carry an owner id, so a component that unmounts can stop
+// only its own speech and never someone else's (for example the next word of the word list).
 
 let manifestPromise = null;
-let current = null;
+let generation = 0;
+let current = null; // { id, stop }
 
 function manifest() {
   manifestPromise ??= fetch("/voice/manifest.json").then((r) => (r.ok ? r.json() : {})).catch(() => ({}));
   return manifestPromise;
 }
 
-export function stopSpeaking() {
-  if (current) { current.pause(); current = null; }
-  if (typeof window !== "undefined" && window.speechSynthesis) window.speechSynthesis.cancel();
+/** Stop speech. With an id, stop only if that owner is the one speaking (or about to speak). */
+export function stopSpeaking(id) {
+  if (id !== undefined && current && current.id !== id) return;
+  if (id !== undefined && !current) return;
+  generation++;
+  const c = current;
+  current = null;
+  c?.stop?.();
 }
 
 function deviceVoice(bcp) {
@@ -27,35 +37,45 @@ export async function voiceFor(code, bcp) {
   return deviceVoice(bcp) ? "device" : "none";
 }
 
-/**
- * Say a prompt. key: a prompt key or word id with a pre-rendered file; text: what to say otherwise.
- * Resolves when finished (or at once if no voice exists).
- */
-export async function say({ code, key, text, bcp = `${code}-IN`, rate = 1 }) {
+/** Say a prompt. key: a pre-rendered clip; text: what to say otherwise; id: the owner. */
+export async function say({ code, key, text, bcp = `${code}-IN`, rate = 1, id = {} }) {
   stopSpeaking();
+  const mine = ++generation;
+  const slot = { id, stop: null };
+  current = slot;
   const m = await manifest();
-  if (key && m[code]?.includes(key)) {
-    await new Promise((resolve) => {
-      current = new Audio(`/voice/${code}/${key}.mp3`);
-      current.playbackRate = rate;
-      current.onended = resolve;
-      current.onerror = resolve;
-      current.play().catch(resolve);
-    });
-    return "recorded";
-  }
-  const synth = window.speechSynthesis;
-  const voice = synth && deviceVoice(bcp);
-  if (!voice || !text) return "none";
-  await new Promise((resolve) => {
+  if (mine !== generation) return "stopped";
+
+  return new Promise((resolve) => {
+    let settled = false;
+    const end = (how) => {
+      if (settled) return;
+      settled = true;
+      if (current === slot) current = null;
+      resolve(how);
+    };
+
+    if (key && m[code]?.includes(key)) {
+      const audio = new Audio(`/voice/${code}/${key}.mp3`);
+      audio.playbackRate = rate;
+      slot.stop = () => { audio.pause(); end("stopped"); };
+      audio.onended = () => end("recorded");
+      audio.onerror = () => end("recorded");
+      audio.play().catch(() => end("stopped"));
+      return;
+    }
+
+    const synth = window.speechSynthesis;
+    const voice = synth && deviceVoice(bcp);
+    if (!voice || !text) { end("none"); return; }
     const u = new SpeechSynthesisUtterance(text);
     u.voice = voice;
     u.lang = voice.lang;
     u.rate = 0.92 * rate;
-    u.onend = resolve;
-    u.onerror = resolve;
+    slot.stop = () => { synth.cancel(); end("stopped"); };
+    u.onend = () => end("device");
+    u.onerror = () => end("device");
     synth.speak(u);
-    setTimeout(resolve, 1500 + text.length * 120); // never hang if the engine stalls
+    setTimeout(() => end("device"), 1500 + text.length * 120); // never hang if the engine stalls
   });
-  return "device";
 }

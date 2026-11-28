@@ -67,7 +67,7 @@ The helper is an ASHA or a family member. The helper holds the phone and taps on
 1. **Setup (helper):**
    - Language: all 22 scheduled languages plus English are listed.
    - Name, age, gender, schooling band (none, 1–5, 6+ years), and earphones yes/no.
-2. **Consent (voice):** "This is a hearing and memory check, not a diagnosis. Your voice stays on this phone. Shall we begin?" The elder says yes or no.
+2. **Consent (voice):** "This is a hearing and memory check, not a diagnosis. The results stay on this phone. To understand your answers, a listening service turns your speech into words. Shall we begin?" The elder says yes or no. (Corrected after final review: speech does leave the phone for transcription.)
 3. **Hearing (DIN):** see section 6.
 4. **Memory (10/66 CERAD-adapted list):**
    - 3 trials, 1 word every 2 s, fixed trial orders.

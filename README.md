@@ -75,6 +75,7 @@ npm install
 npm run dev          # site on http://localhost:5175, API on :8080
 npm test             # unit tests: DIN staircase, scoring, parsing, router, share links, content packs, API
 npm run shots        # full end-to-end check in Chrome + screenshots to docs/screens/ (needs npm run dev)
+node scripts/probes.mjs  # browser regression probes: word playback, mic failure, Flow paste timing, Sarvam, broken links
 npm run dev:https    # to use the microphone from a phone on the same Wi-Fi
 ```
 
@@ -103,6 +104,7 @@ The animal lexicon covers about 140 animals, with names in 12 languages plus rom
 ## Privacy and safety
 
 - Results stay on the device, in IndexedDB. No account and no server database.
+- Speech is turned into text by the listening service in use (Wispr Flow, Chrome or Sarvam), and the consent prompt says so.
 - Family results travel inside the link (compressed, after the `#`). They are never sent to a server.
 - No elder audio or health data is sent to any LLM. The optional word helper only ever sees single unfamiliar words, and it refuses longer input.
 - The family never sees the word "dementia". Every result carries "awareness check, not a diagnosis".

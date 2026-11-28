@@ -102,7 +102,7 @@ export default function Hearing({ s, p, next, mode, setMode, demo = false, onFin
       {phase === "run" && (
         <>
           <p className="triplet-status" aria-live="polite">Round {Math.min(round, trials)} of {trials}. {armed ? "Say the three numbers." : "Listen…"} {lastHeard && <span className="muted">Last heard: {lastHeard}</span>}</p>
-          <VoiceBox key={round} code={s.lang} kind="digits" mode={mode} onModeChange={setMode} armed={armed} onAnswer={onAnswer} disabled={!armed} />
+          <VoiceBox key={round} code={s.lang} kind="digits" mode={mode} onModeChange={setMode} armed={armed} onAnswer={onAnswer} disabled={!armed} isComplete={(t) => parseDigits(t, p.digits).length >= 3} />
         </>
       )}
 

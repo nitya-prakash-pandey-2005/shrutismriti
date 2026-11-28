@@ -1,5 +1,5 @@
 // 10/66 word list: hear ten words, say them back. Three trials, same words in a fixed new order each time.
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useState } from "react";
 import Prompt from "../ui/Prompt.jsx";
 import VoiceBox from "../ui/VoiceBox.jsx";
 import { matchWords } from "../core/parse.js";
@@ -16,24 +16,28 @@ export default function Words({ s, p, next, mode, setMode }) {
   const [shown, setShown] = useState(0);
   const [armed, setArmed] = useState(false);
   const [scores, setScores] = useState([]);
-  const alive = useRef(true);
-  useEffect(() => () => { alive.current = false; stopSpeaking(); }, []);
 
-  const present = async () => {
-    setPhase("presenting");
-    for (let i = 0; i < orders[trial].length; i++) {
-      if (!alive.current) return;
-      const w = list.find((x) => x.id === orders[trial][i]);
-      setShown(i + 1);
-      const t0 = Date.now();
-      await say({ code: s.lang, key: `w_${w.id}`, text: w.forms[0], bcp: bcp(s.lang) });
-      await new Promise((r) => setTimeout(r, Math.max(300, 2000 - (Date.now() - t0))));
-    }
-    if (!alive.current) return;
-    setPhase("recall");
-    await say({ code: s.lang, key: "wordsRecall", text: p.prompts.wordsRecall, bcp: bcp(s.lang) });
-    if (alive.current) setArmed(true);
-  };
+  // The words are presented only after the intro prompt has gone, so nothing can cut off the first word.
+  useEffect(() => {
+    if (phase !== "presenting") return undefined;
+    let cancelled = false;
+    const owner = {};
+    (async () => {
+      for (let i = 0; i < orders[trial].length; i++) {
+        if (cancelled) return;
+        const w = list.find((x) => x.id === orders[trial][i]);
+        setShown(i + 1);
+        const t0 = Date.now();
+        await say({ code: s.lang, key: `w_${w.id}`, text: w.forms[0], bcp: bcp(s.lang), id: owner });
+        await new Promise((r) => setTimeout(r, Math.max(300, 2000 - (Date.now() - t0))));
+      }
+      if (cancelled) return;
+      setPhase("recall");
+      await say({ code: s.lang, key: "wordsRecall", text: p.prompts.wordsRecall, bcp: bcp(s.lang), id: owner });
+      if (!cancelled) setArmed(true);
+    })();
+    return () => { cancelled = true; stopSpeaking(owner); };
+  }, [phase, trial]); // eslint-disable-line react-hooks/exhaustive-deps
 
   const onAnswer = (text) => {
     const n = matchWords(text, list).size;
@@ -48,8 +52,13 @@ export default function Words({ s, p, next, mode, setMode }) {
   const introKey = trial === 0 ? "wordsIntro" : "wordsAgain";
   return (
     <div>
-      {phase === "intro" && <Prompt key={trial} code={s.lang} k={introKey} text={p.prompts[introKey]} en={english.prompts[introKey]} onDone={present} />}
-      <p className="stepnote">Trial {trial + 1} of 3. The words are only spoken, never shown, so reading does not help.</p>
+      {phase === "intro" && (
+        <>
+          <Prompt key={trial} code={s.lang} k={introKey} text={p.prompts[introKey]} en={english.prompts[introKey]} onDone={() => setPhase("presenting")} />
+          <button type="button" className="btn ghost small" onClick={() => setPhase("presenting")}>Start the words</button>
+        </>
+      )}
+      <p className="stepnote" style={{ marginTop: 14 }}>Trial {trial + 1} of 3. The words are only spoken, never shown, so reading does not help.</p>
       {phase === "presenting" && (
         <div className="panel" aria-live="polite">
           <h3>Listening to the words</h3>

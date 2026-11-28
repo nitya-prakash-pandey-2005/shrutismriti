@@ -25,7 +25,7 @@ export default function Animals({ s, p, next, mode, setMode }) {
     const t = setInterval(() => {
       const l = Math.max(0, SECONDS - Math.floor((Date.now() - started) / 1000));
       setLeft(l);
-      if (l === 0) { clearInterval(t); box.current?.finish(); }
+      if (l === 0) { clearInterval(t); box.current?.finish(undefined, { graceMs: 6000 }); }
     }, 250);
     return () => clearInterval(t);
   }, [phase]);
@@ -85,7 +85,7 @@ export default function Animals({ s, p, next, mode, setMode }) {
       {phase === "run" && (
         <div style={{ marginTop: 16 }}>
           <VoiceBox ref={box} code={s.lang} kind="animals" mode={mode} onModeChange={setMode} armed listenMs={SECONDS * 1000 + 500} onPartial={setText} onAnswer={onAnswer} />
-          <button type="button" className="btn quiet small" style={{ marginTop: 10 }} onClick={() => box.current?.finish()}>They have finished</button>
+          <button type="button" className="btn quiet small" style={{ marginTop: 10 }} onClick={() => box.current?.finish(undefined, { graceMs: 6000 })}>They have finished</button>
         </div>
       )}
       {phase === "scoring" && <p className="muted">Counting…</p>}

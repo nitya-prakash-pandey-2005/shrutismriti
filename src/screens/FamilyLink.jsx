@@ -8,7 +8,7 @@ export default function FamilyLink() {
   const [lang, setLang] = useState("hi");
   const [schooling, setSchooling] = useState("none");
   const ok = name.trim() && Number(age) >= 40;
-  const qs = new URLSearchParams({ name: name.trim(), age, lang, schooling, mode: "family", voice: "speech" }).toString();
+  const qs = new URLSearchParams({ name: name.trim(), age, lang, schooling, mode: "family" }).toString();
   const link = `${window.location.origin}${window.location.pathname}#/setup?${qs}`;
   const message = `Namaste. Please take this short hearing and memory check on your phone, with earphones. It speaks in your language: ${link}`;
 
