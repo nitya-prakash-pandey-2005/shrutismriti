@@ -70,6 +70,24 @@ export function sameWord(token, form) {
   return [...f].length >= 4 && [...token].length >= 3 && levenshtein(token, f) <= 1;
 }
 
+// "I don't know" in several languages: an answer, but neither yes nor no.
+const DONT_KNOW = [
+  "pata nahi", "pata nahin", "पता नहीं", "maloom nahi", "मालूम नहीं", "don't know", "dont know", "not sure",
+  "ಗೊತ್ತಿಲ್ಲ", "gottilla", "தெரியாது", "theriyadhu", "తెలియదు", "teliyadu", "জানি না", "jani na",
+  "माहीत नाही", "mahit nahi", "അറിയില്ല", "ariyilla", "ખબર નથી", "khabar nathi", "ਪਤਾ ਨਹੀਂ", "ଜାଣିନି", "معلوم نہیں",
+];
+
+/** 'yes', 'no' or null. Exact word match only (short words are too risky to guess). "No" wins over "yes". */
+export function yesNo(text, yesWords, noWords) {
+  const joined = tokens(text).join(" ");
+  if (!joined) return null;
+  if (DONT_KNOW.some((p) => ` ${joined} `.includes(` ${tokens(p).join(" ")} `))) return null;
+  const has = (list) => list.some((w) => ` ${joined} `.includes(` ${tokens(w).join(" ")} `));
+  if (has(noWords)) return "no";
+  if (has(yesWords)) return "yes";
+  return null;
+}
+
 /**
  * Which list items were said. list: [{ id, forms: [...] }]. Each id counts once.
  * Checks single words and adjacent word pairs, so two-word forms also match.

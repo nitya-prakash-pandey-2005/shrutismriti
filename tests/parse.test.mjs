@@ -69,3 +69,22 @@ test("matchWords does not fuzzy-match short words", () => {
   const list = [{ id: "cat", forms: ["cat"] }];
   assert.equal(matchWords("bat", list).size, 0);
 });
+
+import { yesNo } from "../src/core/parse.js";
+const YES = ["हाँ", "हां", "haan", "ji", "yes", "ठीक"];
+const NO = ["ना", "नहीं", "nahi", "na", "no"];
+
+test("yesNo hears yes and no in any script", () => {
+  assert.equal(yesNo("हाँ जी", YES, NO), "yes");
+  assert.equal(yesNo("Haan.", YES, NO), "yes");
+  assert.equal(yesNo("नहीं", YES, NO), "no");
+  assert.equal(yesNo("no no", YES, NO), "no");
+});
+
+test("yesNo: 'no' wins when both are said, nothing heard gives null", () => {
+  assert.equal(yesNo("haan... nahi", YES, NO), "no");
+  assert.equal(yesNo("pata nahi", YES, NO), null, "'don't know' is not a no");
+  assert.equal(yesNo("मालूम नहीं", YES, NO), null);
+  assert.equal(yesNo("nahin", YES, ["nahi"]), null, "yes/no words match exactly, never fuzzily");
+  assert.equal(yesNo("", YES, NO), null);
+});
