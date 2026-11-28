@@ -12,7 +12,10 @@ const FILLERS = new Set([
   "আর", "এবং", "হ্যাঁ", "आणि", "मग", "ਅਤੇ", "અને", "പിന്നെ", "ଆଉ", "ଏବଂ",
 ]);
 
+// An exact name anywhere in the lexicon wins over a one-letter near match of another animal.
 function findAnimal(candidate, lexicon) {
+  const exact = lexicon.find((item) => item.forms.some((f) => f.normalize("NFC").toLowerCase() === candidate));
+  if (exact) return exact;
   for (const item of lexicon) if (item.forms.some((f) => sameWord(candidate, f))) return item;
   return null;
 }

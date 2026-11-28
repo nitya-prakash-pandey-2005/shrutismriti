@@ -54,3 +54,12 @@ test("silence scores zero without errors", () => {
   assert.equal(r.switches, 0);
   assert.deepEqual(r.intrusions, []);
 });
+
+test("an exact name wins over a near match of another animal (haans = duck, not hans = swan)", () => {
+  const lx = [
+    { id: "swan", cluster: "birds", forms: ["swan", "hans"] },
+    { id: "duck", cluster: "birds", forms: ["duck", "haans"] },
+  ];
+  assert.deepEqual(scoreAnimals("haans", lx).unique, ["duck"]);
+  assert.deepEqual(scoreAnimals("hans", lx).unique, ["swan"]);
+});
