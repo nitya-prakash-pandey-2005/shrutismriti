@@ -7,3 +7,4 @@ dist/
 .superpowers/
 .vercel/
 docs/screens/*.tmp.png
+docs/deck/slide-*.png

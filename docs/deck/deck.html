@@ -1,0 +1,312 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>ShrutiSmriti: pitch deck</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&amp;family=Noto+Sans+Devanagari:wght@400;700&amp;display=swap" rel="stylesheet" />
+<style>
+  @page { size: 1280px 720px; margin: 0; }
+  :root { --paper:#eef1f0; --ink:#15181e; --ink2:#4a5260; --ink3:#6b7380; --line:#d3d9d6; --indigo:#26368a; --wash:#e4e8f6; --ok:#17734a; --warn:#8f5a00; --alert:#ae2a1f; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: "Atkinson Hyperlegible", "Noto Sans Devanagari", "Noto Sans Kannada", system-ui, sans-serif; color: var(--ink); background: #888; }
+  section { width: 1280px; height: 720px; padding: 56px 72px; background: var(--paper); page-break-after: always; position: relative; overflow: hidden; display: flex; flex-direction: column; }
+  section::after { content: attr(data-n); position: absolute; right: 40px; bottom: 26px; color: var(--ink3); font-size: 15px; }
+  .kicker { color: var(--indigo); font-size: 22px; margin: 0 0 10px; }
+  h1 { font-size: 58px; line-height: 1.08; letter-spacing: -0.02em; margin: 0 0 18px; }
+  h2 { font-size: 40px; line-height: 1.15; letter-spacing: -0.01em; margin: 0 0 22px; }
+  p, li { font-size: 22px; line-height: 1.45; }
+  p { margin: 0 0 12px; }
+  ul, ol { margin: 0; padding-left: 1.1em; }
+  li { margin-bottom: 8px; }
+  .muted { color: var(--ink2); }
+  .small, .small li { font-size: 17px; }
+  .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; }
+  .cols3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+  .card { background: #fff; border: 1px solid var(--line); border-radius: 16px; padding: 20px 22px; }
+  .card h3 { margin: 0 0 8px; font-size: 22px; }
+  .card p, .card li { font-size: 18px; }
+  .big { font-size: 46px; font-weight: 700; color: var(--indigo); line-height: 1; margin-bottom: 6px; }
+  table { border-collapse: collapse; width: 100%; background: #fff; border-radius: 12px; overflow: hidden; }
+  th, td { text-align: left; padding: 9px 12px; border-bottom: 1px solid #e4e8e6; font-size: 16.5px; vertical-align: top; }
+  th { background: var(--wash); color: var(--indigo); font-size: 15px; }
+  .flow { display: grid; grid-template-columns: repeat(9, 1fr); gap: 8px; margin: 10px 0 24px; }
+  .flow div { background: #fff; border: 1px solid var(--line); border-top: 5px solid var(--indigo); border-radius: 10px; padding: 10px; font-size: 15px; min-height: 120px; }
+  .flow b { display: block; font-size: 16px; margin-bottom: 4px; }
+  .pill { display: inline-block; padding: 4px 12px; border-radius: 999px; font-size: 16px; font-weight: 700; }
+  .g { background: #e2f2ea; color: var(--ok); } .a { background: #fbf0da; color: var(--warn); } .r { background: #fbe5e2; color: var(--alert); }
+  .foot { margin-top: auto; color: var(--ink3); font-size: 14px; }
+  .title { justify-content: center; }
+  .dense p, .dense li { font-size: 19px; }
+  .dense h2 { font-size: 34px; margin-bottom: 16px; }
+  .dense .big { font-size: 36px; }
+  .dense .card { padding: 14px 18px; }
+  .dense .card p { font-size: 15.5px; margin: 0; }
+  .dense .small, .dense .small li { font-size: 16px; }
+  .title h1 { font-size: 74px; max-width: 980px; }
+</style>
+</head>
+<body>
+
+<section class="title" data-n="1">
+  <p class="kicker">श्रुति स्मृति · ShrutiSmriti</p>
+  <h1>A hearing and memory check that needs no reading.</h1>
+  <p class="muted" style="font-size:26px; max-width: 980px;">WHO's healthy-ageing check, run entirely by voice in the elder's own language, with a deeper hearing and memory module. It ends by sending each person to the help they are entitled to.</p>
+  <p class="muted" style="margin-top:28px;">Team Dhwani · India Runs on Voice (Scaler × Wispr Flow) · Healthcare access · Built by voice with Wispr Flow</p>
+  <p class="foot">An awareness and referral check, not a diagnosis.</p>
+</section>
+
+<section class="dense" data-n="2">
+  <p class="kicker">The problem</p>
+  <h2>The first memory check in a village is a yes/no question. The second needs reading and writing.</h2>
+  <div class="cols">
+    <div>
+      <ul>
+        <li>At an Ayushman Arogya Mandir, the ASHA asks one CBAC question: "Do you forget names or your own address?"</li>
+        <li>If yes, the Medical Officer gives the MMSE, which asks the person to read a sentence, write one, copy a drawing and subtract sevens.</li>
+        <li><b>56.5%</b> of Indians over 60 never went to school (72.7% of elderly women). The test fails them before their memory does.</li>
+        <li>India has about <b>2,500 neurologists</b> for 140 crore people.</li>
+      </ul>
+    </div>
+    <div class="cols" style="grid-template-columns:1fr 1fr; gap:16px;">
+      <div class="card"><div class="big">88 lakh</div><p>Indians over 60 live with dementia (7.4%, LASI-DAD). Most are never diagnosed.</p></div>
+      <div class="card"><div class="big">4.3%</div><p>of elders with hearing loss use a hearing aid (LASI). Hearing loss is one of the largest changeable dementia risks (Lancet 2024).</p></div>
+      <div class="card"><div class="big">~1 in 5</div><p>dementia cases in a large NIMHANS series had a treatable contributor.</p></div>
+      <div class="card"><div class="big">42%</div><p>of adults in a rural Karnataka cohort (CBR-IISc SANSCOG) had low vitamin B12, a treatable cause of memory problems.</p></div>
+    </div>
+  </div>
+  <p class="foot">Sources: LASI Wave 1 factsheet; LASI-DAD (Lee 2023); MoHFW MNS training manual for Medical Officers; Lancet Commission 2024; TREATDEM (NIMHANS); SANSCOG.</p>
+</section>
+
+<section data-n="3">
+  <p class="kicker">Who it is for</p>
+  <h2>Elders who cannot read, the families who notice, and the ASHAs who are asked to screen them.</h2>
+  <div class="cols3">
+    <div class="card"><h3>Elders over 60</h3><p>About 15 crore people (14.9 crore in 2022), 23 crore by 2036. More than half never went to school. They speak more than 22 languages and mix them freely.</p></div>
+    <div class="card"><h3>ASHAs and Medical Officers</h3><p>10.4 lakh ASHAs and 1.86 lakh Ayushman Arogya Mandirs. Elderly care is already one of the 12 required service packages.</p></div>
+    <div class="card"><h3>Families</h3><p>Children who moved to cities watch a parent forget for years and call it old age. Family mode lets them run the check from far away.</p></div>
+  </div>
+  <p style="margin-top:28px;">Where: villages, small towns and city slums. Pilot planned in Bengaluru urban and rural Karnataka, in Kannada and Hindi.</p>
+  <p class="foot">Sources: UNFPA India Ageing Report 2023; MoHFW AAM dashboard (Jul 2026); NHM ASHA factsheet.</p>
+</section>
+
+<section data-n="4">
+  <p class="kicker">The product</p>
+  <h2>An 8-minute check the elder takes only by listening and speaking.</h2>
+  <div class="flow">
+    <div><b>Consent</b>Says yes or no.</div>
+    <div><b>Hearing</b>3 digits in noise, 24 adaptive rounds.</div>
+    <div><b>Ten words</b>Hear and repeat, 3 trials (10/66 list).</div>
+    <div><b>Animals</b>60 seconds, any language, merged.</div>
+    <div><b>Day, place</b>ICOPE orientation.</div>
+    <div><b>Recall</b>The ten words again.</div>
+    <div><b>Questions</b>Eating, eyes, hearing, PHQ-2, GDS-5.</div>
+    <div><b>Chair rise</b>5 times, timed.</div>
+    <div><b>Family</b>6 CSI-D questions.</div>
+  </div>
+  <div class="cols">
+    <div>
+      <p><b>Out comes:</b></p>
+      <ul class="small">
+        <li><span class="pill g">green</span> <span class="pill a">amber</span> <span class="pill r">red</span>, spoken in their language, never with the word "dementia".</li>
+        <li>A WHO ICOPE card for six domains: memory, hearing, mood, moving, eating, seeing.</li>
+        <li>A doctor's note: scores, method, and "rule out first: B12, thyroid, depression, hearing, medicines".</li>
+      </ul>
+    </div>
+    <div>
+      <p><b>Then it routes them to help:</b></p>
+      <ul class="small">
+        <li>A free hearing aid (Rashtriya Vayoshri Yojana), with an eligibility check by voice.</li>
+        <li>The Ayushman Vay Vandana card (70+), the NPHCE geriatric clinic, Tele-MANAS 14416 and Elderline 14567.</li>
+        <li>An ASHA follow-up list: 7- and 30-day reminders and a 6-month recheck with an alternate word list.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section data-n="5">
+  <p class="kicker">Why voice comes first</p>
+  <h2>For this person, speaking is not a feature added on top. It is the only fair test.</h2>
+  <div class="cols">
+    <ul>
+      <li>They cannot read a form or tap through a quiz.</li>
+      <li>The tests proven in low-literacy communities are spoken by design: hear words, say them back (10/66 Dementia Research Group, ICMR-NCTB).</li>
+      <li>Voice carries what a form never could: how many animals, how quickly, how long the pauses.</li>
+      <li>The same animal said in two languages ("naayi", "kutta", "dog") counts once, because elders mix languages.</li>
+    </ul>
+    <div class="card">
+      <h3>Built on Wispr Flow</h3>
+      <p>Every spoken answer lands in a focused answer box that Wispr Flow types into: hold <b>Fn</b> on a laptop, or tap the Flow bubble on Android. Flow reaches the people who cannot type. Here it is the voice of a medical check.</p>
+      <p class="small muted">When Flow is not installed, the phone's built-in listener or Sarvam speech-to-text takes over, and a helper tap pad is always there.</p>
+    </div>
+  </div>
+</section>
+
+<section data-n="6">
+  <p class="kicker">What makes it hard to copy</p>
+  <h2>Validated methods, fair scoring, and a loop that ends in care.</h2>
+  <div class="cols3">
+    <div class="card"><h3>Hearing first</h3><p>The digits-in-noise test is a WHO ICOPE-accepted hearing screen. If hearing is weak, the rest of the check speaks slower and louder, and the memory result is read in that light.</p></div>
+    <div class="card"><h3>Fair to people who never studied</h3><p>Thresholds are set by schooling band. Each person is also compared with their own earlier checks: education changes the level, not the speed of decline.</p></div>
+    <div class="card"><h3>Treatable causes before labels</h3><p>The note asks for B12, thyroid, depression and hearing checks by name. In a large NIMHANS series, about 1 in 5 dementia cases had a treatable contributor.</p></div>
+    <div class="card"><h3>Closes the loop</h3><p>It routes each person to a scheme they qualify for. In Durg, follow-up rose from 37% to 68% when screening was linked to a health ID.</p></div>
+    <div class="card"><h3>Private by design</h3><p>Results stay on the phone. Family results travel inside the link. No elder audio or health data goes to any AI model.</p></div>
+    <div class="card"><h3>23 languages listed</h3><p>All 22 official languages plus English. 12 full packs, 11 with recorded voice, honest fallbacks for the rest.</p></div>
+  </div>
+  <p class="foot">Sources: WHO ICOPE Handbook 2nd ed. (2024); ARIC/CHAP education-decline studies; WHO India (Durg NCD digitisation, Feb 2025).</p>
+</section>
+
+<section data-n="7">
+  <p class="kicker">Evidence base</p>
+  <h2>Every part is an established method, now delivered by voice.</h2>
+  <table>
+    <tr><th>Part</th><th>Method</th><th>Evidence in Indian or low-literacy settings</th></tr>
+    <tr><td>Hearing</td><td>Digits-in-noise (Smits 2013), 24 adaptive triplets</td><td>Hindi DIN-H (2024): referral cutoff −5.6 dB from 106 normal-hearing adults. As a telephone test: sensitivity 0.91, specificity 0.93.</td></tr>
+    <tr><td>Word learning and recall</td><td>10/66 adaptation of CERAD (Hindi list)</td><td>The 10/66 algorithm, including India, had 94% sensitivity in low-education groups. ICMR-NCTB delayed recall: AUC 0.79–0.94.</td></tr>
+    <tr><td>Animal naming</td><td>Category fluency, 60 s</td><td>ICMR-NCTB: AUC 0.77–0.99 by language. LASI-DAD norms by education.</td></tr>
+    <tr><td>Mood</td><td>GDS-5 (GDS-H wording), PHQ-2</td><td>Rural Hindi sample, median schooling 0: GDS-5 87% / 87%.</td></tr>
+    <tr><td>Family view</td><td>Brief CSI-D, 6 items</td><td>India: AUROC 0.97 (clinic sample, likely optimistic).</td></tr>
+    <tr><td>Healthy ageing</td><td>WHO ICOPE Step 1</td><td>India was in WHO's first ICOPE pilot. AIIMS Delhi screens 4,500+ elders a year.</td></tr>
+  </table>
+  <p class="foot">Thresholds in the prototype are provisional until our own validation study (slide 12).</p>
+</section>
+
+<section data-n="8">
+  <p class="kicker">Addressable market</p>
+  <h2>A screening line item that states already need, priced below a single private test.</h2>
+  <div class="cols">
+    <table>
+      <tr><th>Layer</th><th>Arithmetic</th><th>Per year</th></tr>
+      <tr><td><b>TAM</b></td><td>17.2 crore people over 60 (2026, interpolated) × 1 check × ₹25</td><td><b>₹430 crore</b></td></tr>
+      <tr><td><b>SAM</b></td><td>Never schooled (56.5%), where text tools fail: 9.7 crore × ₹25</td><td><b>₹243 crore</b></td></tr>
+      <tr><td><b>SOM (year 3)</b></td><td>2% of 1.86 lakh AAMs ≈ 3,700 × ~550 elders × 50% uptake ≈ 10 lakh checks × ₹25</td><td><b>₹2.5 crore</b></td></tr>
+    </table>
+    <div>
+      <p><b>Why ₹25 per completed check</b></p>
+      <ul class="small">
+        <li>The ASHA incentive is ₹10 per CBAC form.</li>
+        <li>AI screening at state volume costs about ₹100 per screen (Niramai).</li>
+        <li>A private audiometry test costs ₹400–1,800 in Bengaluru, and a neuropsychiatrist consult ₹1,500–2,000.</li>
+      </ul>
+      <p class="small muted" style="margin-top:14px;">Adjacent value: the India hearing-aid market is about US$250 million a year, and Rashtriya Vayoshri Yojana has given 46 lakh+ devices to 8.5 lakh seniors since 2017. ShrutiSmriti finds the people those camps are meant for.</p>
+    </div>
+  </div>
+  <p class="foot">Sources: UNFPA 2023; LASI W1; AAM dashboard; NHM ASHA incentives (Jul 2025); Niramai/BII; 1mg, Practo listings; MarketsandMarkets/IMARC; MoSJE RVY data (Oct 2025).</p>
+</section>
+
+<section class="dense" data-n="9">
+  <p class="kicker">Go-to-market</p>
+  <h2>Prove it in Karnataka, ride existing programmes, and stay free for families.</h2>
+  <div class="cols">
+    <ol>
+      <li><b>Pilot (months 0–3):</b> two Ayushman Arogya Mandirs in Bengaluru and one in rural Karnataka, with 500 elders, alongside the validation study.</li>
+      <li><b>State pilots:</b> Karnataka's Government First programme gives work orders of up to ₹25 lakh. Kerala plans yearly memory screening for everyone over 60 and is seeking a validated tool (Oct 2026).</li>
+      <li><b>Scale:</b> a per-completed-check line in the state NHM plan (PIP), procured like other digital screening.</li>
+      <li><b>Fulfilment partners:</b> ALIMCO / Rashtriya Vayoshri Yojana camps for hearing aids, NPHCE clinics and Nightingales Medical Trust memory clinics in Bengaluru.</li>
+    </ol>
+    <div class="card">
+      <h3>Distribution that grows itself</h3>
+      <ul class="small">
+        <li><b>Family mode is free.</b> A WhatsApp link from a child in the city to a parent in the village spreads the check and builds demand at the health centre.</li>
+        <li><b>CSR:</b> Schedule VII covers preventive health and senior citizens. HelpAge India already trains frontline workers on dementia.</li>
+        <li><b>Later:</b> insurers' senior plans and memory clinics, as a pre-screen.</li>
+      </ul>
+    </div>
+  </div>
+  <p class="foot">Sources: YourStory (Karnataka Government First, Nov 2026); Outlook Money (Kerala dementia plan, Oct 2026); CSR Schedule VII; HelpAge India.</p>
+</section>
+
+<section data-n="10">
+  <p class="kicker">Third-party dependencies</p>
+  <h2>What we rely on, what it costs, and what happens if it goes away.</h2>
+  <table>
+    <tr><th>Dependency</th><th>Used for</th><th>Cost</th><th>Risk and fallback</th></tr>
+    <tr><td>Wispr Flow</td><td>Main voice input: Flow types the elder's words into the answer box</td><td>Free Basic tier; Pro is per seat (about US$12–15/month). API access by approval.</td><td>Needs Android 13+ or a laptop; Indic accuracy still maturing. Fallbacks: browser listener, Sarvam, tap. Ask Wispr for a public-health programme.</td></tr>
+    <tr><td>Chrome Web Speech API</td><td>Auto-timed hearing rounds; fallback listening</td><td>Free, no key</td><td>Chrome only, about 10 Indian language codes, audio goes to Google, no service guarantee.</td></tr>
+    <tr><td>Sarvam AI</td><td>Bulbul voice, pre-rendered once (471 clips, 11 languages); optional Saaras speech-to-text</td><td>Pre-render ≤ ₹34, one time. Speech-to-text ₹0.49/min (₹100 free credit ≈ 200 min).</td><td>Paid at scale; 60 requests/min. Fallback: AI4Bharat IndicConformer (MIT) and Indic Parler-TTS (Apache-2.0), self-hosted.</td></tr>
+    <tr><td>Groq / Gemini (optional)</td><td>Map one unfamiliar animal word</td><td>Free tiers</td><td>Gemini free terms forbid health data, so only single words are sent. Removable: the built-in lexicon works alone.</td></tr>
+    <tr><td>Vercel</td><td>Live demo hosting</td><td>Free Hobby plan</td><td>Non-commercial only. Production moves to state or NIC cloud via the Docker image.</td></tr>
+  </table>
+</section>
+
+<section data-n="11">
+  <p class="kicker">Regulation and safety</p>
+  <h2>Framed as an awareness and referral check, on a clear path to a Class B licence.</h2>
+  <div class="cols">
+    <ul>
+      <li><b>CDSCO Medical Device Software guidance</b> (21 Jul 2026) classes software by purpose. Screening and triage is a medical purpose. A memory referral is likely Class B; hearing is likely Class A.</li>
+      <li>The prototype never names a disease, always says "not a diagnosis", and asks for clinical assessment. The licence follows the validation study.</li>
+      <li><b>DPDP Rules 2025:</b> the notice is read aloud in the elder's language, consent is given by voice, and data stays on the device by design.</li>
+    </ul>
+    <div class="card">
+      <h3>Honest about accuracy</h3>
+      <p>Where 7.4% have dementia, even a check that is 85% sensitive and 85% specific gives about 1 true case per 3 "red" results. ShrutiSmriti is a triage step that brings the right people to a doctor sooner, rechecks amber before referral, and keeps every recording for review.</p>
+    </div>
+  </div>
+  <p class="foot">Sources: CDSCO/MD/GD/MDSW/01/2026; DPDP Rules notified 13–14 Nov 2025.</p>
+</section>
+
+<section data-n="12">
+  <p class="kicker">How we will know it works</p>
+  <h2>A validation study first, then measured impact in the field.</h2>
+  <div class="cols">
+    <div>
+      <p><b>Validation (STARD 2015, TRIPOD+AI, registered on CTRI)</b></p>
+      <ul class="small">
+        <li>About 465 elders: 100 with dementia, 115 with MCI, 250 normal. At least half never schooled. Kannada and Hindi.</li>
+        <li>Reference standard: consensus diagnosis (ICMR-NCTB, CDR, informant), pure-tone audiometry, psychiatrist interview.</li>
+        <li>With a Bengaluru memory clinic; we would approach NIMHANS and CBR-IISc.</li>
+      </ul>
+    </div>
+    <table>
+      <tr><th>Measure</th><th>Target</th></tr>
+      <tr><td>Dementia cases flagged</td><td>≥ 85%, with less than 5 points' gap between people who can and cannot read</td></tr>
+      <tr><td>Automatic vs trained human scoring</td><td>Agreement (kappa) ≥ 0.9</td></tr>
+      <tr><td>Completion</td><td>≥ 90% finish, in 8 minutes or less</td></tr>
+      <tr><td>Referral completion</td><td>≥ 60% of red results see a doctor within 30 days</td></tr>
+      <tr><td>Treatable causes</td><td>Every red result gets B12 and TSH ordered; count treated</td></tr>
+    </table>
+  </div>
+</section>
+
+<section data-n="13">
+  <p class="kicker">Roadmap</p>
+  <h2>From a working prototype to the screening tool states are looking for.</h2>
+  <div class="cols3">
+    <div class="card"><h3>Next 3 months</h3><ul class="small"><li>Native-speaker review of every language pack.</li><li>Pilot at 3 Ayushman Arogya Mandirs.</li><li>Validation study started.</li></ul></div>
+    <div class="card"><h3>6–12 months</h3><ul class="small"><li>ABHA-linked referral tracking.</li><li>Anonymised district dashboard for NPHCE officers.</li><li>Direct Wispr Flow API integration.</li></ul></div>
+    <div class="card"><h3>Beyond</h3><ul class="small"><li>On-device Indian speech recognition (IndicConformer) for villages without network.</li><li>A caregiver voice track.</li><li>A CDSCO Class B licence.</li></ul></div>
+  </div>
+  <p style="margin-top:30px;"><b>What the prototype does today:</b> the full voice check in tap, Flow, browser and Sarvam modes; hearing staircase; scoring with 83 unit tests; result card, doctor's note, entitlement router, ASHA list, family mode and self-check. It runs with <b>docker compose up</b> and no keys.</p>
+</section>
+
+<section data-n="14">
+  <p class="kicker">Sources</p>
+  <h2>Where the numbers come from</h2>
+  <ul class="small" style="columns:2; column-gap:40px;">
+    <li>LASI-DAD prevalence: pmc.ncbi.nlm.nih.gov/articles/PMC10338640</li>
+    <li>LASI Wave 1 factsheet: iipsindia.ac.in (LASI_W1_Elderly_India.pdf)</li>
+    <li>MoHFW MNS training manual for Medical Officers: nhsrcindia.org</li>
+    <li>10/66 algorithm: doi.org/10.1016/S0140-6736(03)12772-9</li>
+    <li>ICMR-NCTB: frontiersin.org/journals/neurology (fneur.2021.661269)</li>
+    <li>Hindi DIN: doi.org/10.1007/s12070-024-04606-x</li>
+    <li>Antiphasic DIN: doi.org/10.1097/aud.0000000000000775</li>
+    <li>Telephone DIN: pubmed.ncbi.nlm.nih.gov/14974624</li>
+    <li>GDS in rural Hindi speakers: pubmed.ncbi.nlm.nih.gov/38689281</li>
+    <li>Brief CSI-D: pmc.ncbi.nlm.nih.gov/articles/PMC3427892</li>
+    <li>WHO ICOPE Handbook, 2nd ed. (2024)</li>
+    <li>Lancet Commission on dementia (2024)</li>
+    <li>TREATDEM, NIMHANS: Canadian Journal of Neurological Sciences</li>
+    <li>SANSCOG, CBR-IISc: cbr-iisc.ac.in</li>
+    <li>UNFPA India Ageing Report 2023</li>
+    <li>AAM dashboard: aam.mohfw.gov.in</li>
+    <li>Rashtriya Vayoshri Yojana: alimco.in; newsonair.gov.in</li>
+    <li>CDSCO MDSW guidance (Jul 2026): cdsco.gov.in</li>
+    <li>Sarvam pricing: docs.sarvam.ai; Wispr Flow languages: docs.wisprflow.ai</li>
+    <li>Karnataka Government First: yourstory.com (Nov 2026)</li>
+  </ul>
+  <p class="foot">ShrutiSmriti · built by voice with Wispr Flow · an awareness and referral check, not a diagnosis.</p>
+</section>
+
+</body>
+</html>
