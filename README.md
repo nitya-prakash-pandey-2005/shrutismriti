@@ -144,3 +144,7 @@ Key sources:
 - Brief CSI-D: https://pmc.ncbi.nlm.nih.gov/articles/PMC3427892
 - Rashtriya Vayoshri Yojana: https://alimco.in/WriteReadData/UserFiles/file/Rashtriya%20Vayoshri%20Yojana.pdf
 - CDSCO MDSW guidance: https://www.cdsco.gov.in/opencms/export/sites/CDSCO_WEB/Pdf-documents/Guidance-document-on-Medical-Device-Software-under-MDR-2017.pdf
+
+## Licence
+
+The code is MIT-licensed (see `LICENSE`). Clinical instruments, fonts and voice clips keep their own terms, listed in `THIRD_PARTY_NOTICES.md`.
