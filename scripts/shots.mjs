@@ -143,6 +143,7 @@ await p.type("#fn", "Ramamma");
 await p.type("#fa", "72");
 await shot(p, "family-desk");
 await go(p, "/r/1garbage");
+await p.waitForSelector("h2", { timeout: 10000 });
 const broken = await p.$eval("h2", (e) => e.textContent);
 if (!/incomplete/.test(broken)) errors.push("broken family link did not show the 'incomplete' message");
 await go(p, "/selfcheck");
