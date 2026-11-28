@@ -21,7 +21,7 @@ export default function Home() {
           <div><b>56.5%</b><dd>of Indians over 60 never went to school. The usual memory test asks them to read and write.</dd></div>
           <div><b>8 minutes</b><dd>Hearing in noise, ten words, animal naming, mood, eating, seeing and a chair rise.</dd></div>
           <div><b>23</b><dd>languages listed: all 22 official languages of India, and English.</dd></div>
-          <div><b>On this phone</b><dd>Results stay on the device. Nothing is uploaded.</dd></div>
+          <div><b>On this phone</b><dd>Results stay on the device. Speech is turned into text by the listening service you choose.</dd></div>
         </dl>
       </section>
 

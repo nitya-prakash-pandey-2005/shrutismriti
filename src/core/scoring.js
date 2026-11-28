@@ -37,7 +37,7 @@ export function icopeCard(a) {
     mobility: domain(has(a.chairRiseSeconds) && a.chairRiseSeconds > 14 ? ["chair_rise_slow"] : [], !has(a.chairRiseSeconds)),
     nutrition: domain(pick([[a.weightLoss, "weight_loss"], [a.appetiteLoss, "appetite_loss"]])),
     vision: domain(pick([[a.visionTrouble, "vision_trouble"], [a.eyeProblem, "eye_problem"]])),
-    hearing: domain(pick([[a.hearingRefer, "din_refer"], [a.hearingSelf, "hearing_self_report"]])),
+    hearing: domain(pick([[a.hearingRefer, "din_refer"], [a.hearingSelf, "hearing_self_report"]]), a.hearingTested === false && !a.hearingSelf),
     mood: domain(pick([[a.phq2Yes, "phq2_yes"], [has(a.gds5) && a.gds5 >= 3, "gds5_high"]])),
   };
 }

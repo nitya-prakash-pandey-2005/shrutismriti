@@ -8,6 +8,7 @@ import Elders from "./screens/Elders.jsx";
 import FamilyLink from "./screens/FamilyLink.jsx";
 import Received from "./screens/Received.jsx";
 import SelfCheck from "./screens/SelfCheck.jsx";
+import ErrorBoundary from "./ui/ErrorBoundary.jsx";
 
 const NAV = [["/", "Home"], ["/setup", "New check"], ["/elders", "My elders"], ["/family", "Far away"]];
 
@@ -34,7 +35,7 @@ export default function App() {
           {NAV.map(([to, label]) => <a key={to} href={`#${to}`} aria-current={here === to ? "page" : undefined}>{label}</a>)}
         </nav>
       </header>
-      <main id="main" data-path={path}>{page}</main>
+      <main id="main" data-path={path}><ErrorBoundary key={path}>{page}</ErrorBoundary></main>
       <footer className="footnote">ShrutiSmriti is an awareness and referral check, not a diagnosis. Results stay on this device. Built by voice with Wispr Flow.</footer>
     </div>
   );

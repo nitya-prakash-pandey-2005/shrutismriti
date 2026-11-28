@@ -18,7 +18,8 @@ export function summarise(session, previous = null) {
   const gds5 = (a.gds5 ?? []).length ? (a.gds5 ?? []).filter((ans, i) => ans && ans === GDS_CONCERN_IF[i]).length : null;
   const phq2Yes = (a.phq2 ?? []).includes("yes");
   const informant = (a.csid ?? []).length ? yesCount(a.csid) : null;
-  const orientationErrors = a.orientation ? [a.orientation.day, a.orientation.place].filter((v) => v === false).length : null;
+  // An item that was asked and not answered correctly ("No answer" included) is an error, as in ICOPE.
+  const orientationErrors = a.orientation ? ["day", "place"].filter((k) => k in a.orientation && a.orientation[k] !== true).length : null;
   const animals = num(a.animals?.count);
   const delayed = num(a.delayed);
 
@@ -31,6 +32,7 @@ export function summarise(session, previous = null) {
     visionTrouble: a.icope?.visionTrouble === true,
     eyeProblem: a.icope?.eyeProblem === true,
     hearingRefer,
+    hearingTested: srt !== null,
     hearingSelf: a.icope?.hearingSelf === true,
     phq2Yes,
     gds5,

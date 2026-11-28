@@ -11,7 +11,7 @@ export async function health() {
     json: {
       ok: true,
       stt: Boolean(env("SARVAM_API_KEY")),
-      llm: Boolean(env("GROQ_API_KEY") || env("GEMINI_API_KEY")),
+      llm: Boolean(env("GROQ_API_KEY")), // Gemini's free tier forbids health data, so it is never used here
       wispr: Boolean(env("WISPR_API_KEY")),
     },
   };
@@ -51,12 +51,11 @@ const IDS = ANIMALS.map((a) => a.id);
  * Only single words are ever sent: no names, no answers, no health data.
  */
 export async function animalMap({ words, lang = "" }) {
-  if (!Array.isArray(words) || words.length > 20 || words.some((w) => typeof w !== "string" || !w || w.length > 24)) {
+  if (!Array.isArray(words) || words.length > 20 || words.some((w) => typeof w !== "string" || !w || w.length > 24 || !/^[\p{L}\p{M}]+$/u.test(w))) {
     return { status: 400, json: { error: "Send up to 20 single words of 24 characters or fewer" } };
   }
   const providers = [
     env("GROQ_API_KEY") && { url: "https://api.groq.com/openai/v1/chat/completions", key: env("GROQ_API_KEY"), model: "openai/gpt-oss-20b" },
-    env("GEMINI_API_KEY") && { url: "https://generativelanguage.googleapis.com/v1beta/openai/chat/completions", key: env("GEMINI_API_KEY"), model: "gemini-3.5-flash-lite" },
   ].filter(Boolean);
   if (!providers.length) return { status: 200, json: { map: {} } };
   const prompt = `These words were said while naming animals in an Indian language (${lang || "unknown"}). For each word, give the matching id from this list, or null if it is not an animal or not on the list.\nIds: ${IDS.join(", ")}\nWords: ${JSON.stringify(words)}\nReply with JSON only: {"map": {"<word>": "<id or null>"}}`;

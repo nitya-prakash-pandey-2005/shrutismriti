@@ -4,6 +4,6 @@
   "buildCommand": "npm run build",
   "outputDirectory": "dist",
   "headers": [
-    { "source": "/voice/(.*)", "headers": [{ "key": "Cache-Control", "value": "public, max-age=604800, immutable" }] }
+    { "source": "/voice/(.*).mp3", "headers": [{ "key": "Cache-Control", "value": "public, max-age=604800, immutable" }] }
   ]
 }

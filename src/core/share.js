@@ -37,3 +37,38 @@ export async function decodeResult(s) {
     return null;
   }
 }
+
+const COLOURS = ["green", "amber", "red"];
+const STATUSES = ["ok", "care", "not_done"];
+const DOMAIN_IDS = ["cognition", "hearing", "mood", "mobility", "nutrition", "vision"];
+
+/** Check and clean a decoded result before showing it. Unknown colour or a non-object gives null. */
+export function validResult(o) {
+  if (!o || typeof o !== "object" || !COLOURS.includes(o.colour)) return null;
+  const str = (v, max = 80) => (typeof v === "string" ? v.slice(0, max) : "");
+  const num = (v) => (typeof v === "number" && Number.isFinite(v) ? v : null);
+  const strs = (v) => (Array.isArray(v) ? v.filter((x) => typeof x === "string").slice(0, 20) : []);
+  const sc = o.scores && typeof o.scores === "object" ? o.scores : {};
+  const icope = {};
+  for (const k of DOMAIN_IDS) {
+    const d = o.icope?.[k];
+    if (d && STATUSES.includes(d.status)) icope[k] = { status: d.status, reasons: strs(d.reasons) };
+  }
+  return {
+    v: 1,
+    name: str(o.name),
+    age: num(o.age),
+    lang: typeof o.lang === "string" && /^[a-z]{2,3}$/.test(o.lang) ? o.lang : "en",
+    at: typeof o.at === "string" && !Number.isNaN(Date.parse(o.at)) ? o.at : new Date(0).toISOString(),
+    colour: o.colour,
+    hearingRefer: o.hearingRefer === true,
+    concerns: strs(o.concerns),
+    routes: strs(o.routes),
+    icope,
+    scores: {
+      srt: num(sc.srt), animals: num(sc.animals), delayed: num(sc.delayed),
+      trials: Array.isArray(sc.trials) ? sc.trials.filter((n) => typeof n === "number").slice(0, 3) : [],
+      gds5: num(sc.gds5),
+    },
+  };
+}

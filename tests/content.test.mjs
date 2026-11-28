@@ -68,3 +68,11 @@ test("a language without its own pack falls back to a close one and says so", ()
   const unknown = loadContent("xx");
   assert.equal(unknown.code, "en");
 });
+
+
+test("consent tells the truth: results stay on the phone, speech is turned into text by a service", () => {
+  const en = loadContent("en").prompts.consent;
+  assert.ok(!/voice stays/i.test(en), "must not claim the voice stays on the phone");
+  assert.match(en, /results stay on this phone/i);
+  assert.match(loadContent("hi").prompts.consent, /नतीजे/);
+});

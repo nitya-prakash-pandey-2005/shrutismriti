@@ -1,11 +1,19 @@
 // Tiny hash router: #/path/parts?query
 import { useEffect, useState } from "react";
 
-function parse() {
-  const h = decodeURI(window.location.hash.replace(/^#/, "")) || "/";
+/** Parse "#/path/parts?query". A broken escape (a truncated WhatsApp link) never throws. */
+export function parseHash(hash) {
+  const raw = String(hash || "").replace(/^#/, "");
+  let h;
+  try { h = decodeURI(raw); } catch { h = raw; }
+  h = h || "/";
   const [path, qs] = h.split("?");
-  return { path, parts: path.split("/").filter(Boolean), query: Object.fromEntries(new URLSearchParams(qs || "")) };
+  let query = {};
+  try { query = Object.fromEntries(new URLSearchParams(qs || "")); } catch { query = {}; }
+  return { path, parts: path.split("/").filter(Boolean), query };
 }
+
+const parse = () => parseHash(window.location.hash);
 
 export function useRoute() {
   const [route, setRoute] = useState(parse);

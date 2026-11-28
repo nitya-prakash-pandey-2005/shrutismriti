@@ -30,3 +30,14 @@ test("animal helper refuses long lists and long words (it only ever sees single 
   assert.equal((await animalMap({ words: ["x".repeat(30)] })).status, 400);
   assert.equal((await animalMap({ words: "dog" })).status, 400);
 });
+
+
+test("animal helper accepts single words only, never phrases", async () => {
+  assert.equal((await animalMap({ words: ["mera beta Ramesh"] })).status, 400);
+  assert.equal((await animalMap({ words: ["naayi"] })).status, 200);
+});
+
+test("the word helper never uses Gemini's free tier (its terms forbid health data)", async () => {
+  process.env.GEMINI_API_KEY = "test-only";
+  try { assert.equal((await health()).json.llm, false); } finally { delete process.env.GEMINI_API_KEY; }
+});

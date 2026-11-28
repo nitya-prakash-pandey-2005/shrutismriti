@@ -1,6 +1,6 @@
 // A result that arrived through a family link. The data travels inside the link; nothing is fetched or stored.
 import { useEffect, useState } from "react";
-import { decodeResult } from "../core/share.js";
+import { decodeResult, validResult } from "../core/share.js";
 import { routeInfo } from "../core/router.js";
 import ResultView from "../ui/ResultView.jsx";
 import { fmtDate } from "../ui/labels.js";
@@ -8,7 +8,7 @@ import { DIN_CUTOFF } from "../core/din.js";
 
 export default function Received({ code }) {
   const [r, setR] = useState(undefined);
-  useEffect(() => { decodeResult(code).then(setR); }, [code]);
+  useEffect(() => { decodeResult(code).then((o) => setR(validResult(o))); }, [code]);
   if (r === undefined) return <p className="muted">Opening the result…</p>;
   if (!r || !r.colour) {
     return (

@@ -39,8 +39,13 @@ test("parseDigits splits a run of numerals typed as one number", () => {
   assert.deepEqual(parseDigits("472.", hiDigits), [4, 7, 2]);
 });
 
-test("parseDigits accepts common English mishearings", () => {
-  assert.deepEqual(parseDigits("for ate to", hiDigits), [4, 8, 2]);
+test("parseDigits accepts English mishearings only when the language is English", () => {
+  const enDigits = { one: 1, two: 2, to: 2, too: 2, three: 3, four: 4, for: 4, five: 5, six: 6, seven: 7, eight: 8, ate: 8, nine: 9 };
+  assert.deepEqual(parseDigits("for ate to", enDigits), [4, 8, 2]);
+});
+
+test("Hinglish fillers like 'to' are not digits", () => {
+  assert.deepEqual(parseDigits("char to saat do", hiDigits), [4, 7, 2]);
 });
 
 test("parseDigits returns empty for silence or off-task speech", () => {
@@ -81,10 +86,27 @@ test("yesNo hears yes and no in any script", () => {
   assert.equal(yesNo("no no", YES, NO), "no");
 });
 
-test("yesNo: 'no' wins when both are said, nothing heard gives null", () => {
-  assert.equal(yesNo("haan... nahi", YES, NO), "no");
+test("yesNo: yes and no together is unclear (null), nothing heard gives null", () => {
+  assert.equal(yesNo("haan... nahi", YES, NO), null);
+  assert.equal(yesNo("हाँ ना", YES, NO), null, "emphatic Hindi yes must not read as no");
+  assert.equal(yesNo("हाँ, कोई परेशानी नहीं", YES, NO), null);
   assert.equal(yesNo("pata nahi", YES, NO), null, "'don't know' is not a no");
   assert.equal(yesNo("मालूम नहीं", YES, NO), null);
   assert.equal(yesNo("nahin", YES, ["nahi"]), null, "yes/no words match exactly, never fuzzily");
   assert.equal(yesNo("", YES, NO), null);
+});
+
+
+test("matchWords gives no credit for look-alike words (पानी is not रानी, ghar is not ghaas, bahu is not baju)", () => {
+  assert.equal(matchWords("पानी", hiList).size, 0);
+  assert.equal(matchWords("ghar", hiList).size, 0);
+  assert.equal(matchWords("bahu", hiList).size, 0);
+});
+
+test("matchWords accepts plurals and endings (किताबें, kitaben) with the real Hindi list", async () => {
+  const { loadContent } = await import("../src/content/index.js");
+  const real = loadContent("hi").wordList;
+  assert.deepEqual([...matchWords("किताबें", real)], ["book"]);
+  assert.deepEqual([...matchWords("kitaben", real)], ["book"]);
+  assert.equal(matchWords("पानी ghar bahu", real).size, 0);
 });

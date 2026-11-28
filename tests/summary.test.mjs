@@ -71,3 +71,17 @@ test("a clear drop from the person's last check turns green into amber", () => {
   assert.equal(s.colour, "amber");
   assert.equal(s.dropFromLast, true);
 });
+
+
+test("'No answer' to the day or place counts as an orientation error", () => {
+  const s = summarise(withAnswers({ orientation: { day: null, place: true } }));
+  assert.equal(s.scores.orientationErrors, 1);
+  assert.ok(s.concerns.includes("orientation"));
+});
+
+test("a skipped hearing test shows 'not done', never 'no concern'", () => {
+  const s = summarise(withAnswers({ din: null }));
+  assert.equal(s.icope.hearing.status, "not_done");
+  const said = summarise(withAnswers({ din: null, icope: { ...base.answers.icope, hearingSelf: true } }));
+  assert.equal(said.icope.hearing.status, "care");
+});

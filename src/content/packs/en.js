@@ -2,7 +2,7 @@
 export default {
   review: "team-reviewed",
   ui: { start: "Start", next: "Next", yes: "Yes", no: "No", repeat: "Say again" },
-  digits: { one: 1, two: 2, three: 3, four: 4, five: 5, six: 6, seven: 7, eight: 8, nine: 9 },
+  digits: { one: 1, won: 1, two: 2, to: 2, too: 2, three: 3, four: 4, for: 4, fore: 4, five: 5, six: 6, seven: 7, eight: 8, ate: 8, nine: 9 },
   yes: ["yes", "yeah", "yep", "haan", "ok", "okay", "sure", "right"],
   no: ["no", "nope", "not", "nahi"],
   words: {
@@ -14,7 +14,7 @@ export default {
     bus: ["bus"], rope: ["rope"], flower: ["flower", "flowers"], pot: ["pot"], rain: ["rain"],
   },
   prompts: {
-    consent: "Namaste. This is a short hearing and memory check. It is not a diagnosis. Your voice stays on this phone. Shall we begin? Please say yes or no.",
+    consent: "Namaste. This is a short hearing and memory check. It is not a diagnosis. The results stay on this phone. To understand your answers, a listening service turns your speech into words. Shall we begin? Please say yes or no.",
     hearingIntro: "Please put on the earphones. You will hear three numbers with some noise behind them. Say the three numbers you hear. If you are not sure, guess.",
     hearingNext: "Next numbers.",
     wordsIntro: "Now I will say ten words. Listen carefully. When I stop, say all the words you remember, in any order.",
