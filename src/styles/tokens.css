@@ -1,0 +1,43 @@
+/* ShrutiSmriti design tokens.
+   A calm clinical instrument: cool ward-wall paper, indigo ink for action and voice,
+   green / amber / red reserved for results only. Type: Atkinson Hyperlegible (made for low vision)
+   with Noto Sans for every Indian script and Noto Nastaliq for Urdu. */
+:root {
+  color-scheme: light;
+  --paper: #eef1f0;
+  --surface: #ffffff;
+  --ink: #15181e;
+  --ink-2: #4a5260;
+  --ink-3: #6b7380;
+  --line: #d3d9d6;
+  --line-2: #e4e8e6;
+  --indigo: #26368a;
+  --indigo-2: #3a4cb0;
+  --indigo-wash: #e4e8f6;
+  --ok: #17734a;
+  --ok-wash: #e2f2ea;
+  --warn: #8f5a00;
+  --warn-wash: #fbf0da;
+  --alert: #ae2a1f;
+  --alert-wash: #fbe5e2;
+  --focus: #f2b705;
+
+  --font: "Atkinson Hyperlegible", "Noto Sans Devanagari", "Noto Sans Bengali", "Noto Sans Tamil", "Noto Sans Telugu",
+    "Noto Sans Kannada", "Noto Sans Malayalam", "Noto Sans Gujarati", "Noto Sans Gurmukhi", "Noto Sans Oriya",
+    system-ui, sans-serif;
+  --font-urdu: "Noto Nastaliq Urdu", var(--font);
+
+  --t-xs: 0.8rem;
+  --t-s: 0.9rem;
+  --t-m: 1rem;
+  --t-l: 1.25rem;
+  --t-xl: 1.56rem;
+  --t-2xl: 1.95rem;
+  --t-3xl: 2.44rem;
+
+  --r-s: 10px;
+  --r-m: 16px;
+  --r-pill: 999px;
+  --shadow: 0 1px 0 rgba(21, 24, 30, 0.04), 0 8px 24px -12px rgba(21, 24, 30, 0.18);
+  --gutter: clamp(16px, 4vw, 40px);
+}

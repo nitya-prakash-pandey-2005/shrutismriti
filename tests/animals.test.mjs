@@ -63,3 +63,9 @@ test("an exact name wins over a near match of another animal (haans = duck, not 
   assert.deepEqual(scoreAnimals("haans", lx).unique, ["duck"]);
   assert.deepEqual(scoreAnimals("hans", lx).unique, ["swan"]);
 });
+
+test("firstSaid keeps the word the elder actually used for each animal", () => {
+  const r = scoreAnimals("kutta dog gaay", lex);
+  assert.equal(r.firstSaid.dog, "kutta");
+  assert.equal(r.firstSaid.cow, "gaay");
+});

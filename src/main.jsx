@@ -1,4 +1,27 @@
 import { createRoot } from "react-dom/client";
+import "@fontsource/atkinson-hyperlegible/400.css";
+import "@fontsource/atkinson-hyperlegible/700.css";
+import "@fontsource/noto-sans-devanagari/400.css";
+import "@fontsource/noto-sans-devanagari/700.css";
+import "@fontsource/noto-sans-bengali/400.css";
+import "@fontsource/noto-sans-bengali/700.css";
+import "@fontsource/noto-sans-tamil/400.css";
+import "@fontsource/noto-sans-tamil/700.css";
+import "@fontsource/noto-sans-telugu/400.css";
+import "@fontsource/noto-sans-telugu/700.css";
+import "@fontsource/noto-sans-kannada/400.css";
+import "@fontsource/noto-sans-kannada/700.css";
+import "@fontsource/noto-sans-malayalam/400.css";
+import "@fontsource/noto-sans-malayalam/700.css";
+import "@fontsource/noto-sans-gujarati/400.css";
+import "@fontsource/noto-sans-gujarati/700.css";
+import "@fontsource/noto-sans-gurmukhi/400.css";
+import "@fontsource/noto-sans-gurmukhi/700.css";
+import "@fontsource/noto-sans-oriya/400.css";
+import "@fontsource/noto-sans-oriya/700.css";
+import "@fontsource/noto-nastaliq-urdu/400.css";
+import "./styles/tokens.css";
+import "./styles/app.css";
 import App from "./App.jsx";
 
 createRoot(document.getElementById("root")).render(<App />);

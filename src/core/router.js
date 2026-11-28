@@ -70,3 +70,6 @@ export function routes({ age = null, hearingRefer = false, bplOrIncomeUnder15k =
 }
 
 export const ROUTE_IDS = Object.keys(ROUTES);
+
+/** A route's details by id (used when a result arrives through a family link), or null. */
+export const routeInfo = (id) => (ROUTES[id] ? make(id) : null);

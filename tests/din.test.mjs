@@ -77,3 +77,12 @@ test("referral cutoff is -5.6 dB (DIN-H)", () => {
   assert.equal(dinRefer(-11), false);
   assert.equal(dinRefer(null), false);
 });
+
+test("quick demo mode runs 8 rounds and averages rounds 5 to 8", () => {
+  const din = createDin({ trials: 8 });
+  [true, true, true, false, true, false, true, true].forEach((c) => din.answer(c));
+  assert.equal(din.done, true);
+  const later = din.history.slice(4).map((h) => h.snr);
+  assert.equal(din.srt(), later.reduce((a, b) => a + b, 0) / later.length);
+  assert.equal(din.trials, 8);
+});

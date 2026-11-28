@@ -50,9 +50,10 @@ export function makeTriplets(n = DIN_TRIALS, rand = Math.random) {
   return out.slice(0, n);
 }
 
-/** One adaptive run: starts at 0 dB, 4 dB steps for the first 3 trials, then 2 dB. */
-export function createDin() {
+/** One adaptive run: starts at 0 dB, 4 dB steps for the first 3 trials, then 2 dB. trials: 24 (8 = demo only). */
+export function createDin({ trials = DIN_TRIALS } = {}) {
   const din = {
+    trials,
     snr: 0,
     trial: 0,
     done: false,
@@ -63,7 +64,7 @@ export function createDin() {
       const step = din.history.length <= 3 ? 4 : 2;
       din.snr = Math.min(MAX_SNR, Math.max(MIN_SNR, din.snr + (correct ? -step : step)));
       din.trial = din.history.length;
-      din.done = din.history.length >= DIN_TRIALS;
+      din.done = din.history.length >= din.trials;
     },
     srt() {
       if (!din.done) return null;

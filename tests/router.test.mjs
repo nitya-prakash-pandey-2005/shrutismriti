@@ -45,3 +45,9 @@ test("UDID card holders with a hearing referral also see ADIP", () => {
 test("under 60 with nothing flagged returns no routes", () => {
   assert.deepEqual(routes({ age: 55 }), []);
 });
+
+import { routeInfo } from "../src/core/router.js";
+test("routeInfo gives a route's details by id, and null for unknown ids", () => {
+  assert.equal(routeInfo("telemanas").phone, "14416");
+  assert.equal(routeInfo("nope"), null);
+});

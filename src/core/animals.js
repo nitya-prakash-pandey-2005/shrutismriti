@@ -23,12 +23,13 @@ function findAnimal(candidate, lexicon) {
 /**
  * text: what was said in 60 seconds. lexicon: [{ id, cluster, forms }].
  * extra: optional { word: animalId } for words the lexicon lacks (from the optional helper).
- * Returns { unique, count, merged, repeats, intrusions, switches }.
+ * Returns { unique, count, merged, repeats, intrusions, switches, firstSaid }.
  */
 export function scoreAnimals(text, lexicon, extra = {}) {
   const t = tokens(text);
   const unique = [];
   const saidForms = new Map(); // id -> set of words used for it
+  const firstSaid = {};
   const clusters = [];
   const intrusions = [];
   let merged = 0;
@@ -37,6 +38,7 @@ export function scoreAnimals(text, lexicon, extra = {}) {
   const record = (id, cluster, word) => {
     if (!saidForms.has(id)) {
       saidForms.set(id, new Set([word]));
+      firstSaid[id] = word;
       unique.push(id);
       clusters.push(cluster ?? "other");
     } else if (saidForms.get(id).has(word)) {
@@ -61,5 +63,5 @@ export function scoreAnimals(text, lexicon, extra = {}) {
   let switches = 0;
   for (let i = 1; i < clusters.length; i++) if (clusters[i] !== clusters[i - 1]) switches++;
 
-  return { unique, count: unique.length, merged, repeats, intrusions, switches };
+  return { unique, count: unique.length, merged, repeats, intrusions, switches, firstSaid };
 }
