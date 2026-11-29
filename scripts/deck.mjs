@@ -16,6 +16,11 @@ const src = path.resolve("docs/deck/deck.html");
 const build = path.resolve("docs/deck/deck.build.html");
 const out = path.resolve("docs/deck/ShrutiSmriti-deck.pdf");
 
+// CSS masks and gradient text look right on screen but print as solid blocks in the PDF.
+const raw = fs.readFileSync(src, "utf8");
+const unsafe = ["mask-composite", "mask-image", "background-clip: text", "-webkit-mask"].filter((x) => raw.includes(x));
+if (unsafe.length) { console.error(`Print-unsafe CSS in deck.html (renders as solid colour in the PDF): ${unsafe.join(", ")}`); process.exit(1); }
+
 const missing = new Set();
 const html = fs.readFileSync(src, "utf8").replace(/<i data-i="(\w+)"(?: class="([^"]*)")?><\/i>/g, (_, name, cls) => {
   const Icon = icons[name];

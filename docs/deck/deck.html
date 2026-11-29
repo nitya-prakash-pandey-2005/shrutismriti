@@ -40,18 +40,16 @@ section {
     linear-gradient(160deg, #0c1030 0%, #070915 60%, #060814 100%);
 }
 section::before {
-  content: ""; position: absolute; inset: 0; pointer-events: none; opacity: .55;
+  content: ""; position: absolute; inset: 0; pointer-events: none; opacity: .35;
   background-image: linear-gradient(rgba(255,255,255,.03) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.03) 1px, transparent 1px);
   background-size: 48px 48px;
-  -webkit-mask-image: radial-gradient(ellipse at 40% 20%, #000 20%, transparent 75%); mask-image: radial-gradient(ellipse at 40% 20%, #000 20%, transparent 75%);
 }
 section > * { position: relative; }
 section::after { content: attr(data-n) "  ·  ShrutiSmriti"; position: absolute; right: 44px; bottom: 20px; color: var(--ink3); font-size: 12.5px; letter-spacing: .04em; }
 section > .logo-sm { position: absolute; right: 44px; top: 34px; width: 40px; height: 40px; border-radius: 11px; box-shadow: 0 6px 24px rgba(91,140,255,.35); }
 
 /* type */
-.k { font-family: var(--mono); font-size: 14px; letter-spacing: .16em; text-transform: uppercase; margin: 0 0 10px; align-self: flex-start;
-  background: var(--grad); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.k { font-family: var(--mono); font-size: 14px; letter-spacing: .16em; text-transform: uppercase; margin: 0 0 10px; align-self: flex-start; color: #8fb0ff; }
 h1, h2, h3, h4 { font-family: var(--disp); font-weight: 600; margin: 0; }
 h2 { font-size: 35px; line-height: 1.12; letter-spacing: -.022em; max-width: 1040px; margin-bottom: 8px; }
 .sub { font-size: 18.5px; color: var(--ink2); margin: 0 0 20px; max-width: 1000px; line-height: 1.4; }
@@ -62,8 +60,8 @@ b, strong { color: #fff; }
 .mono { font-family: var(--mono); }
 .lbl { font-family: var(--mono); font-size: 11.5px; letter-spacing: .12em; text-transform: uppercase; color: var(--ink3); }
 .foot { margin-top: auto; color: var(--ink3); font-size: 12.5px; line-height: 1.4; padding-right: 170px; }
-.num { font-family: var(--disp); font-weight: 700; letter-spacing: -.03em; line-height: 1; display: inline-block;
-  background: var(--grad); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.num { font-family: var(--disp); font-weight: 700; letter-spacing: -.03em; line-height: 1; display: inline-block; color: #a3b4ff; }
+.num.c2 { color: #6fdcf5; } .num.c3 { color: #c3a8ff; }
 .n52 { font-size: 52px; } .n40 { font-size: 40px; } .n32 { font-size: 32px; } .n26 { font-size: 26px; } .n22 { font-size: 22px; }
 
 /* icons */
@@ -77,9 +75,8 @@ b, strong { color: #fff; }
 /* boxes */
 .box { position: relative; background: var(--glass); border: 1px solid var(--line); border-radius: 18px; padding: 16px 18px; box-shadow: inset 0 1px 0 rgba(255,255,255,.06); }
 .box.top::before { content: ""; position: absolute; left: 18px; right: 18px; top: -1px; height: 3px; border-radius: 0 0 3px 3px; background: var(--grad); }
-.box.gb { border-color: transparent; background: linear-gradient(160deg, rgba(154,123,255,.14), rgba(47,213,240,.05)); }
-.box.gb::after { content: ""; position: absolute; inset: -1px; border-radius: inherit; padding: 1.5px; background: var(--grad); pointer-events: none;
-  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask-composite: exclude; }
+/* print-safe highlight: a solid accent border and a soft tint (CSS masks do not survive PDF printing) */
+.box.gb { border: 1.5px solid #6f86ff; background: linear-gradient(160deg, rgba(154,123,255,.17), rgba(47,213,240,.06)); box-shadow: 0 0 0 4px rgba(111,134,255,.08); }
 .box.alert { background: linear-gradient(160deg, rgba(251,113,133,.17), rgba(251,113,133,.04)); border-color: rgba(251,113,133,.45); }
 .box.haldi { background: linear-gradient(160deg, rgba(255,176,32,.15), rgba(255,176,32,.03)); border-color: rgba(255,176,32,.42); }
 .box.good { background: linear-gradient(160deg, rgba(61,220,151,.14), rgba(61,220,151,.03)); border-color: rgba(61,220,151,.4); }
@@ -282,9 +279,9 @@ ul.ticks li .lc { width: 18px; height: 18px; color: #8fa6ff; margin-top: 2px; }
     <div class="col" style="gap: 12px;">
       <div class="g2" style="gap: 12px;">
         <div class="box stat top"><span class="num n40">88 lakh</span><p>Indians over 60 live with dementia (7.4%). Most are <b>never diagnosed</b>.</p></div>
-        <div class="box stat top"><span class="num n40">4.3%</span><p>of elders with hearing loss use a hearing aid. Hearing loss is a top <b>changeable</b> dementia risk.</p></div>
+        <div class="box stat top"><span class="num n40 c2">4.3%</span><p>of elders with hearing loss use a hearing aid. Hearing loss is a top <b>changeable</b> dementia risk.</p></div>
         <div class="box stat top"><span class="num n40">~1 in 5</span><p>dementia cases in a NIMHANS series had a <b>treatable</b> contributor.</p></div>
-        <div class="box stat top"><span class="num n40">42%</span><p>of adults in a rural Karnataka cohort had low <b>vitamin B12</b>.</p></div>
+        <div class="box stat top"><span class="num n40 c2">42%</span><p>of adults in a rural Karnataka cohort had low <b>vitamin B12</b>.</p></div>
       </div>
       <div class="box row" style="padding: 12px 16px;"><span class="ico sm ch"><i data-i="Stethoscope"></i></span><p style="font-size:15.5px"><b>~2,500 neurologists</b> for 140 crore people.</p></div>
     </div>
@@ -311,7 +308,7 @@ ul.ticks li .lc { width: 18px; height: 18px; color: #8fa6ff; margin-top: 2px; }
     <div class="box top card" style="padding: 20px;">
       <span class="ico lg cc"><i data-i="HeartHandshake"></i></span>
       <h3>ASHAs and Medical Officers</h3>
-      <span class="num n40" style="margin: 6px 0 8px;">10.4 lakh</span>
+      <span class="num n40 c2" style="margin: 6px 0 8px;">10.4 lakh</span>
       <ul class="ticks">
         <li><i data-i="Building2"></i><span><b>1.86 lakh</b> Ayushman Arogya Mandirs.</span></li>
         <li><i data-i="ListChecks"></i><span>Elderly care is already one of the <b>12 required service packages</b>.</span></li>
@@ -321,7 +318,7 @@ ul.ticks li .lc { width: 18px; height: 18px; color: #8fa6ff; margin-top: 2px; }
     <div class="box top card" style="padding: 20px;">
       <span class="ico lg ch"><i data-i="Send"></i></span>
       <h3>Families far away</h3>
-      <span class="num n40" style="margin: 6px 0 8px;">1 link</span>
+      <span class="num n40 c3" style="margin: 6px 0 8px;">1 link</span>
       <ul class="ticks">
         <li><i data-i="Eye"></i><span>Children in cities watch a parent forget for years and call it old age.</span></li>
         <li><i data-i="MessageCircle"></i><span>Family mode: send the check on WhatsApp; the result comes back as a link.</span></li>
