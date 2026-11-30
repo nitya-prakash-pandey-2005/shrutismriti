@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { House, Mic, Users, Send, Activity, PlayCircle, Lock, Sun, Moon } from "lucide-react";
+import { House, Mic, Users, Send, Activity, PlayCircle, Lock, Sun, Moon, FileText, ClipboardCheck, Inbox } from "lucide-react";
 import { useRoute } from "./lib/router.js";
 import { getTheme, setTheme } from "./lib/theme.js";
 import { useSession } from "./store/session.js";
@@ -17,15 +17,15 @@ import SelfCheck from "./screens/SelfCheck.jsx";
 import ErrorBoundary from "./ui/ErrorBoundary.jsx";
 
 const TITLES = {
-  "/": ["Home", "Hearing and memory, by voice"],
-  "/setup": ["New check", "The helper fills this in once"],
-  "/check": ["Check in progress", "The elder answers by voice"],
-  "/result": ["Result", "Spoken in the elder's language"],
-  "/note": ["Doctor's note", "Print or save as PDF"],
-  "/elders": ["My elders", "Follow-ups and rechecks, on this phone"],
-  "/family": ["Far away", "Send the check to a parent"],
-  "/r": ["Result received", "Opened from a family link"],
-  "/selfcheck": ["Hearing self-check", "For the team: test and retest"],
+  "/": ["Home", House],
+  "/setup": ["New check", Mic],
+  "/check": ["Checking", PlayCircle],
+  "/result": ["Result", ClipboardCheck],
+  "/note": ["Doctor's note", FileText],
+  "/elders": ["My elders", Users],
+  "/family": ["Far away", Send],
+  "/r": ["Received", Inbox],
+  "/selfcheck": ["Self-check", Activity],
 };
 
 function useDue(path) {
@@ -58,71 +58,77 @@ export default function App() {
   else page = <Home />;
 
   const nav = [
-    { group: "Check", items: [
+    [
       { to: "/", label: "Home", icon: House },
       { to: "/setup", label: "New check", icon: Mic },
       ...(session ? [{ to: "/check", label: "Check in progress", icon: PlayCircle }] : []),
-    ] },
-    { group: "Follow up", items: [
+    ],
+    [
       { to: "/elders", label: "My elders", icon: Users, badge: due },
       { to: "/family", label: "Far away", icon: Send },
-    ] },
-    { group: "Team", items: [{ to: "/selfcheck", label: "Hearing self-check", icon: Activity }] },
+    ],
+    [{ to: "/selfcheck", label: "Hearing self-check", icon: Activity }],
   ];
   const tabs = [
     { to: "/", label: "Home", icon: House },
-    { to: session ? "/check" : "/setup", label: session ? "Continue" : "Check", icon: session ? PlayCircle : Mic, match: ["/setup", "/check"] },
+    { to: session ? "/check" : "/setup", label: session ? "Continue" : "Check", icon: session ? PlayCircle : Mic, match: ["/setup", "/check"], hero: true },
     { to: "/elders", label: "Elders", icon: Users, badge: due },
     { to: "/family", label: "Far away", icon: Send },
   ];
-  const [title, sub] = TITLES[here] || TITLES["/"];
+  const [title, TitleIcon] = TITLES[here] || TITLES["/"];
   const flip = () => { const t = theme === "night" ? "day" : "night"; setTheme(t); setThemeState(t); };
   const current = (it) => (it.match ? it.match.includes(here) : here === it.to) ? "page" : undefined;
+  const themeLabel = theme === "night" ? "Switch to daylight mode" : "Switch to night mode";
 
   return (
-    <div className="app">
+    <div className="app" data-route={here}>
       <aside className="side" aria-label="Main">
         <a className="brand" href="#/">
           <img src="/icon.svg" alt="" width="44" height="44" />
           <span><b>ShrutiSmriti</b><span lang="hi">श्रुति स्मृति</span></span>
         </a>
-        {nav.map((g) => (
-          <nav className="navgroup" key={g.group} aria-label={g.group}>
-            <span className="kicker">{g.group}</span>
-            {g.items.map((it) => (
-              <a key={it.to} className="navlink" href={`#${it.to}`} aria-current={current(it)}>
-                <it.icon size={20} aria-hidden="true" />{it.label}
-                {it.badge ? <span className="badge due" aria-label={`${it.badge} follow-ups due`}>{it.badge}</span> : null}
-              </a>
-            ))}
-          </nav>
-        ))}
+        <nav className="navgroup" aria-label="Pages">
+          {nav.map((items, gi) => (
+            <div className="navset" key={gi}>
+              {gi > 0 && <hr className="navsep" />}
+              {items.map((it) => (
+                <a key={it.to} className="navlink" href={`#${it.to}`} aria-current={current(it)}>
+                  <it.icon size={22} aria-hidden="true" />{it.label}
+                  {it.badge ? <span className="badge due" aria-label={`${it.badge} follow-ups due`}>{it.badge}</span> : null}
+                </a>
+              ))}
+            </div>
+          ))}
+        </nav>
         <div className="foot">
           <button type="button" className="switch" role="switch" aria-checked={theme === "day"} onClick={flip}>
-            <span className="track" aria-hidden="true" />Daylight mode
+            <Sun size={22} aria-hidden="true" className="sw-ico" /><span className="track" aria-hidden="true" /><span className="sw-label">Daylight</span>
           </button>
-          <p>An awareness and referral check, not a diagnosis. Built on Wispr Flow.</p>
+          <span className="lockline"><Lock size={18} aria-hidden="true" />On this phone</span>
+          <span className="credit">Built on Wispr Flow</span>
         </div>
       </aside>
 
       <div className="main">
         <header className="topbar">
-          <a className="mlogo" href="#/" aria-label="ShrutiSmriti home"><img src="/icon.svg" alt="" width="36" height="36" /></a>
-          <div className="title"><b>{title}</b><span>{sub}</span></div>
-          <span className="pill"><Lock size={14} aria-hidden="true" />Results stay on this phone</span>
-          <button type="button" className="iconbtn" onClick={flip} aria-label={theme === "night" ? "Switch to daylight mode" : "Switch to night mode"}>
-            {theme === "night" ? <Sun size={19} /> : <Moon size={19} />}
+          <a className="mlogo" href="#/" aria-label="ShrutiSmriti home"><img src="/icon.svg" alt="" width="40" height="40" /></a>
+          <span className="tbicon" aria-hidden="true"><TitleIcon size={24} /></span>
+          <div className="title"><b>{title}</b></div>
+          <span className="pill" title="Results stay on this phone"><Lock size={18} aria-hidden="true" /><span className="pill-t">Results stay on this phone</span></span>
+          <button type="button" className="iconbtn" onClick={flip} aria-label={themeLabel} title={themeLabel}>
+            {theme === "night" ? <Sun size={22} /> : <Moon size={22} />}
           </button>
         </header>
         <main id="main" className="content" data-path={path}><ErrorBoundary key={path}>{page}</ErrorBoundary></main>
-        <footer className="footnote">ShrutiSmriti is an awareness and referral check, not a diagnosis. Results stay on this device. Built by voice with Wispr Flow.</footer>
+        <footer className="footnote">Awareness and referral check, not a diagnosis. Built on Wispr Flow.</footer>
       </div>
 
       <nav className="bottomnav" aria-label="Main">
         {tabs.map((t) => (
-          <a key={t.label} href={`#${t.to}`} aria-current={current(t)}>
-            <t.icon size={22} aria-hidden="true" />{t.label}
-            {t.badge ? <span className="badge due">{t.badge}</span> : null}
+          <a key={t.label} href={`#${t.to}`} aria-current={current(t)} className={t.hero ? "hero-tab" : undefined}>
+            <span className="tab-ic"><t.icon size={t.hero ? 28 : 24} aria-hidden="true" /></span>
+            <span className="tab-l">{t.label}</span>
+            {t.badge ? <span className="badge due" aria-label={`${t.badge} follow-ups due`}>{t.badge}</span> : null}
           </a>
         ))}
       </nav>

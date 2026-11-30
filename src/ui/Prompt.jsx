@@ -1,4 +1,5 @@
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
+import { Volume2 } from "lucide-react";
 import { say, stopSpeaking } from "../voice/speaker.js";
 import { bcp, dirOf } from "../lib/i18n.js";
 
@@ -13,11 +14,19 @@ export default function Prompt({ code, k, text, en, onDone, autoplay = true }) {
   const owner = useRef({});
   const fired = useRef(false);
   const alive = useRef(true);
+  const root = useRef(null);
+  const [speaking, setSpeaking] = useState(false);
 
-  const speak = () =>
-    say({ code, key: k, text, bcp: bcp(code), id: owner.current }).then((how) => {
-      if (alive.current && how !== "stopped" && !fired.current) { fired.current = true; done.current?.(); }
+  const call = useRef(0);
+  const speak = () => {
+    const mine = ++call.current;
+    setSpeaking(true);
+    return say({ code, key: k, text, bcp: bcp(code), id: owner.current }).then((how) => {
+      if (!alive.current) return;
+      if (mine === call.current) setSpeaking(false); // a newer "Say it again" owns the highlight now
+      if (how !== "stopped" && !fired.current) { fired.current = true; done.current?.(); }
     });
+  };
 
   useEffect(() => {
     alive.current = true;
@@ -28,12 +37,19 @@ export default function Prompt({ code, k, text, en, onDone, autoplay = true }) {
     return () => { alive.current = false; stopSpeaking(id); };
   }, [code, k, text, autoplay]); // eslint-disable-line react-hooks/exhaustive-deps
 
+  // Bring the new question into view (gently, and not at all with reduced motion).
+  useEffect(() => {
+    const calm = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
+    root.current?.scrollIntoView?.({ block: "nearest", behavior: calm ? "auto" : "smooth" });
+  }, [k, text]);
+
   return (
-    <div className="prompt">
+    <div className="prompt" ref={root}>
       <p className="say" lang={code} dir={dirOf(code)}>{text}</p>
       {code !== "en" && en && <p className="gloss" lang="en">{en}</p>}
-      <button type="button" className="btn quiet small replay" onClick={speak}>
-        Say it again
+      <button type="button" className={`btn quiet replay${speaking ? " speaking" : ""}`} onClick={speak}>
+        <Volume2 size={24} aria-hidden="true" />
+        <span>Say it again</span>
       </button>
     </div>
   );

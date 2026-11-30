@@ -24,6 +24,8 @@ import "@fontsource-variable/space-grotesk";
 import "@fontsource-variable/jetbrains-mono";
 import "./styles/tokens.css";
 import "./styles/app.css";
+import "./styles/screens.css";
+import "./styles/steps.css";
 import App from "./App.jsx";
 import { applySavedTheme } from "./lib/theme.js";
 

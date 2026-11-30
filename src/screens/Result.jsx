@@ -1,7 +1,7 @@
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
+import { CalendarClock, CalendarDays, FileText, Send, Plus, ClipboardCheck, UserRound, Unlink } from "lucide-react";
 import { getCheck } from "../store/db.js";
 import { encodeResult } from "../core/share.js";
-import { CalendarClock, FileText, Send, Plus } from "lucide-react";
 import { say, stopSpeaking, setVoiceProfile } from "../voice/speaker.js";
 import { voiceProfile } from "../core/voiceprofile.js";
 import FollowUpPlan from "../ui/FollowUpPlan.jsx";
@@ -9,6 +9,7 @@ import { pack, bcp } from "../lib/i18n.js";
 import { go } from "../lib/router.js";
 import ResultView from "../ui/ResultView.jsx";
 import { VERDICT, fmtDate } from "../ui/labels.js";
+import { Screen, Chip, ActionBar, BigAction, IconTile, Loading, Empty, LinkBox } from "../ui/kit.jsx";
 
 export function sharePayload(c) {
   const s = c.summary;
@@ -20,24 +21,45 @@ export function sharePayload(c) {
   };
 }
 
+// The spoken verdict, then the hearing-care sentence when hearing was referred. Used for the auto-speak and "Hear again".
+// `isCurrent` lets a newer run (or leaving the page) cancel the rest of an older run, so the two
+// sentences never interleave or play on the next page.
+async function speakVerdict(c, isCurrent) {
+  const p = pack(c.lang);
+  const how = await say({ code: c.lang, key: VERDICT[c.summary.colour].key, text: p.prompts[VERDICT[c.summary.colour].key], bcp: bcp(c.lang) });
+  if (how === "stopped" || !isCurrent()) return;
+  if (c.summary.hearingRefer) await say({ code: c.lang, key: "hearingCare", text: p.prompts.hearingCare, bcp: bcp(c.lang) });
+}
+
 export default function Result({ id }) {
   const [c, setC] = useState(undefined);
   const [link, setLink] = useState("");
+  const runId = useRef(0);
   useEffect(() => { getCheck(id).then(setC); }, [id]);
 
   useEffect(() => {
     if (!c) return undefined;
-    const p = pack(c.lang);
     setVoiceProfile(voiceProfile(c));
-    (async () => {
-      await say({ code: c.lang, key: VERDICT[c.summary.colour].key, text: p.prompts[VERDICT[c.summary.colour].key], bcp: bcp(c.lang) });
-      if (c.summary.hearingRefer) await say({ code: c.lang, key: "hearingCare", text: p.prompts.hearingCare, bcp: bcp(c.lang) });
-    })();
-    return () => { stopSpeaking(); setVoiceProfile(); };
+    const run = ++runId.current;
+    speakVerdict(c, () => runId.current === run);
+    return () => { runId.current++; stopSpeaking(); setVoiceProfile(); };
   }, [c?.id]); // eslint-disable-line react-hooks/exhaustive-deps
 
-  if (c === undefined) return <p className="muted">Loading…</p>;
-  if (!c) return <div className="panel" style={{ maxWidth: 680 }}><h2>Result not found on this phone</h2><button type="button" className="btn" onClick={() => go("/elders")}>My elders</button></div>;
+  const replay = useCallback(() => {
+    if (!c) return;
+    const run = ++runId.current;
+    stopSpeaking();
+    speakVerdict(c, () => runId.current === run);
+  }, [c]);
+
+  if (c === undefined) return <Loading />;
+  if (!c) {
+    return (
+      <section className="screen narrow">
+        <Empty icon={Unlink} title="Result not found" action={<BigAction icon={UserRound} label="My elders" onClick={() => go("/elders")} />} />
+      </section>
+    );
+  }
 
   const s = c.summary;
   const share = async () => {
@@ -48,20 +70,28 @@ export default function Result({ id }) {
     else window.open(`https://wa.me/?text=${encodeURIComponent(text)}`, "_blank", "noopener");
   };
 
+  const actions = (
+    <ActionBar>
+      <BigAction icon={FileText} label="Doctor's note" onClick={() => go(`/note/${c.id}`)} />
+      <BigAction icon={Send} variant="ghost" label={c.mode === "family" ? "Send the result back to family" : "Send to family"} onClick={share} />
+    </ActionBar>
+  );
+
   return (
-    <div style={{ maxWidth: 980 }}>
-      <p className="muted">{c.person.name}, {c.person.age} years · checked {fmtDate(c.finishedAt)}</p>
-      <ResultView lang={c.lang} colour={s.colour} icope={s.icope} routes={s.routes} hearingRefer={s.hearingRefer} />
-      <div className="sectionhead"><span className="ic haldi"><CalendarClock size={20} /></span><h3>Follow-up plan</h3></div>
-      <div className="panel" style={{ marginBottom: 22 }}>
-        <FollowUpPlan check={c} onChange={setC} />
+    <Screen
+      narrow
+      icon={ClipboardCheck}
+      title={c.person.name}
+      hint={<span className="chiprow"><Chip icon={UserRound}>{c.person.age} years</Chip><Chip icon={CalendarDays}>{fmtDate(c.finishedAt)}</Chip></span>}
+      className="result"
+    >
+      <ResultView lang={c.lang} colour={s.colour} icope={s.icope} routes={s.routes} hearingRefer={s.hearingRefer} onReplay={replay} actions={actions} />
+      {link && <LinkBox value={link} />}
+      <div className="sectionhead"><IconTile icon={CalendarClock} tone="haldi" /><h3>Follow-up</h3></div>
+      <FollowUpPlan check={c} onChange={setC} />
+      <div className="noprint result-new">
+        <BigAction icon={Plus} variant="quiet" label="New check" onClick={() => go("/setup")} />
       </div>
-      <div className="row noprint">
-        <button type="button" className="btn" onClick={() => go(`/note/${c.id}`)}><FileText size={19} aria-hidden="true" />Doctor's note</button>
-        <button type="button" className="btn ghost" onClick={share}><Send size={18} aria-hidden="true" />{c.mode === "family" ? "Send the result back to family" : "Send to family"}</button>
-        <button type="button" className="btn quiet" onClick={() => go("/setup")}><Plus size={18} aria-hidden="true" />New check</button>
-      </div>
-      {link && <p className="small" style={{ wordBreak: "break-all", marginTop: 12 }}>Link: <a href={link}>{link.slice(0, 80)}…</a> <button type="button" className="btn small quiet" onClick={() => navigator.clipboard?.writeText(link)}>Copy</button></p>}
-    </div>
+    </Screen>
   );
 }

@@ -12,6 +12,8 @@ import { forwardRef, useCallback, useEffect, useImperativeHandle, useRef, useSta
 import { hasWebSpeech, listenFor, startRecording } from "../voice/listen.js";
 import { bcp, dirOf } from "../lib/i18n.js";
 import { useHealth } from "../lib/health.js";
+import { AudioLines, Mic, Cloud, Hand, Check, Loader } from "lucide-react";
+import { InfoDisclosure, Notice, BigAction } from "./kit.jsx";
 
 // Flow: wait this long after the last typed change before answering (null = only the Done button).
 const FLOW_SETTLE = { digits: 900, yesno: 900, words: null, free: null, animals: null };
@@ -37,6 +39,7 @@ const MicIcon = () => (
 );
 
 const MODE_LABEL = { flow: "Wispr Flow", speech: "Phone listens", server: "Sarvam", tap: "Tap" };
+const MODE_ICON = { flow: AudioLines, speech: Mic, server: Cloud, tap: Hand };
 
 const VoiceBox = forwardRef(function VoiceBox(
   { code, kind = "free", mode, onModeChange, armed = false, listenMs, onAnswer, onPartial, words = [], disabled = false, isComplete },
@@ -205,8 +208,10 @@ const VoiceBox = forwardRef(function VoiceBox(
   const modes = ["flow", "speech", ...(health?.stt ? ["server"] : []), "tap"];
   const showDone = (mode === "flow" || mode === "speech" || mode === "server") && (kind === "words" || kind === "free");
 
+  const bare = mode === "tap" && kind === "yesno";
+
   return (
-    <div className={`voice${live ? " live" : ""}`}>
+    <div className={`voice${live ? " live" : ""}${bare ? " bare" : ""}`}>
       {mode !== "tap" && (
         <div className="bar">
           {mode !== "flow" && (
@@ -215,11 +220,12 @@ const VoiceBox = forwardRef(function VoiceBox(
               <MicIcon />
             </button>
           )}
-          <div className="state">
-            {closing && <>Finishing…<small>{mode === "flow" ? "Release Wispr Flow now so it can type the last words." : "Writing down what was said."}</small></>}
-            {!closing && mode === "flow" && <>Answer box is ready for Wispr Flow<small>The elder speaks while Flow listens. Flow types the words here.</small></>}
-            {!closing && mode === "speech" && (live ? <>Listening…<small>Speak now. It stops by itself.</small></> : <>Tap the microphone to listen<small>Chrome listens in this language.</small></>)}
-            {!closing && mode === "server" && (live ? <>Recording…<small>Sarvam will write down what was said.</small></> : <>Tap the microphone to record</>)}
+          <div className="state" aria-live="polite">
+            {closing && <Loader size={20} aria-hidden="true" className="spin-ico" />}
+            {closing && (mode === "flow" ? "Release Flow now" : "Writing it down")}
+            {!closing && mode === "flow" && "Ready for Flow"}
+            {!closing && mode === "speech" && (live ? "Listening" : "Tap to speak")}
+            {!closing && mode === "server" && (live ? "Recording" : "Tap to speak")}
           </div>
         </div>
       )}
@@ -236,31 +242,39 @@ const VoiceBox = forwardRef(function VoiceBox(
             disabled={disabled}
             placeholder="Flow types here…"
           />
-          <div className="flowhint">
-            <span>Hold <kbd>Fn</kbd> on a laptop, or tap the Flow bubble on Android, then speak.</span>
-          </div>
+          <InfoDisclosure label="How to use Flow" className="flowhint">
+            <p>Hold <kbd>Fn</kbd> on a laptop, or tap the Flow bubble on Android, then speak. The elder speaks while Flow listens, and Flow types the words here.</p>
+            {closing && <p>Release Wispr Flow now so it can type the last words.</p>}
+          </InfoDisclosure>
         </>
       )}
 
       {(mode === "speech" || mode === "server") && <p className="heard" lang={code} dir={dirOf(code)} aria-live="polite">{text}</p>}
-      {showDone && <div className="row" style={{ marginTop: 10 }}><button type="button" className="btn small" onClick={() => finish()}>Done: they have finished</button></div>}
+      {showDone && <div className="voice-done"><BigAction icon={Check} className="done" onClick={() => finish()}>Done: they have finished</BigAction></div>}
 
       {kind === "digits" && (
         <>
           <div className="pad" aria-label="Tap the three numbers heard">
             {[1, 2, 3, 4, 5, 6, 7, 8, 9].map((d) => <button type="button" key={d} onClick={() => tapDigit(d)} disabled={disabled}>{d}</button>)}
           </div>
-          <div className="tapped" aria-live="polite">{tapped.join(" ")}</div>
+          <div className="tapped" role="status" aria-live="polite">
+            {[0, 1, 2].map((i) => <span key={i} className={tapped[i] ? "got" : ""}>{tapped[i] ?? ""}</span>)}
+          </div>
         </>
       )}
 
       {kind === "words" && mode === "tap" && (
         <>
           <div className="wordtick">
-            {words.map((w) => <button type="button" key={w.id} aria-pressed={tapped.includes(w.id)} onClick={() => toggleWord(w)} lang={code}>{w.forms[0]}</button>)}
+            {words.map((w) => (
+              <button type="button" key={w.id} aria-pressed={tapped.includes(w.id)} onClick={() => toggleWord(w)} lang={code}>
+                <span className="wt-word">{w.forms[0]}</span>
+                <Check size={18} aria-hidden="true" className="wt-tick" />
+              </button>
+            ))}
           </div>
-          <div className="row" style={{ marginTop: 12 }}>
-            <button type="button" className="btn" onClick={() => deliver(words.filter((w) => tapped.includes(w.id)).map((w) => w.forms[0]).join(" "))}>Done</button>
+          <div className="voice-done">
+            <BigAction icon={Check} className="done" onClick={() => deliver(words.filter((w) => tapped.includes(w.id)).map((w) => w.forms[0]).join(" "))}>Done</BigAction>
           </div>
         </>
       )}
@@ -268,13 +282,16 @@ const VoiceBox = forwardRef(function VoiceBox(
       {(kind === "free" || kind === "animals") && mode === "tap" && (
         <textarea aria-label="Type what was said" lang={code} dir={dirOf(code)} value={text} onChange={(e) => update(e.target.value)} placeholder="Type what was said…" />
       )}
-      {kind === "free" && mode === "tap" && <div className="row" style={{ marginTop: 12 }}><button type="button" className="btn" onClick={() => deliver()}>Done</button></div>}
+      {kind === "free" && mode === "tap" && <div className="voice-done"><BigAction icon={Check} className="done" onClick={() => deliver()}>Done</BigAction></div>}
 
-      {err && <p className="warnnote" role="alert" style={{ marginTop: 12 }}>{err}</p>}
+      {err && <Notice tone="warn" role="alert" className="voice-err">{err}</Notice>}
 
       {onModeChange && (
         <div className="modes" role="group" aria-label="How the answer is captured">
-          {modes.map((m) => <button type="button" key={m} aria-pressed={mode === m} onClick={() => { setErr(""); onModeChange(m); }}>{MODE_LABEL[m]}</button>)}
+          {modes.map((m) => {
+            const I = MODE_ICON[m];
+            return <button type="button" key={m} aria-pressed={mode === m} onClick={() => { setErr(""); onModeChange(m); }}><I size={20} aria-hidden="true" />{MODE_LABEL[m]}</button>;
+          })}
         </div>
       )}
     </div>

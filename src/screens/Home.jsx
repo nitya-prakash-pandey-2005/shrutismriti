@@ -1,10 +1,14 @@
 import { useEffect, useState } from "react";
-import { Mic, Send, Users, ArrowRight, PlayCircle } from "lucide-react";
+import {
+  Mic, Send, Users, PlayCircle, ChevronRight, Clock, Languages, ServerOff,
+  ShieldCheck, Ear, ListOrdered, PawPrint, CalendarDays, RotateCcw, HeartPulse, Armchair, BellRing,
+} from "lucide-react";
 import { listChecks, latestByPerson } from "../store/db.js";
 import { dueCount } from "../core/followup.js";
 import { getSession } from "../store/session.js";
 import { go } from "../lib/router.js";
 import { STEPS } from "../ui/Rail.jsx";
+import { Screen, BigAction, Stat, ListRow, IconTile, InfoDisclosure, Chip } from "../ui/kit.jsx";
 
 // The logo, alive: 24 dots for the 24 hearing rounds, sized like a voice; 10 for the ten words; the bindu.
 const env = (i, n) => { const t = (i / n) * Math.PI * 2; return 0.5 + 0.34 * Math.sin(3 * t + 0.6) + 0.16 * Math.sin(7 * t + 1.9); };
@@ -35,7 +39,8 @@ function RingArt() {
   );
 }
 
-const GLOSS = ["Says yes or no", "3 digits in noise", "Hear, repeat ×3", "One minute", "ICOPE", "Delayed recall", "Eat, see, mood", "5 times, timed", "6 questions"];
+// One icon per spoken step, in the same order as STEPS.
+const STEP_ICON = { consent: ShieldCheck, hearing: Ear, words: ListOrdered, animals: PawPrint, orientation: CalendarDays, delayed: RotateCcw, questions: HeartPulse, mobility: Armchair, family: Users };
 
 export default function Home() {
   const [stats, setStats] = useState({ checks: null, due: 0 });
@@ -45,62 +50,53 @@ export default function Home() {
   }, []);
 
   return (
-    <div>
+    <Screen className="home">
       <section className="panel glow hero">
-        <div>
-          <p className="script" lang="hi">श्रुति स्मृति · सुनना और याद रखना</p>
-          <h1>A hearing and memory check that needs no reading.</h1>
-          <p className="lede">
-            WHO's healthy-ageing check, entirely by voice, in the elder's own language. It finds hearing loss first,
-            asks for treatable causes before any label, and sends each person to the help they are entitled to.
-          </p>
-          <div className="row">
-            {inProgress
-              ? <button type="button" className="btn" onClick={() => go("/check")}><PlayCircle size={20} aria-hidden="true" />Continue {inProgress.person?.name ? `${inProgress.person.name}'s` : "the"} check</button>
-              : <button type="button" className="btn" onClick={() => go("/setup")}><Mic size={20} aria-hidden="true" />Start a check</button>}
-            <button type="button" className="btn ghost" onClick={() => go("/family")}>Check a parent far away</button>
-          </div>
-        </div>
         <RingArt />
+        <p className="script" lang="hi">श्रुति स्मृति</p>
+        <h1>Hearing and memory check</h1>
+        <p className="lede">No reading needed.</p>
+        <div className="hero-actions">
+          {inProgress
+            ? <BigAction icon={PlayCircle} label={`Continue ${inProgress.person?.name ? `${inProgress.person.name}'s` : "the"} check`} onClick={() => go("/check")} />
+            : <BigAction icon={Mic} label="Start a check" onClick={() => go("/setup")} />}
+          <BigAction icon={Send} variant="ghost" label="Check a parent far away" onClick={() => go("/family")} />
+        </div>
       </section>
 
-      <div className="kpis">
-        <div className="card kpi"><b className="grad-text">56.5%</b><span>of Indians over 60 never went to school. The usual memory test needs reading.</span></div>
-        <div className="card kpi"><b>8 min</b><span>Hearing in noise, ten words, animals, mood, eating, seeing, moving.</span></div>
-        <div className="card kpi"><b>23</b><span>languages: all 22 official languages of India, and English.</span></div>
-        <div className="card kpi"><b>0</b><span>servers store a result. Everything stays on this phone.</span></div>
+      <div className="stats">
+        <Stat icon={Clock} value="8" label="minutes" />
+        <Stat icon={Languages} value="23" label="languages" tone="haldi" />
+        <Stat icon={ServerOff} value="0" label="servers" tone="ok" />
       </div>
 
-      <div className="actions">
-        <button type="button" className="choice" onClick={() => go(inProgress ? "/check" : "/setup")}>
-          <span className="ic"><Mic size={20} /></span>
-          <b>{inProgress ? "Continue the check" : "Start a check here"}</b>
-          <span>{inProgress ? `${inProgress.person?.name || "An elder"}, step ${inProgress.step + 1} of 9.` : "For an ASHA or helper sitting with the elder. One phone, earphones for the hearing part."}</span>
-          <span className="go">{inProgress ? "Continue" : "Begin"} <ArrowRight size={16} /></span>
-        </button>
-        <button type="button" className="choice" onClick={() => go("/family")}>
-          <span className="ic haldi"><Send size={20} /></span>
-          <b>Check a parent who lives far away</b>
-          <span>Send a link on WhatsApp. They take the check on their own phone, and the result comes back to you.</span>
-          <span className="go">Make a link <ArrowRight size={16} /></span>
-        </button>
-        <button type="button" className="choice" onClick={() => go("/elders")}>
-          <span className="ic ok"><Users size={20} /></span>
-          <b>My elders{stats.checks ? ` · ${stats.checks} check${stats.checks > 1 ? "s" : ""}` : ""}</b>
-          <span>{stats.due ? `${stats.due} follow-up${stats.due > 1 ? "s" : ""} due now. ` : ""}7-day and 30-day follow-ups, and 6-month rechecks, with calendar reminders.</span>
-          <span className="go">Open the list <ArrowRight size={16} /></span>
-        </button>
-      </div>
+      <ListRow
+        icon={Users}
+        tone="ok"
+        title="My elders"
+        meta={stats.checks ? `${stats.checks} check${stats.checks > 1 ? "s" : ""}` : null}
+        trailing={<>
+          {stats.due > 0 && <Chip icon={BellRing} tone="warn">{stats.due} due</Chip>}
+          <ChevronRight size={22} aria-hidden="true" className="flip" />
+        </>}
+        onClick={() => go("/elders")}
+      />
 
-      <section className="section">
-        <h2>Nine spoken steps</h2>
-        <ol className="flowline">
-          {STEPS.map((s, i) => <li key={s.id}><i>{String(i + 1).padStart(2, "0")}</i><b>{s.label}</b>{GLOSS[i]}</li>)}
-        </ol>
-        <p className="muted small" style={{ marginTop: 14 }}>
-          An awareness and referral check, not a diagnosis. Built on published methods: digits-in-noise, the 10/66 word list, WHO ICOPE, GDS-5 and CSI-D.
-        </p>
-      </section>
-    </div>
+      <ol className="stepgrid" aria-label="Nine steps">
+        {STEPS.map((s) => (
+          <li key={s.id}>
+            <IconTile icon={STEP_ICON[s.id] || HeartPulse} tone="accent" />
+            <span>{s.label}</span>
+          </li>
+        ))}
+      </ol>
+
+      <InfoDisclosure label="About this check">
+        <p>56.5% of Indians over 60 never went to school. The usual memory test needs reading, so this one is spoken.</p>
+        <p>No server stores a result. Everything stays on this phone.</p>
+        <p>An awareness and referral check, not a diagnosis. Built on published methods: digits-in-noise, the 10/66 word list, WHO ICOPE, GDS-5 and CSI-D.</p>
+        <p>Built by voice with Wispr Flow.</p>
+      </InfoDisclosure>
+    </Screen>
   );
 }

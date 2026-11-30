@@ -1,7 +1,10 @@
 // 10/66 word list: hear ten words, say them back. Three trials, same words in a fixed new order each time.
 import { useEffect, useState } from "react";
+import { Check, ListOrdered, Play, Volume2 } from "lucide-react";
 import Prompt from "../ui/Prompt.jsx";
 import VoiceBox from "../ui/VoiceBox.jsx";
+import { BigAction, Chip, Dots, InfoDisclosure } from "../ui/kit.jsx";
+import { StepHead } from "./parts.jsx";
 import { matchWords } from "../core/parse.js";
 import { say, stopSpeaking } from "../voice/speaker.js";
 import { answer } from "../store/session.js";
@@ -50,31 +53,52 @@ export default function Words({ s, p, next, mode, setMode }) {
   };
 
   const introKey = trial === 0 ? "wordsIntro" : "wordsAgain";
+  const scored = phase === "scored";
   return (
-    <div>
+    <div className="step step-words">
+      <div className="trialrow">
+        <span className="meta">Trial</span>
+        <Dots total={3} on={scored ? 3 : trial} now={scored ? null : trial} label={`Trial ${Math.min(trial + 1, 3)} of 3`} />
+      </div>
+
       {phase === "intro" && (
         <>
-          <Prompt key={trial} code={s.lang} k={introKey} text={p.prompts[introKey]} en={english.prompts[introKey]} onDone={() => setPhase("presenting")} />
-          <button type="button" className="btn ghost small" onClick={() => setPhase("presenting")}>Start the words</button>
+          <StepHead icon={ListOrdered}>
+            <Prompt key={trial} code={s.lang} k={introKey} text={p.prompts[introKey]} en={english.prompts[introKey]} onDone={() => setPhase("presenting")} />
+          </StepHead>
+          <BigAction icon={Play} label="Start the words" onClick={() => setPhase("presenting")} />
         </>
       )}
-      <p className="stepnote" style={{ marginTop: 14 }}>Trial {trial + 1} of 3. The words are only spoken, never shown, so reading does not help.</p>
+
       {phase === "presenting" && (
-        <div className="panel" aria-live="polite">
-          <h3>Listening to the words</h3>
-          <div className="row" aria-label={`${shown} of 10 words spoken`}>
-            {Array.from({ length: 10 }, (_, i) => <span key={i} style={{ width: 22, height: 22, borderRadius: "50%", background: i < shown ? "var(--indigo)" : "var(--line)" }} />)}
-          </div>
+        <div className="presenting" aria-live="polite">
+          <span className="speaker-orb" aria-hidden="true"><Volume2 size={36} /></span>
+          <p className="wordcount">Word {Math.max(shown, 1)} / 10</p>
+          <Dots total={10} on={Math.max(shown - 1, 0)} now={shown > 0 ? shown - 1 : null} label={`${shown} of 10 words spoken`} />
         </div>
       )}
+
       {phase === "recall" && (
-        <>
+        <div className="recall">
           <Prompt code={s.lang} k="wordsRecall" text={p.prompts.wordsRecall} en={english.prompts.wordsRecall} autoplay={false} />
           <VoiceBox key={trial} code={s.lang} kind="words" mode={mode} onModeChange={setMode} armed={armed} onAnswer={onAnswer} words={list} />
-        </>
+        </div>
       )}
-      {scores.length > 0 && <p className="muted" style={{ marginTop: 14 }}>Words recalled so far: {scores.join(", ")} (of 10)</p>}
-      {phase === "scored" && <button type="button" className="btn" style={{ marginTop: 10 }} onClick={next}>Next</button>}
+
+      {scores.length > 0 && (
+        <div className="scorechips" aria-label={`Words recalled so far: ${scores.join(", ")} of 10`}>
+          <span className="meta">Recalled</span>
+          {scores.map((n, i) => <Chip key={i} icon={Check} tone="accent">{n}/10</Chip>)}
+        </div>
+      )}
+
+      {scored && <BigAction label="Next" onClick={next} />}
+
+      {(phase === "intro" || phase === "presenting") && (
+        <InfoDisclosure label="Why spoken only?">
+          <p>The words are only spoken, never shown, so reading does not help.</p>
+        </InfoDisclosure>
+      )}
     </div>
   );
 }

@@ -1,8 +1,10 @@
 // 60 seconds of animal naming in any mix of languages. Chips appear as animals are heard;
 // the same animal in two languages merges into one chip.
 import { useEffect, useMemo, useRef, useState } from "react";
+import { Flag, PawPrint, Play, Repeat } from "lucide-react";
 import Prompt from "../ui/Prompt.jsx";
 import VoiceBox from "../ui/VoiceBox.jsx";
+import { BigAction, Chip, IconTile, Loading } from "../ui/kit.jsx";
 import { scoreAnimals } from "../core/animals.js";
 import { answer } from "../store/session.js";
 import { english } from "../lib/i18n.js";
@@ -47,29 +49,39 @@ export default function Animals({ s, p, next, mode, setMode }) {
   };
 
   const shown = final ?? live;
-  const r = 30, c = 2 * Math.PI * r;
+  const r = 44, c = 2 * Math.PI * r;
+  const running = phase === "run";
   return (
-    <div>
-      <Prompt code={s.lang} k="animalsIntro" text={p.prompts.animalsIntro} en={english.prompts.animalsIntro} autoplay={phase === "intro"} onDone={() => phase === "intro" && setPhase("run")} />
-      {phase === "intro" && <button type="button" className="btn" onClick={() => setPhase("run")}>Start the minute</button>}
+    <div className="step step-animals">
+      <div className={`stephead${phase === "intro" ? "" : " gone"}`}>
+        <IconTile icon={PawPrint} tone="accent" size="lg" />
+        <div className="stephead-main">
+          <Prompt code={s.lang} k="animalsIntro" text={p.prompts.animalsIntro} en={english.prompts.animalsIntro} autoplay={phase === "intro"} onDone={() => phase === "intro" && setPhase("run")} />
+        </div>
+      </div>
+      {phase === "intro" && <BigAction icon={Play} label="Start the minute" onClick={() => setPhase("run")} />}
 
       {phase !== "intro" && (
         <>
-          <div className="timer">
-            <svg viewBox="0 0 72 72" aria-hidden="true">
-              <circle cx="36" cy="36" r={r} fill="none" stroke="var(--line)" strokeWidth="6" />
-              <circle cx="36" cy="36" r={r} fill="none" stroke="var(--indigo)" strokeWidth="6" strokeLinecap="round"
-                strokeDasharray={c} strokeDashoffset={c * (1 - left / SECONDS)} transform="rotate(-90 36 36)" />
-            </svg>
-            <div>
-              <b aria-live="off">{left}s</b>
-              <div className="muted small">{phase === "run" ? "Any animal, any language" : "Time is up"}</div>
-            </div>
-            <div style={{ marginLeft: "auto", textAlign: "right" }}>
-              <div className="count" aria-live="polite">{shown.count}</div>
-              <div className="muted small">different animals</div>
+          <div className={`timer${running ? " running" : ""}`}>
+            {running && (
+              <div className="ring" role="timer" aria-label={`${left} seconds left`}>
+                <svg viewBox="0 0 100 100" aria-hidden="true">
+                  <circle cx="50" cy="50" r={r} fill="none" stroke="var(--line-2)" strokeWidth="8" />
+                  <circle cx="50" cy="50" r={r} fill="none" stroke="var(--haldi)" strokeWidth="8" strokeLinecap="round"
+                    strokeDasharray={c} strokeDashoffset={c * (1 - left / SECONDS)} transform="rotate(-90 50 50)" />
+                </svg>
+                <b aria-live="off">{left}</b>
+              </div>
+            )}
+            <div className="animal-count" aria-live="polite">
+              <PawPrint size={36} aria-hidden="true" />
+              <div className="count">{shown.count}</div>
             </div>
           </div>
+
+          {running && <BigAction icon={Flag} variant="ghost" label="They have finished" onClick={() => box.current?.finish(undefined, { graceMs: 6000 })} />}
+
           <div className="chips" aria-label="Animals heard">
             {shown.unique.map((id) => (
               <span className="chip" key={id} lang={s.lang}>
@@ -78,22 +90,13 @@ export default function Animals({ s, p, next, mode, setMode }) {
               </span>
             ))}
           </div>
-          {shown.merged > 0 && <p className="muted small" style={{ marginTop: 8 }}>{shown.merged} said again in another language, counted once.</p>}
+          {shown.merged > 0 && <Chip icon={Repeat} tone="muted" className="merge-chip"><span title="Said again in another language, counted once">{shown.merged} repeats counted once</span></Chip>}
         </>
       )}
 
-      {phase === "run" && (
-        <div style={{ marginTop: 16 }}>
-          <VoiceBox ref={box} code={s.lang} kind="animals" mode={mode} onModeChange={setMode} armed listenMs={SECONDS * 1000 + 500} onPartial={setText} onAnswer={onAnswer} />
-          <button type="button" className="btn quiet small" style={{ marginTop: 10 }} onClick={() => box.current?.finish(undefined, { graceMs: 6000 })}>They have finished</button>
-        </div>
-      )}
-      {phase === "scoring" && <p className="muted">Counting…</p>}
-      {phase === "done" && (
-        <div className="row" style={{ marginTop: 16 }}>
-          <button type="button" className="btn" onClick={next}>Next</button>
-        </div>
-      )}
+      {running && <VoiceBox ref={box} code={s.lang} kind="animals" mode={mode} onModeChange={setMode} armed listenMs={SECONDS * 1000 + 500} onPartial={setText} onAnswer={onAnswer} />}
+      {phase === "scoring" && <Loading label="Counting" />}
+      {phase === "done" && <BigAction label="Next" onClick={next} />}
     </div>
   );
 }

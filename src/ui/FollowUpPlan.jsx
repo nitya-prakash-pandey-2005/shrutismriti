@@ -1,6 +1,7 @@
 // The follow-up plan for one check: 7-day and 30-day follow-ups and the 6-month recheck,
 // each due, overdue, upcoming or done, with calendar reminders that carry no health details.
-import { CalendarPlus, Check } from "lucide-react";
+import { CalendarPlus, Check, Undo2 } from "lucide-react";
+import { InfoDisclosure } from "./kit.jsx";
 import { followUps, toIcs } from "../core/followup.js";
 import { updateCheck } from "../store/db.js";
 import { downloadText } from "../lib/download.js";
@@ -29,7 +30,7 @@ export default function FollowUpPlan({ check, onChange, showExport = true }) {
   };
   const open = items.filter((i) => i.state !== "done").length;
   return (
-    <div>
+    <div className="planbox">
       <ul className="plan">
         {items.map((it) => {
           const { d, m } = day(it.due);
@@ -37,20 +38,23 @@ export default function FollowUpPlan({ check, onChange, showExport = true }) {
             <li key={it.id} className={it.state}>
               <span className="when"><b>{d}</b><span>{m}</span></span>
               <span className="what">
-                <b>{it.title} <span className={`badge ${it.state}`}><span className="dot" />{STATE[it.state]}</span></b>
-                <span>{it.ask}{it.routes.length ? ` Ask about: ${it.routes.map(short).join(", ")}.` : ""}</span>
+                <b>{it.title}</b>
+                <span className={`badge ${it.state}`}><span className="dot" />{STATE[it.state]}</span>
+                <span className="ask">{it.ask}{it.routes.length ? ` Ask about: ${it.routes.map(short).join(", ")}.` : ""}</span>
               </span>
               {it.state === "done"
-                ? <button type="button" className="btn quiet small noprint" onClick={() => mark(it.id, false)}>Undo</button>
-                : <button type="button" className="btn quiet small noprint" onClick={() => mark(it.id, true)}><Check size={16} aria-hidden="true" />Mark done</button>}
+                ? <button type="button" className="btn quiet small noprint" onClick={() => mark(it.id, false)}><Undo2 size={18} aria-hidden="true" />Undo</button>
+                : <button type="button" className="btn quiet small noprint" onClick={() => mark(it.id, true)}><Check size={18} aria-hidden="true" />Mark done</button>}
             </li>
           );
         })}
       </ul>
       {showExport && open > 0 && (
-        <div className="row noprint" style={{ marginTop: 12 }}>
-          <button type="button" className="btn ghost small" onClick={() => exportReminders([check])}><CalendarPlus size={18} aria-hidden="true" />Add reminders to calendar</button>
-          <span className="muted small">Only the name and the visit go into the calendar. No result or health details.</span>
+        <div className="plan-export noprint">
+          <button type="button" className="btn ghost" onClick={() => exportReminders([check])}><CalendarPlus size={20} aria-hidden="true" />Add reminders to calendar</button>
+          <InfoDisclosure label="What goes in the calendar?">
+            <p>Only the name and the visit go into the calendar. No result or health details.</p>
+          </InfoDisclosure>
         </div>
       )}
     </div>
