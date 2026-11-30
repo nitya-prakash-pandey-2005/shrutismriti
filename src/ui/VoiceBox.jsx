@@ -12,8 +12,8 @@ import { forwardRef, useCallback, useEffect, useImperativeHandle, useRef, useSta
 import { hasWebSpeech, listenFor, startRecording } from "../voice/listen.js";
 import { bcp, dirOf } from "../lib/i18n.js";
 import { useHealth } from "../lib/health.js";
-import { AudioLines, Mic, Cloud, Hand, Check, Loader } from "lucide-react";
-import { InfoDisclosure, Notice, BigAction } from "./kit.jsx";
+import { AudioLines, Mic, Cloud, Pointer, Check, Loader } from "lucide-react";
+import { Icon, InfoDisclosure, Notice, BigAction } from "./kit.jsx";
 
 // Flow: wait this long after the last typed change before answering (null = only the Done button).
 const FLOW_SETTLE = { digits: 900, yesno: 900, words: null, free: null, animals: null };
@@ -31,15 +31,8 @@ const FAIL_TEXT = {
   "no-web-speech": "This browser cannot listen.",
 };
 
-const MicIcon = () => (
-  <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round">
-    <rect x="9" y="3" width="6" height="11" rx="3" fill="currentColor" stroke="none" />
-    <path d="M5 11a7 7 0 0 0 14 0M12 18v3" />
-  </svg>
-);
-
 const MODE_LABEL = { flow: "Wispr Flow", speech: "Phone listens", server: "Sarvam", tap: "Tap" };
-const MODE_ICON = { flow: AudioLines, speech: Mic, server: Cloud, tap: Hand };
+const MODE_ICON = { flow: AudioLines, speech: Mic, server: Cloud, tap: Pointer };
 
 const VoiceBox = forwardRef(function VoiceBox(
   { code, kind = "free", mode, onModeChange, armed = false, listenMs, onAnswer, onPartial, words = [], disabled = false, isComplete },
@@ -217,11 +210,11 @@ const VoiceBox = forwardRef(function VoiceBox(
           {mode !== "flow" && (
             <button type="button" className="mic" disabled={disabled || live} onClick={() => (mode === "server" ? startServer() : startSpeech())} aria-label="Listen now">
               <span className="ring" aria-hidden="true" />
-              <MicIcon />
+              <Icon as={Mic} size="xl" />
             </button>
           )}
           <div className="state" aria-live="polite">
-            {closing && <Loader size={20} aria-hidden="true" className="spin-ico" />}
+            {closing && <Icon as={Loader} size="m" className="spin-ico" />}
             {closing && (mode === "flow" ? "Release Flow now" : "Writing it down")}
             {!closing && mode === "flow" && "Ready for Flow"}
             {!closing && mode === "speech" && (live ? "Listening" : "Tap to speak")}
@@ -269,7 +262,7 @@ const VoiceBox = forwardRef(function VoiceBox(
             {words.map((w) => (
               <button type="button" key={w.id} aria-pressed={tapped.includes(w.id)} onClick={() => toggleWord(w)} lang={code}>
                 <span className="wt-word">{w.forms[0]}</span>
-                <Check size={18} aria-hidden="true" className="wt-tick" />
+                <Icon as={Check} size="s" className="wt-tick" />
               </button>
             ))}
           </div>
@@ -290,7 +283,7 @@ const VoiceBox = forwardRef(function VoiceBox(
         <div className="modes" role="group" aria-label="How the answer is captured">
           {modes.map((m) => {
             const I = MODE_ICON[m];
-            return <button type="button" key={m} aria-pressed={mode === m} onClick={() => { setErr(""); onModeChange(m); }}><I size={20} aria-hidden="true" />{MODE_LABEL[m]}</button>;
+            return <button type="button" key={m} aria-pressed={mode === m} onClick={() => { setErr(""); onModeChange(m); }}><Icon as={I} size="m" />{MODE_LABEL[m]}</button>;
           })}
         </div>
       )}

@@ -1,23 +1,36 @@
 // Shared UI kit: the small building blocks every screen and step is made from.
-// Icons come from lucide-react and are decorative (aria-hidden). Pass an icon either as a component
-// (icon={Mic}) or as a ready element (icon={<Mic size={20} />}). All styles live in styles/app.css.
+// Icons: lucide-react only, rendered through <Icon as={Ear} size="m" /> so every icon shares one stroke (1.75, set globally
+// in tokens.css) and one of four sizes (s 18, m 22, l 28, xl 40, all tokens). Icons are decorative (aria-hidden) unless
+// they are the only content of a control: then pass label="..." (the control still needs its own accessible name if it
+// has no text). Components take icons as props: icon={Mic} (a component). All styles live in styles/app.css.
 import { isValidElement, useEffect, useRef, useState } from "react";
 import { CircleHelp, ChevronDown, Info, TriangleAlert, Copy, Check, Inbox } from "lucide-react";
 
 const cx = (...a) => a.filter(Boolean).join(" ");
 
-/** Render an icon given as a component or an element. */
-function Ico({ icon: Icon, size = 22, className }) {
-  if (!Icon) return null;
-  if (isValidElement(Icon)) return Icon;
-  return <Icon size={size} aria-hidden="true" className={className} />;
+/**
+ * The one icon helper. as = a lucide component. size: "s" (18px: inline with small text, chips, badges, hints) |
+ * "m" (22px: buttons, nav, list rows, form labels, info rows) | "l" (28px: inside small IconTiles and BigAction) |
+ * "xl" (40px: hero and empty-state feature icons, and large IconTiles). label makes it an image with that name; without it the icon is aria-hidden.
+ */
+export function Icon({ as: Glyph, size = "m", label, className, ...rest }) {
+  if (!Glyph) return null;
+  const a11y = label ? { role: "img", "aria-label": label } : { "aria-hidden": "true" };
+  return <Glyph className={cx("ico", `ico-${size}`, className)} {...a11y} {...rest} />;
+}
+
+/** Render a kit icon prop (a component, or an already-built element). */
+function Ico({ icon, size = "m", className }) {
+  if (!icon) return null;
+  if (isValidElement(icon)) return icon;
+  return <Icon as={icon} size={size} className={className} />;
 }
 
 /** Rounded square icon tile. size: "sm" (48px) | "lg" (64px). tone: accent | haldi | ok | warn | alert | muted. */
 export function IconTile({ icon, tone = "accent", size = "sm", className }) {
   return (
     <span className={cx("itile", size, `tone-${tone}`, className)} aria-hidden="true">
-      <Ico icon={icon} size={size === "lg" ? 32 : 24} />
+      <Ico icon={icon} size={size === "lg" ? "xl" : "l"} />
     </span>
   );
 }
@@ -51,7 +64,7 @@ export function BigAction({ icon, label, sub, variant = "primary", className, ch
   const cls = cx("btn big", variant, className);
   const body = (
     <>
-      {icon && <Ico icon={icon} size={28} className="big-ico" />}
+      {icon && <Ico icon={icon} size="l" className="big-ico" />}
       <span className="big-text">
         <span className="big-label">{label ?? children}</span>
         {sub ? <span className="sub">{sub}</span> : null}
@@ -119,9 +132,9 @@ export function InfoDisclosure({ label = "Why?", children, className, open }) {
   return (
     <details className={cx("info", className)} open={open}>
       <summary>
-        <CircleHelp size={22} aria-hidden="true" className="info-ico" />
+        <Icon as={CircleHelp} size="m" className="info-ico" />
         <span>{label}</span>
-        <ChevronDown size={20} aria-hidden="true" className="info-chev" />
+        <Icon as={ChevronDown} size="m" className="info-chev" />
       </summary>
       <div className="info-body">{children}</div>
     </details>
@@ -130,10 +143,10 @@ export function InfoDisclosure({ label = "Why?", children, className, open }) {
 
 /** One-line notice with an icon. tone: "info" (default) | "warn". Also matches the legacy .stepnote / .warnnote look. */
 export function Notice({ icon, tone = "info", children, className, role }) {
-  const Icon = icon || (tone === "warn" ? TriangleAlert : Info);
+  const Glyph = icon || (tone === "warn" ? TriangleAlert : Info);
   return (
     <p className={cx("notice", `tone-${tone}`, tone === "warn" ? "warnnote" : "stepnote", className)} role={role}>
-      <Ico icon={Icon} size={20} className="notice-ico" />
+      <Ico icon={Glyph} size="m" className="notice-ico" />
       <span>{children}</span>
     </p>
   );
@@ -145,7 +158,7 @@ export function Field({ icon, label, htmlFor, hint, error, children, className }
     <div className={cx("field", className)}>
       {label && (
         <label className="label" htmlFor={htmlFor}>
-          {icon && <Ico icon={icon} size={20} />}
+          {icon && <Ico icon={icon} size="m" />}
           <span>{label}</span>
         </label>
       )}
@@ -192,7 +205,7 @@ export function LinkBox({ value, label = "Link" }) {
     <div className="linkbox">
       <input readOnly value={value} aria-label={label} onFocus={(e) => e.target.select()} dir="ltr" />
       <button type="button" className={cx("btn quiet", copied && "copied")} onClick={copy}>
-        {copied ? <Check size={20} aria-hidden="true" /> : <Copy size={20} aria-hidden="true" />}
+        <Icon as={copied ? Check : Copy} size="m" />
         <span>{copied ? "Copied" : "Copy"}</span>
       </button>
     </div>
@@ -240,7 +253,7 @@ export function Seg({ value, onChange, options, cols, stack = false, label, clas
     <div className={cx("seg", stack && "stack", className)} role="group" aria-label={label} style={cols ? { "--seg-cols": cols } : undefined}>
       {options.map((o) => (
         <button type="button" key={o.value} aria-pressed={value === o.value} onClick={() => onChange(o.value)}>
-          {o.icon && <Ico icon={o.icon} size={22} />}
+          {o.icon && <Ico icon={o.icon} size="m" />}
           <span className="seg-t">{o.label}</span>
           {o.sub && <small>{o.sub}</small>}
         </button>
@@ -253,7 +266,7 @@ export function Seg({ value, onChange, options, cols, stack = false, label, clas
 export function Switch({ checked, onChange, icon, label, hideLabel = false, className, ...rest }) {
   return (
     <button type="button" role="switch" aria-checked={checked} aria-label={hideLabel ? label : undefined} className={cx("switch", className)} onClick={() => onChange?.(!checked)} {...rest}>
-      {icon && <Ico icon={icon} size={22} className="sw-ico" />}
+      {icon && <Ico icon={icon} size="m" className="sw-ico" />}
       <span className="track" aria-hidden="true" />
       {!hideLabel && <span className="sw-label">{label}</span>}
     </button>
@@ -264,7 +277,7 @@ export function Switch({ checked, onChange, icon, label, hideLabel = false, clas
 export function Chip({ icon, tone = "muted", children, className }) {
   return (
     <span className={cx("pchip", `tone-${tone}`, className)}>
-      {icon && <Ico icon={icon} size={16} />}
+      {icon && <Ico icon={icon} size="s" />}
       {children}
     </span>
   );

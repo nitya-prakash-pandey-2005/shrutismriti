@@ -22,12 +22,15 @@
 }
 @media (max-width: 640px) {
   .stephead .itile.lg { width: var(--tile); height: var(--tile); border-radius: 14px; }
+  .stephead .itile.lg .lucide { width: var(--icon-l); height: var(--icon-l); }
 }
 
 /* actions: one big button, optional quiet second */
 .stepactions { display: flex; flex-wrap: wrap; gap: var(--s-3); align-items: stretch; }
-.stepactions.stacked { flex-direction: column; }
-.stepactions.stacked .btn.big { width: 100%; }
+/* stacked pair (e.g. "Earphones are on" / "Skip"): one width, one height, one-line labels, icon and text centred together */
+.stepactions.stacked { display: grid; grid-auto-rows: 1fr; gap: var(--s-3); width: 100%; max-width: 440px; margin-inline: auto; }
+.stepactions.stacked .btn.big { width: 100%; min-width: 0; min-height: var(--tap-lg); font-size: var(--t-m); }
+.stepactions.stacked .btn.big .big-label { text-wrap: balance; }
 @media (max-width: 640px) {
   .stepactions { flex-direction: column; }
   .stepactions .btn.big { width: 100%; }

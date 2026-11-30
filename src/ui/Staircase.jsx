@@ -41,13 +41,13 @@ export default function Staircase({ history = [], current = null, srt = null, tr
         <text x={W - R} y={y(DIN_CUTOFF) - 6} textAnchor="end" fontSize={fs} fill="var(--alert)">refer above {DIN_CUTOFF} dB</text>
         {srt != null && (
           <>
-            <line x1={x(4)} x2={W - R} y1={y(srt)} y2={y(srt)} stroke="var(--indigo)" strokeWidth="3" />
-            <text x={x(4)} y={y(srt) + 20} fontSize={fs} fontWeight="700" fill="var(--indigo)">threshold {srt.toFixed(1)} dB</text>
+            <line x1={x(4)} x2={W - R} y1={y(srt)} y2={y(srt)} stroke="var(--accent)" strokeWidth="3" />
+            <text x={x(4)} y={y(srt) + 20} fontSize={fs} fontWeight="700" fill="var(--accent)">threshold {srt.toFixed(1)} dB</text>
           </>
         )}
-        {pts.length > 1 && <polyline points={pts.map((p) => p.join(",")).join(" ")} fill="none" stroke="var(--indigo)" strokeWidth="2" strokeLinejoin="round" />}
+        {pts.length > 1 && <polyline points={pts.map((p) => p.join(",")).join(" ")} fill="none" stroke="var(--accent)" strokeWidth="2" strokeLinejoin="round" />}
         {history.map((h, i) => (
-          <circle key={i} cx={x(i)} cy={y(h.snr)} r="6" fill={h.correct ? "var(--indigo)" : "var(--surface-solid)"} stroke="var(--indigo)" strokeWidth="2" />
+          <circle key={i} cx={x(i)} cy={y(h.snr)} r="6" fill={h.correct ? "var(--accent)" : "var(--surface-solid)"} stroke="var(--accent)" strokeWidth="2" />
         ))}
         {current != null && history.length < trials && (
           <circle className="stair-now" cx={x(history.length)} cy={y(current)} r="9" fill="none" stroke="var(--focus)" strokeWidth="3" />

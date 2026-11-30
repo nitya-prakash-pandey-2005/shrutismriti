@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { Volume2 } from "lucide-react";
+import { Icon } from "./kit.jsx";
 import { say, stopSpeaking } from "../voice/speaker.js";
 import { bcp, dirOf } from "../lib/i18n.js";
 
@@ -48,7 +49,7 @@ export default function Prompt({ code, k, text, en, onDone, autoplay = true }) {
       <p className="say" lang={code} dir={dirOf(code)}>{text}</p>
       {code !== "en" && en && <p className="gloss" lang="en">{en}</p>}
       <button type="button" className={`btn quiet replay${speaking ? " speaking" : ""}`} onClick={speak}>
-        <Volume2 size={24} aria-hidden="true" />
+        <Icon as={Volume2} size="m" />
         <span>Say it again</span>
       </button>
     </div>

@@ -3,7 +3,7 @@ import { useEffect, useState } from "react";
 import { Check, ListOrdered, Play, Volume2 } from "lucide-react";
 import Prompt from "../ui/Prompt.jsx";
 import VoiceBox from "../ui/VoiceBox.jsx";
-import { BigAction, Chip, Dots, InfoDisclosure } from "../ui/kit.jsx";
+import { Icon, BigAction, Chip, Dots, InfoDisclosure } from "../ui/kit.jsx";
 import { StepHead } from "./parts.jsx";
 import { matchWords } from "../core/parse.js";
 import { say, stopSpeaking } from "../voice/speaker.js";
@@ -72,7 +72,7 @@ export default function Words({ s, p, next, mode, setMode }) {
 
       {phase === "presenting" && (
         <div className="presenting" aria-live="polite">
-          <span className="speaker-orb" aria-hidden="true"><Volume2 size={36} /></span>
+          <span className="speaker-orb" aria-hidden="true"><Icon as={Volume2} size="xl" /></span>
           <p className="wordcount">Word {Math.max(shown, 1)} / 10</p>
           <Dots total={10} on={Math.max(shown - 1, 0)} now={shown > 0 ? shown - 1 : null} label={`${shown} of 10 words spoken`} />
         </div>

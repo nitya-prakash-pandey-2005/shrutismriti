@@ -1,10 +1,10 @@
 // 60 seconds of animal naming in any mix of languages. Chips appear as animals are heard;
 // the same animal in two languages merges into one chip.
 import { useEffect, useMemo, useRef, useState } from "react";
-import { Flag, PawPrint, Play, Repeat } from "lucide-react";
+import { Check, PawPrint, Play, Repeat } from "lucide-react";
 import Prompt from "../ui/Prompt.jsx";
 import VoiceBox from "../ui/VoiceBox.jsx";
-import { BigAction, Chip, IconTile, Loading } from "../ui/kit.jsx";
+import { Icon, BigAction, Chip, IconTile, Loading } from "../ui/kit.jsx";
 import { scoreAnimals } from "../core/animals.js";
 import { answer } from "../store/session.js";
 import { english } from "../lib/i18n.js";
@@ -75,12 +75,12 @@ export default function Animals({ s, p, next, mode, setMode }) {
               </div>
             )}
             <div className="animal-count" aria-live="polite">
-              <PawPrint size={36} aria-hidden="true" />
+              <Icon as={PawPrint} size="xl" />
               <div className="count">{shown.count}</div>
             </div>
           </div>
 
-          {running && <BigAction icon={Flag} variant="ghost" label="They have finished" onClick={() => box.current?.finish(undefined, { graceMs: 6000 })} />}
+          {running && <BigAction icon={Check} variant="ghost" label="They have finished" onClick={() => box.current?.finish(undefined, { graceMs: 6000 })} />}
 
           <div className="chips" aria-label="Animals heard">
             {shown.unique.map((id) => (

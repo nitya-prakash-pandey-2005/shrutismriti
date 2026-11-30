@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import {
-  Mic, Send, Users, PlayCircle, ChevronRight, Clock, Languages, ServerOff,
+  Mic, Send, Users, CirclePlay, ChevronRight, Clock, Languages, ServerOff,
   ShieldCheck, Ear, ListOrdered, PawPrint, CalendarDays, RotateCcw, HeartPulse, Armchair, BellRing,
 } from "lucide-react";
 import { listChecks, latestByPerson } from "../store/db.js";
@@ -8,7 +8,7 @@ import { dueCount } from "../core/followup.js";
 import { getSession } from "../store/session.js";
 import { go } from "../lib/router.js";
 import { STEPS } from "../ui/Rail.jsx";
-import { Screen, BigAction, Stat, ListRow, IconTile, InfoDisclosure, Chip } from "../ui/kit.jsx";
+import { Icon, Screen, BigAction, Stat, ListRow, IconTile, InfoDisclosure, Chip } from "../ui/kit.jsx";
 
 // The logo, alive: 24 dots for the 24 hearing rounds, sized like a voice; 10 for the ten words; the bindu.
 const env = (i, n) => { const t = (i / n) * Math.PI * 2; return 0.5 + 0.34 * Math.sin(3 * t + 0.6) + 0.16 * Math.sin(7 * t + 1.9); };
@@ -18,7 +18,7 @@ function RingArt() {
       <svg viewBox="0 0 64 64">
         <defs>
           <linearGradient id="hero-g" x1="12" y1="10" x2="52" y2="54" gradientUnits="userSpaceOnUse">
-            <stop offset="0" stopColor="#9a7bff" /><stop offset=".52" stopColor="#5b8cff" /><stop offset="1" stopColor="#2fd5f0" />
+            <stop offset="0" style={{ stopColor: "var(--grad-1)" }} /><stop offset=".55" style={{ stopColor: "var(--grad-2)" }} /><stop offset="1" style={{ stopColor: "var(--grad-3)" }} />
           </linearGradient>
         </defs>
         <g className="outer">
@@ -58,7 +58,7 @@ export default function Home() {
         <p className="lede">No reading needed.</p>
         <div className="hero-actions">
           {inProgress
-            ? <BigAction icon={PlayCircle} label={`Continue ${inProgress.person?.name ? `${inProgress.person.name}'s` : "the"} check`} onClick={() => go("/check")} />
+            ? <BigAction icon={CirclePlay} label={`Continue ${inProgress.person?.name ? `${inProgress.person.name}'s` : "the"} check`} onClick={() => go("/check")} />
             : <BigAction icon={Mic} label="Start a check" onClick={() => go("/setup")} />}
           <BigAction icon={Send} variant="ghost" label="Check a parent far away" onClick={() => go("/family")} />
         </div>
@@ -77,7 +77,7 @@ export default function Home() {
         meta={stats.checks ? `${stats.checks} check${stats.checks > 1 ? "s" : ""}` : null}
         trailing={<>
           {stats.due > 0 && <Chip icon={BellRing} tone="warn">{stats.due} due</Chip>}
-          <ChevronRight size={22} aria-hidden="true" className="flip" />
+          <Icon as={ChevronRight} size="m" className="flip" />
         </>}
         onClick={() => go("/elders")}
       />

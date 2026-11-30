@@ -1,13 +1,13 @@
 // One printable page for the Medical Officer: findings, method, and what to rule out first.
 import { useEffect, useState } from "react";
-import { Printer, ArrowLeft, Stethoscope, Brain, Ear, Smile, Footprints, Utensils, Eye, Unlink, UserRound } from "lucide-react";
+import { Printer, ArrowLeft, Stethoscope, Brain, Ear, Smile, Footprints, Utensils, Eye, Unlink, Users } from "lucide-react";
 import { getCheck } from "../store/db.js";
 import { DIN_CUTOFF } from "../core/din.js";
 import { pack, dirOf } from "../lib/i18n.js";
 import { langOf } from "../content/index.js";
 import { DOMAINS, REASONS, VERDICT, fmtDate } from "../ui/labels.js";
 import { go } from "../lib/router.js";
-import { BigAction, Loading, Empty } from "../ui/kit.jsx";
+import { Icon, BigAction, Loading, Empty } from "../ui/kit.jsx";
 
 const DOM_ICON = { cognition: Brain, hearing: Ear, mood: Smile, mobility: Footprints, nutrition: Utensils, vision: Eye };
 const yn = (v) => (v === true || v === "yes" ? "yes" : v === false || v === "no" ? "no" : "-");
@@ -16,7 +16,7 @@ export default function DoctorNote({ id }) {
   const [c, setC] = useState(undefined);
   useEffect(() => { getCheck(id).then(setC); }, [id]);
   if (c === undefined) return <Loading />;
-  if (!c) return <section className="screen narrow"><Empty icon={Unlink} title="Note not found" action={<BigAction icon={UserRound} label="My elders" onClick={() => go("/elders")} />} /></section>;
+  if (!c) return <section className="screen narrow"><Empty icon={Unlink} title="Note not found" action={<BigAction icon={Users} label="My elders" onClick={() => go("/elders")} />} /></section>;
   const s = c.summary;
   const a = c.answers;
   const sc = s.scores;
@@ -55,7 +55,7 @@ export default function DoctorNote({ id }) {
 
       <article className="note">
         <header className="note-head">
-          <span className="note-mark" aria-hidden="true"><Stethoscope size={26} /></span>
+          <span className="note-mark" aria-hidden="true"><Icon as={Stethoscope} size="l" /></span>
           <div className="note-title">
             <p className="note-kicker">ShrutiSmriti awareness check</p>
             <h1>Referral note</h1>
@@ -77,8 +77,8 @@ export default function DoctorNote({ id }) {
         <h3>Findings</h3>
         <ul className="note-findings">
           {flagged.map(([d, name]) => {
-            const Icon = DOM_ICON[d];
-            return <li key={d}><Icon size={18} aria-hidden="true" /><span><b>{name}:</b> {s.icope[d].reasons.map((r) => REASONS[r] || r).join("; ")}</span></li>;
+            const Domain = DOM_ICON[d];
+            return <li key={d}><Icon as={Domain} size="s" /><span><b>{name}:</b> {s.icope[d].reasons.map((r) => REASONS[r] || r).join("; ")}</span></li>;
           })}
           {flagged.length === 0 && <li>No domain flagged.</li>}
           {s.dropFromLast && <li><b>Change:</b> clearly lower than this person's previous check.</li>}

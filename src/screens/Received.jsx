@@ -1,6 +1,6 @@
 // A result that arrived through a family link. The data travels inside the link; nothing is fetched or stored.
 import { useEffect, useState } from "react";
-import { Inbox, Ear, ListOrdered, PawPrint, Smile, Printer, Home, UserRound, CalendarDays, Unlink } from "lucide-react";
+import { Inbox, Ear, ListOrdered, PawPrint, Smile, Printer, House, UserRound, CalendarDays, Unlink } from "lucide-react";
 import { decodeResult, validResult } from "../core/share.js";
 import { routeInfo } from "../core/router.js";
 import ResultView from "../ui/ResultView.jsx";
@@ -33,7 +33,7 @@ export default function Received({ code }) {
           <IconTile icon={Unlink} tone="muted" size="lg" />
           <h2 className="empty-title">This link is incomplete</h2>
           <p className="muted">Ask them to send it again.</p>
-          <BigAction icon={Home} label="Go home" onClick={() => go("/")} />
+          <BigAction icon={House} label="Go home" onClick={() => go("/")} />
         </div>
       </section>
     );

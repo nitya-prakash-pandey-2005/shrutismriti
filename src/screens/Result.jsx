@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from "react";
-import { CalendarClock, CalendarDays, FileText, Send, Plus, ClipboardCheck, UserRound, Unlink } from "lucide-react";
+import { CalendarClock, CalendarDays, Stethoscope, Send, Mic, ClipboardCheck, UserRound, Users, Unlink } from "lucide-react";
 import { getCheck } from "../store/db.js";
 import { encodeResult } from "../core/share.js";
 import { say, stopSpeaking, setVoiceProfile } from "../voice/speaker.js";
@@ -56,7 +56,7 @@ export default function Result({ id }) {
   if (!c) {
     return (
       <section className="screen narrow">
-        <Empty icon={Unlink} title="Result not found" action={<BigAction icon={UserRound} label="My elders" onClick={() => go("/elders")} />} />
+        <Empty icon={Unlink} title="Result not found" action={<BigAction icon={Users} label="My elders" onClick={() => go("/elders")} />} />
       </section>
     );
   }
@@ -72,7 +72,7 @@ export default function Result({ id }) {
 
   const actions = (
     <ActionBar>
-      <BigAction icon={FileText} label="Doctor's note" onClick={() => go(`/note/${c.id}`)} />
+      <BigAction icon={Stethoscope} label="Doctor's note" onClick={() => go(`/note/${c.id}`)} />
       <BigAction icon={Send} variant="ghost" label={c.mode === "family" ? "Send the result back to family" : "Send to family"} onClick={share} />
     </ActionBar>
   );
@@ -90,7 +90,7 @@ export default function Result({ id }) {
       <div className="sectionhead"><IconTile icon={CalendarClock} tone="haldi" /><h3>Follow-up</h3></div>
       <FollowUpPlan check={c} onChange={setC} />
       <div className="noprint result-new">
-        <BigAction icon={Plus} variant="quiet" label="New check" onClick={() => go("/setup")} />
+        <BigAction icon={Mic} variant="quiet" label="New check" onClick={() => go("/setup")} />
       </div>
     </Screen>
   );

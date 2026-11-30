@@ -30,9 +30,9 @@ export default function FamilyLink() {
       className="family"
     >
       <ol className="flow3" aria-label="Three steps">
-        {flow.map(([Icon, label], i) => (
+        {flow.map(([Glyph, label], i) => (
           <li key={label} className={i + 1 < at ? "done" : i + 1 === at ? "now" : ""}>
-            <IconTile icon={Icon} tone={i + 1 === at ? "haldi" : "accent"} />
+            <IconTile icon={Glyph} tone={i + 1 === at ? "haldi" : "accent"} />
             <span>{label}</span>
           </li>
         ))}

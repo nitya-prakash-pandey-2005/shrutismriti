@@ -1,16 +1,16 @@
 // The ASHA's follow-up list: the latest result per person, follow-ups due now, and calendar reminders.
 import { useEffect, useState } from "react";
-import { CalendarPlus, ChevronDown, ChevronUp, Mic, Users, BellRing, Flag, Bell, CircleCheck, ShieldCheck, TriangleAlert, CircleAlert } from "lucide-react";
+import { CalendarPlus, ChevronDown, ChevronUp, Mic, Users, Flag, BellRing, CircleCheck, TriangleAlert, CircleAlert } from "lucide-react";
 import { listChecks, latestByPerson } from "../store/db.js";
 import { followUps, nextFollowUp } from "../core/followup.js";
 import { go } from "../lib/router.js";
 import { VERDICT, fmtDate } from "../ui/labels.js";
 import FollowUpPlan, { exportReminders } from "../ui/FollowUpPlan.jsx";
-import { Screen, Stat, Empty, BigAction, InfoDisclosure, Loading } from "../ui/kit.jsx";
+import { Icon, Screen, Stat, Empty, BigAction, InfoDisclosure, Loading } from "../ui/kit.jsx";
 
 const RANK = { overdue: 0, due: 1, upcoming: 2 };
 const STATE = { due: "due now", overdue: "overdue", upcoming: "on" };
-const MARK = { green: ShieldCheck, amber: TriangleAlert, red: CircleAlert };
+const MARK = { green: CircleCheck, amber: TriangleAlert, red: CircleAlert };
 const TONE = { green: "ok", amber: "warn", red: "alert" };
 
 export default function Elders() {
@@ -54,7 +54,7 @@ export default function Elders() {
 
           <div className="elders">
             {people.map(({ c, next, n }) => {
-              const Mark = MARK[c.summary.colour] || ShieldCheck;
+              const Mark = MARK[c.summary.colour] || CircleCheck;
               const tone = TONE[c.summary.colour];
               return (
                 <article className="elder" key={c.id}>
@@ -64,15 +64,15 @@ export default function Elders() {
                     <div className="name">{c.person.name}<span className="muted small age"> {c.person.age}</span></div>
                     <div className="meta">
                       {next
-                        ? <span className={`badge ${next.state}`}><Bell size={14} aria-hidden="true" />{next.title} {STATE[next.state]}{next.state === "upcoming" ? ` ${fmtDate(next.due)}` : ""}</span>
-                        : <span className="badge done"><CircleCheck size={14} aria-hidden="true" />All follow-ups done</span>}
+                        ? <span className={`badge ${next.state}`}><Icon as={BellRing} size="s" />{next.title} {STATE[next.state]}{next.state === "upcoming" ? ` ${fmtDate(next.due)}` : ""}</span>
+                        : <span className="badge done"><Icon as={CircleCheck} size="s" />All follow-ups done</span>}
                       <span className="muted small">Last check {fmtDate(c.finishedAt)}{n > 1 ? ` · ${n} checks` : ""}</span>
                     </div>
                   </div>
-                  <span className={`badge ${tone} status`}><Mark size={16} aria-hidden="true" />{VERDICT[c.summary.colour].label}</span>
+                  <span className={`badge ${tone} status`}><Icon as={Mark} size="s" />{VERDICT[c.summary.colour].label}</span>
                   <div className="elder-act">
                     <button type="button" className="btn quiet" aria-expanded={open === c.id} onClick={() => setOpen(open === c.id ? null : c.id)}>
-                      {open === c.id ? <ChevronUp size={18} aria-hidden="true" /> : <ChevronDown size={18} aria-hidden="true" />}Plan
+                      {open === c.id ? <Icon as={ChevronUp} size="s" /> : <Icon as={ChevronDown} size="s" />}Plan
                     </button>
                     <button type="button" className="btn quiet" onClick={() => go(`/result/${c.id}`)}>Result</button>
                     <button type="button" className="btn" onClick={() => go(`/setup?recheck=${c.id}`)}>Recheck</button>

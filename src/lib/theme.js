@@ -9,9 +9,18 @@ export function getTheme() {
 
 export function setTheme(id) {
   document.documentElement.setAttribute("data-theme", id);
+  syncThemeColor(id);
   try { localStorage.setItem(KEY, id); } catch { /* storage blocked */ }
 }
 
 export function applySavedTheme() {
-  document.documentElement.setAttribute("data-theme", getTheme());
+  const t = getTheme();
+  document.documentElement.setAttribute("data-theme", t);
+  syncThemeColor(t);
+}
+
+// the browser bar matches the page background of the chosen theme
+function syncThemeColor(id) {
+  const m = document.querySelector('meta[name="theme-color"]');
+  if (m) m.setAttribute("content", id === "day" ? "#f7f5f0" : "#0f1413");
 }

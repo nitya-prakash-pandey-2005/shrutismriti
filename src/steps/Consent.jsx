@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Home, OctagonX, ShieldCheck } from "lucide-react";
+import { House, OctagonX, ShieldCheck } from "lucide-react";
 import YesNoQuestion from "../ui/YesNoQuestion.jsx";
 import { BigAction, IconTile } from "../ui/kit.jsx";
 import { StepHead } from "./parts.jsx";
@@ -15,7 +15,7 @@ export default function Consent({ s, p, next, mode, setMode }) {
         <IconTile icon={OctagonX} tone="muted" size="lg" />
         <h2>The check has stopped</h2>
         <p className="lede">Nothing was saved.</p>
-        <BigAction icon={Home} label="Back to start" onClick={() => { clearSession(); go("/"); }} />
+        <BigAction icon={House} label="Back to start" onClick={() => { clearSession(); go("/"); }} />
       </div>
     );
   }

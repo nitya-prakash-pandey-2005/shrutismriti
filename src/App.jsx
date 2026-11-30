@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
-import { House, Mic, Users, Send, Activity, PlayCircle, Lock, Sun, Moon, FileText, ClipboardCheck, Inbox } from "lucide-react";
+import { House, Mic, Users, Send, Activity, CirclePlay, Lock, Sun, Moon, Stethoscope, ClipboardCheck, Inbox } from "lucide-react";
+import { Icon } from "./ui/kit.jsx";
 import { useRoute } from "./lib/router.js";
 import { getTheme, setTheme } from "./lib/theme.js";
 import { useSession } from "./store/session.js";
@@ -19,9 +20,9 @@ import ErrorBoundary from "./ui/ErrorBoundary.jsx";
 const TITLES = {
   "/": ["Home", House],
   "/setup": ["New check", Mic],
-  "/check": ["Checking", PlayCircle],
+  "/check": ["Checking", CirclePlay],
   "/result": ["Result", ClipboardCheck],
-  "/note": ["Doctor's note", FileText],
+  "/note": ["Doctor's note", Stethoscope],
   "/elders": ["My elders", Users],
   "/family": ["Far away", Send],
   "/r": ["Received", Inbox],
@@ -61,7 +62,7 @@ export default function App() {
     [
       { to: "/", label: "Home", icon: House },
       { to: "/setup", label: "New check", icon: Mic },
-      ...(session ? [{ to: "/check", label: "Check in progress", icon: PlayCircle }] : []),
+      ...(session ? [{ to: "/check", label: "Check in progress", icon: CirclePlay }] : []),
     ],
     [
       { to: "/elders", label: "My elders", icon: Users, badge: due },
@@ -71,7 +72,7 @@ export default function App() {
   ];
   const tabs = [
     { to: "/", label: "Home", icon: House },
-    { to: session ? "/check" : "/setup", label: session ? "Continue" : "Check", icon: session ? PlayCircle : Mic, match: ["/setup", "/check"], hero: true },
+    { to: session ? "/check" : "/setup", label: session ? "Continue" : "Check", icon: session ? CirclePlay : Mic, match: ["/setup", "/check"], hero: true },
     { to: "/elders", label: "Elders", icon: Users, badge: due },
     { to: "/family", label: "Far away", icon: Send },
   ];
@@ -93,7 +94,7 @@ export default function App() {
               {gi > 0 && <hr className="navsep" />}
               {items.map((it) => (
                 <a key={it.to} className="navlink" href={`#${it.to}`} aria-current={current(it)}>
-                  <it.icon size={22} aria-hidden="true" />{it.label}
+                  <Icon as={it.icon} size="m" />{it.label}
                   {it.badge ? <span className="badge due" aria-label={`${it.badge} follow-ups due`}>{it.badge}</span> : null}
                 </a>
               ))}
@@ -102,9 +103,9 @@ export default function App() {
         </nav>
         <div className="foot">
           <button type="button" className="switch" role="switch" aria-checked={theme === "day"} onClick={flip}>
-            <Sun size={22} aria-hidden="true" className="sw-ico" /><span className="track" aria-hidden="true" /><span className="sw-label">Daylight</span>
+            <Icon as={Sun} size="m" className="sw-ico" /><span className="track" aria-hidden="true" /><span className="sw-label">Daylight</span>
           </button>
-          <span className="lockline"><Lock size={18} aria-hidden="true" />On this phone</span>
+          <span className="lockline"><Icon as={Lock} size="s" />On this phone</span>
           <span className="credit">Built on Wispr Flow</span>
         </div>
       </aside>
@@ -112,11 +113,11 @@ export default function App() {
       <div className="main">
         <header className="topbar">
           <a className="mlogo" href="#/" aria-label="ShrutiSmriti home"><img src="/icon.svg" alt="" width="40" height="40" /></a>
-          <span className="tbicon" aria-hidden="true"><TitleIcon size={24} /></span>
+          <span className="tbicon" aria-hidden="true"><Icon as={TitleIcon} size="m" /></span>
           <div className="title"><b>{title}</b></div>
-          <span className="pill" title="Results stay on this phone"><Lock size={18} aria-hidden="true" /><span className="pill-t">Results stay on this phone</span></span>
+          <span className="pill" title="Results stay on this phone"><Icon as={Lock} size="s" /><span className="pill-t">Results stay on this phone</span></span>
           <button type="button" className="iconbtn" onClick={flip} aria-label={themeLabel} title={themeLabel}>
-            {theme === "night" ? <Sun size={22} /> : <Moon size={22} />}
+            {theme === "night" ? <Icon as={Sun} size="m" /> : <Icon as={Moon} size="m" />}
           </button>
         </header>
         <main id="main" className="content" data-path={path}><ErrorBoundary key={path}>{page}</ErrorBoundary></main>
@@ -126,7 +127,7 @@ export default function App() {
       <nav className="bottomnav" aria-label="Main">
         {tabs.map((t) => (
           <a key={t.label} href={`#${t.to}`} aria-current={current(t)} className={t.hero ? "hero-tab" : undefined}>
-            <span className="tab-ic"><t.icon size={t.hero ? 28 : 24} aria-hidden="true" /></span>
+            <span className="tab-ic"><Icon as={t.icon} size={t.hero ? "l" : "m"} /></span>
             <span className="tab-l">{t.label}</span>
             {t.badge ? <span className="badge due" aria-label={`${t.badge} follow-ups due`}>{t.badge}</span> : null}
           </a>

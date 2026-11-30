@@ -29,7 +29,7 @@ function dots() {
 }
 
 const GRAD = `<linearGradient id="ss-g" x1="12" y1="10" x2="52" y2="54" gradientUnits="userSpaceOnUse">
-      <stop offset="0" stop-color="#9a7bff"/><stop offset=".52" stop-color="#5b8cff"/><stop offset="1" stop-color="#2fd5f0"/>
+      <stop offset="0" stop-color="#3fa896"/><stop offset=".52" stop-color="#8cc08a"/><stop offset="1" stop-color="#f2ae3d"/>
     </linearGradient>`;
 
 function tile() {
@@ -37,11 +37,11 @@ function tile() {
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="ShrutiSmriti">
   <defs>
     <linearGradient id="ss-bg" x1="0" y1="0" x2="64" y2="64" gradientUnits="userSpaceOnUse">
-      <stop offset="0" stop-color="#171d4d"/><stop offset="1" stop-color="#090c20"/>
+      <stop offset="0" stop-color="#1f2826"/><stop offset="1" stop-color="#0f1413"/>
     </linearGradient>
     ${GRAD}
     <radialGradient id="ss-glow" cx="32" cy="32" r="14" gradientUnits="userSpaceOnUse">
-      <stop offset="0" stop-color="#ffb020" stop-opacity=".35"/><stop offset="1" stop-color="#ffb020" stop-opacity="0"/>
+      <stop offset="0" stop-color="#f2ae3d" stop-opacity=".35"/><stop offset="1" stop-color="#f2ae3d" stop-opacity="0"/>
     </radialGradient>
   </defs>
   <rect width="64" height="64" rx="16" fill="url(#ss-bg)"/>
@@ -49,7 +49,7 @@ function tile() {
   <circle cx="32" cy="32" r="14" fill="url(#ss-glow)"/>
   <g fill="url(#ss-g)">${outer}</g>
   <g fill="#ffffff" fill-opacity=".62">${inner}</g>
-  <circle cx="32" cy="32" r="4.3" fill="#ffb020"/>
+  <circle cx="32" cy="32" r="4.3" fill="#f2ae3d"/>
 </svg>
 `;
 }
@@ -59,8 +59,8 @@ function mark() {
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="10 10 44 44" role="img" aria-label="ShrutiSmriti">
   <defs>${GRAD}</defs>
   <g fill="url(#ss-g)">${outer}</g>
-  <g fill="#9aa6e8" fill-opacity=".8">${inner}</g>
-  <circle cx="32" cy="32" r="4.3" fill="#ffb020"/>
+  <g fill="#9aa6a1" fill-opacity=".8">${inner}</g>
+  <circle cx="32" cy="32" r="4.3" fill="#f2ae3d"/>
 </svg>
 `;
 }
@@ -75,7 +75,7 @@ const svg = tile();
 for (const [name, size, pad] of [["icon-192.png", 192, 0], ["icon-512.png", 512, 0], ["apple-touch-icon.png", 180, 0], ["maskable-512.png", 512, 0.12]]) {
   await p.setViewport({ width: size, height: size, deviceScaleFactor: 1 });
   const inset = Math.round(size * pad);
-  const bg = pad ? "#090c20" : "transparent";
+  const bg = pad ? "#0f1413" : "transparent";
   await p.setContent(`<html><body style="margin:0;background:${bg}"><img src="data:image/svg+xml;utf8,${encodeURIComponent(svg)}" style="display:block;width:${size - inset * 2}px;margin:${inset}px"></body></html>`);
   await p.screenshot({ path: `public/icons/${name}`, omitBackground: !pad });
 }

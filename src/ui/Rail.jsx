@@ -1,5 +1,5 @@
-import { Check, Ear } from "lucide-react";
-import { StepProgress, Switch } from "./kit.jsx";
+import { Check, Turtle } from "lucide-react";
+import { Icon, StepProgress, Switch } from "./kit.jsx";
 
 export const STEPS = [
   { id: "consent", label: "Consent" },
@@ -31,20 +31,20 @@ export default function Rail({ session, adapted = false, onAdapt }) {
         </div>
         <StepProgress variant="ring" value={session.step + 1} total={total} label={label} className="rail-ring" />
         {onAdapt && (
-          <Switch className="rail-switch-phone" checked={adapted} onChange={onAdapt} icon={Ear} label="Slower voice" hideLabel />
+          <Switch className="rail-switch-phone" checked={adapted} onChange={onAdapt} icon={Turtle} label="Slower voice" hideLabel />
         )}
       </div>
       <ol className="steps">
         {STEPS.map((s, i) => (
           <li key={s.id} className={i < session.step ? "done" : i === session.step ? "now" : ""} aria-current={i === session.step ? "step" : undefined}>
-            <span className="dot" aria-hidden="true">{i < session.step ? <Check size={14} /> : null}</span>
+            <span className="dot" aria-hidden="true">{i < session.step ? <Icon as={Check} size="s" /> : null}</span>
             <span>{s.label}</span>
           </li>
         ))}
       </ol>
       {onAdapt && (
         <div className="voicepace">
-          <Switch checked={adapted} onChange={onAdapt} icon={Ear} label="Slower voice" />
+          <Switch checked={adapted} onChange={onAdapt} icon={Turtle} label="Slower voice" />
         </div>
       )}
     </aside>

@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { UserRound, User, Languages, Mic, AudioLines, Cloud, Pointer, Headphones, Gauge, Turtle, Play, RotateCcw, GraduationCap, Volume2 } from "lucide-react";
+import { UserRound, Languages, Mic, AudioLines, Cloud, Pointer, Headphones, Gauge, Turtle, Play, RotateCcw, GraduationCap } from "lucide-react";
 import { LANGS } from "../content/index.js";
 import { newSession } from "../store/session.js";
 import { getCheck } from "../store/db.js";
@@ -68,7 +68,7 @@ export default function Setup({ query }) {
   return (
     <Screen narrow icon={recheckOf ? RotateCcw : UserRound} title={title} hint={mode === "family" ? "Sent by your family" : null} className="setup">
       <section className="panel setup-sec">
-        <div className="sec-head"><IconTile icon={User} /><h2>Elder</h2></div>
+        <div className="sec-head"><IconTile icon={UserRound} /><h2>Elder</h2></div>
         <div className="nameage">
           <Field label="Name" htmlFor="nm">
             <input id="nm" value={name} onChange={(e) => setName(e.target.value)} autoComplete="off" />
@@ -103,7 +103,7 @@ export default function Setup({ query }) {
       </section>
 
       <section className="panel setup-sec">
-        <div className="sec-head"><IconTile icon={Volume2} tone="ok" /><h2>Answering</h2></div>
+        <div className="sec-head"><IconTile icon={Mic} tone="ok" /><h2>Answering</h2></div>
         <Field hint={VOICE_CAPTION[chosenVoice]}>
           <Seg label="Voice input" cols={2} value={chosenVoice} onChange={setVoice} options={voiceOptions} />
         </Field>

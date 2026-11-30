@@ -4,7 +4,7 @@ import { Ear, Headphones, Mic, Play, SkipForward, Volume2 } from "lucide-react";
 import Prompt from "../ui/Prompt.jsx";
 import VoiceBox from "../ui/VoiceBox.jsx";
 import Staircase from "../ui/Staircase.jsx";
-import { BigAction, Chip, IconTile, InfoDisclosure, Notice, StepProgress } from "../ui/kit.jsx";
+import { Icon, BigAction, Chip, IconTile, InfoDisclosure, Notice, StepProgress } from "../ui/kit.jsx";
 import { StepActions } from "./parts.jsx";
 import { createDin, makeTriplets, dinRefer, DIN_CUTOFF } from "../core/din.js";
 import { parseDigits } from "../core/parse.js";
@@ -79,7 +79,7 @@ export default function Hearing({ s, p, next, mode, setMode, demo = false, onFin
   if (!earphones) {
     return (
       <div className="step step-hearing step-gate">
-        <span className="gate-icon" aria-hidden="true"><Headphones size={52} /></span>
+        <span className="gate-icon" aria-hidden="true"><Icon as={Headphones} size="xl" /></span>
         <h2>Earphones on?</h2>
         <p className="lede">Wired or Bluetooth, comfortable volume.</p>
         <StepActions className="stacked">

@@ -1,7 +1,7 @@
 // The follow-up plan for one check: 7-day and 30-day follow-ups and the 6-month recheck,
 // each due, overdue, upcoming or done, with calendar reminders that carry no health details.
 import { CalendarPlus, Check, Undo2 } from "lucide-react";
-import { InfoDisclosure } from "./kit.jsx";
+import { Icon, InfoDisclosure } from "./kit.jsx";
 import { followUps, toIcs } from "../core/followup.js";
 import { updateCheck } from "../store/db.js";
 import { downloadText } from "../lib/download.js";
@@ -43,15 +43,15 @@ export default function FollowUpPlan({ check, onChange, showExport = true }) {
                 <span className="ask">{it.ask}{it.routes.length ? ` Ask about: ${it.routes.map(short).join(", ")}.` : ""}</span>
               </span>
               {it.state === "done"
-                ? <button type="button" className="btn quiet small noprint" onClick={() => mark(it.id, false)}><Undo2 size={18} aria-hidden="true" />Undo</button>
-                : <button type="button" className="btn quiet small noprint" onClick={() => mark(it.id, true)}><Check size={18} aria-hidden="true" />Mark done</button>}
+                ? <button type="button" className="btn quiet small noprint" onClick={() => mark(it.id, false)}><Icon as={Undo2} size="s" />Undo</button>
+                : <button type="button" className="btn quiet small noprint" onClick={() => mark(it.id, true)}><Icon as={Check} size="s" />Mark done</button>}
             </li>
           );
         })}
       </ul>
       {showExport && open > 0 && (
         <div className="plan-export noprint">
-          <button type="button" className="btn ghost" onClick={() => exportReminders([check])}><CalendarPlus size={20} aria-hidden="true" />Add reminders to calendar</button>
+          <button type="button" className="btn ghost" onClick={() => exportReminders([check])}><Icon as={CalendarPlus} size="m" />Add reminders to calendar</button>
           <InfoDisclosure label="What goes in the calendar?">
             <p>Only the name and the visit go into the calendar. No result or health details.</p>
           </InfoDisclosure>

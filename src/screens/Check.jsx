@@ -1,6 +1,6 @@
 // Runs the check one step at a time. Progress survives a page reload.
 import { useEffect, useLayoutEffect, useState } from "react";
-import { Ear, Mic, OctagonX } from "lucide-react";
+import { Turtle, Mic, OctagonX } from "lucide-react";
 import { useSession, setStep, getSession, setSession, clearSession } from "../store/session.js";
 import { saveCheck, lastCheckFor } from "../store/db.js";
 import { summarise } from "../lib/summary.js";
@@ -9,7 +9,7 @@ import { go } from "../lib/router.js";
 import { voiceProfile, VOICE_REASONS } from "../core/voiceprofile.js";
 import { setVoiceProfile } from "../voice/speaker.js";
 import Rail, { STEPS } from "../ui/Rail.jsx";
-import { Empty, BigAction, Loading } from "../ui/kit.jsx";
+import { Icon, Empty, BigAction, Loading } from "../ui/kit.jsx";
 import Consent from "../steps/Consent.jsx";
 import Hearing from "../steps/Hearing.jsx";
 import Words from "../steps/Words.jsx";
@@ -68,7 +68,7 @@ export default function Check() {
         <p className="sr-only" role="status">{STEPS[s.step].label}</p>
         {vp.adapted && STEPS[s.step].id !== "hearing" && (
           <div className="adaptnote noprint">
-            <Ear size={22} aria-hidden="true" />
+            <Icon as={Turtle} size="m" />
             <span className="grow" title={`Speaking slower and louder, with larger words, because ${VOICE_REASONS[vp.reason]}.`}>
               Slower, louder voice on
               <span className="sr-only">: {VOICE_REASONS[vp.reason]}</span>
@@ -80,7 +80,7 @@ export default function Check() {
           <View key={s.step} s={s} p={p} next={next} finish={finish} mode={s.voice} setMode={setMode} demo={Boolean(s.demo)} />
         )}
         <div className="stopwrap noprint">
-          <button type="button" className="btn quiet stop" onClick={() => { if (window.confirm("Stop this check? Nothing will be saved.")) { clearSession(); go("/"); } }}><OctagonX size={20} aria-hidden="true" />Stop the check</button>
+          <button type="button" className="btn quiet stop" onClick={() => { if (window.confirm("Stop this check? Nothing will be saved.")) { clearSession(); go("/"); } }}><Icon as={OctagonX} size="m" />Stop the check</button>
         </div>
       </section>
     </div>
