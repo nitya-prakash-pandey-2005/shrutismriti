@@ -8,7 +8,7 @@
   - A laptop with Chrome and Wispr Flow installed.
   - Wired earphones, a quiet room and a screen recorder (OBS or the Windows Game Bar, `Win+G`).
 - **Settings for the check:**
-  - Open the app at http://localhost:5175 with `npm run dev`, or open the live link.
+  - Open the app at http://localhost:5175 with `npm run dev`, or open the live link: https://shrutismriti.vercel.app.
   - In **New check**, choose the language (Kannada or Hindi) and **Wispr Flow**, set **Earphones on**, and under **More options** tick **Demo length**. Demo length gives 8 hearing rounds instead of 24, and the screen says so.
 - **Cast:** one person plays the elder and speaks the answers. Another plays the ASHA or helper. Real voices, no scripted typing.
 - **The tap pad:** keep it in view but don't use it. Every answer in the video should be spoken.
