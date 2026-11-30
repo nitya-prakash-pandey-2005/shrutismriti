@@ -129,7 +129,7 @@ Every screen works at 390 px on a phone and 1440 px on a laptop, with no sideway
 
 <table>
   <tr>
-    <td width="50%"><img alt="Home screen" src="docs/screens/home-desk.png"><br/><sub><b>Home.</b> Start a check, check a parent far away, or open the ASHA list.</sub></td>
+    <td width="50%"><img alt="Home screen" src="docs/screens/home-desk.png"><br/><sub><b>Home.</b> One large "Start a check", a parent far away, My elders, and the nine steps as icons.</sub></td>
     <td width="50%"><img alt="Setup screen" src="docs/screens/setup-desk.png"><br/><sub><b>Setup.</b> Age, schooling, one of 23 languages and how the elder will answer.</sub></td>
   </tr>
   <tr>
@@ -145,7 +145,7 @@ Every screen works at 390 px on a phone and 1440 px on a laptop, with no sideway
     <td><img alt="A yes/no health question" src="docs/screens/question-desk.png"><br/><sub><b>Health questions.</b> Spoken, with Yes, No and Not sure always available to tap.</sub></td>
   </tr>
   <tr>
-    <td><img alt="Result screen" src="docs/screens/result-desk.png"><br/><sub><b>Result.</b> Colour, ICOPE card and the help this person can get.</sub></td>
+    <td><img alt="Result screen" src="docs/screens/result-desk.png"><br/><sub><b>Result.</b> The colour and the spoken message first, then the doctor's note, the six ICOPE areas, the help and the follow-up plan.</sub></td>
     <td><img alt="Doctor's note" src="docs/screens/note-desk.png"><br/><sub><b>Doctor's note.</b> Scores, method and what to rule out first. Printable.</sub></td>
   </tr>
   <tr>
@@ -198,12 +198,16 @@ The interaction model in four frames. Every spoken step uses the same layout, so
   - Atkinson Hyperlegible, designed for low vision, for everything the elder reads, with a Noto Sans face for each Indian script and Noto Nastaliq for Urdu.
   - Space Grotesk for headings and numbers.
   - All fonts are bundled, so nothing depends on the phone having them.
-- **Two themes, one set of tokens:**
-  - **Night** (default): deep indigo `#070915` with glass cards and one gradient (`#9a7bff` to `#5b8cff` to `#2fd5f0`).
-  - **Daylight:** bright paper `#f2f4fb`, for sunlight in a courtyard.
-  - Turmeric `#ffb020` marks focus and "now".
-  - Results use green, amber and red only, and each passes contrast as text in both themes.
-- **Layout:** a sidebar on laptops, and a top bar with bottom tabs on phones. Every screen works at 390 px and 1440 px with no sideways scrolling.
+- **Palette: Peacock and Saffron.** Deep peacock teal is the brand colour and saffron (*haldi*) marks focus and "now". There is no blue, pink or neon glow.
+  - **Night** (default): green-black `#0f1413`, with mint `#6fd0bc` for actions.
+  - **Daylight:** ivory paper `#f7f5f0`, with deep teal `#17605a` buttons and white text, for sunlight in a courtyard.
+  - Results use a leaf green, amber and red only, kept apart from the teal brand. Every key colour pair passes WCAG AA in both themes.
+- **Low text, self-explanatory:**
+  - Each screen leads with one large action and an icon.
+  - Details such as eligibility steps and "about these areas" fold away until someone opens them.
+  - Paired actions share one width and height, so the main choice is obvious.
+- **One icon system:** lucide icons only, one stroke weight (1.75) and four sizes.
+- **Layout:** a sidebar on laptops, and a top bar with bottom tabs and a central mic button on phones. Every screen works at 390 px and 1440 px with no sideways scrolling.
 - **Installable:** a web app manifest and icons, so an ASHA can add it to the home screen.
 - **Copy:**
   - The question is shown large in the elder's own script, with one English line for the helper.

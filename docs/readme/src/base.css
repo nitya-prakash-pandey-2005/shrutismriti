@@ -7,18 +7,18 @@
 @import url("../../../node_modules/@fontsource-variable/jetbrains-mono/index.css");
 
 :root {
-  --paper: #f2f4fb; --surface: #ffffff; --ink: #11142a; --ink2: #3f4566; --ink3: #5d6488; --line: #dde1ef;
-  --indigo: #4152d8; --indigo2: #2f3fb8; --wash: #e6e9fb; --ok: #12764a; --warn: #8a5a00; --alert: #b3261e; --haldi: #ffb020;
-  --grad: linear-gradient(135deg, #9a7bff 0%, #5b8cff 52%, #2fd5f0 100%);
+  --paper: #f7f5f0; --surface: #ffffff; --ink: #1a1d1c; --ink2: #3e4441; --ink3: #5c6360; --line: #e2ded5;
+  --indigo: #17605a; --indigo2: #0f4a45; --wash: #e3efec; --ok: #3b7a24; --warn: #94580a; --alert: #b3261e; --haldi: #e09b1c;
+  --grad: linear-gradient(135deg, #3fa896 0%, #8cc08a 55%, #f2ae3d 100%);
   --display: "Space Grotesk Variable", "Atkinson Hyperlegible", sans-serif;
 }
 * { box-sizing: border-box; }
 html, body { margin: 0; }
 body { font-family: "Atkinson Hyperlegible", "Noto Sans Devanagari", "Noto Sans Kannada", sans-serif; color: var(--ink); background: var(--paper); }
 h1, h2, h3 { font-family: var(--display); font-weight: 600; }
-body.dark { --paper: #070915; --ink: #eef0fb; --ink2: #bac0de; --ink3: #8890b4; --line: rgba(255,255,255,.12); --wash: #161b3e; --indigo: #8fa6ff; }
+body.dark { --paper: #0f1413; --ink: #ecf1ef; --ink2: #c9d2ce; --ink3: #9aa6a1; --line: rgba(230,245,240,.12); --wash: #1f2826; --indigo: #6fd0bc; }
 .glows { position: fixed; inset: 0; z-index: -1; pointer-events: none;
-  background: radial-gradient(700px 420px at 0% -10%, rgba(154,123,255,.22), transparent 62%), radial-gradient(640px 420px at 105% 10%, rgba(47,213,240,.16), transparent 60%), var(--paper); }
-body.dark .glows { background: radial-gradient(760px 460px at 0% -15%, rgba(154,123,255,.34), transparent 62%), radial-gradient(640px 460px at 108% 10%, rgba(47,213,240,.18), transparent 60%), radial-gradient(520px 320px at 60% 130%, rgba(255,176,32,.12), transparent 62%), linear-gradient(160deg, #0c1030, #070915 60%); }
+  background: radial-gradient(700px 420px at 0% -10%, rgba(23,96,90,.14), transparent 62%), radial-gradient(640px 420px at 105% 10%, rgba(224,155,28,.12), transparent 60%), var(--paper); }
+body.dark .glows { background: radial-gradient(760px 460px at 0% -15%, rgba(63,168,150,.26), transparent 62%), radial-gradient(640px 460px at 108% 10%, rgba(242,174,61,.14), transparent 60%), linear-gradient(160deg, #141a19, #0f1413 60%); }
 .mark { display: block; }
 .gtext { background: var(--grad); -webkit-background-clip: text; background-clip: text; color: transparent; }

@@ -68,7 +68,7 @@
 .speaker-orb { display: grid; place-items: center; width: 96px; height: 96px; border-radius: 50%; background: var(--haldi-a); color: var(--haldi-ink); box-shadow: inset 0 0 0 3px var(--haldi); animation: pulse-dot 1.4s ease-in-out infinite; }
 .wordcount { margin: 0; font-family: var(--font-display); font-weight: 700; font-size: var(--t-xl); font-variant-numeric: tabular-nums; }
 .presenting .dots { justify-content: center; max-width: 100%; }
-.step-recall .prompt .say, .recall .prompt .say { font-size: var(--t-l); }
+.step-recall .prompt .say, .recall .prompt .say { font-size: calc(var(--t-l) * var(--say-scale, 1)); }
 .recall { display: grid; gap: var(--s-4); }
 .recall .prompt { margin: 0; }
 .scorechips { display: flex; align-items: center; flex-wrap: wrap; gap: var(--s-2); }
