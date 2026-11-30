@@ -7,6 +7,7 @@
 
 <p align="center">
   <a href="https://shrutismriti.vercel.app"><img alt="Live demo: shrutismriti.vercel.app" src="https://img.shields.io/badge/live-shrutismriti.vercel.app-17605a?logo=vercel&logoColor=white"></a>
+  <a href="https://youtu.be/WZUZ3YZP27o"><img alt="Demo video on YouTube" src="https://img.shields.io/badge/demo-YouTube-c4302b?logo=youtube&logoColor=white"></a>
   <a href="LICENSE"><img alt="Licence: MIT" src="https://img.shields.io/badge/licence-MIT-26368a"></a>
   <a href="#testing-and-quality"><img alt="Unit tests: 118 passing" src="https://img.shields.io/badge/unit%20tests-118%20passing-17734a"></a>
   <a href="#testing-and-quality"><img alt="Browser probes: 11 passing" src="https://img.shields.io/badge/browser%20probes-11%20passing-17734a"></a>
@@ -17,6 +18,7 @@
 
 <p align="center">
   <a href="https://shrutismriti.vercel.app"><b>Live demo</b></a> ·
+  <a href="https://youtu.be/WZUZ3YZP27o"><b>Demo video</b></a> ·
   <a href="#quick-start"><b>Run it</b></a> ·
   <a href="docs/deck/ShrutiSmriti-deck.pdf"><b>Pitch deck (PDF)</b></a> ·
   <a href="docs/VIDEO_SCRIPT.md"><b>Demo script</b></a> ·
@@ -449,6 +451,8 @@ The animal lexicon has about 140 animals, with names in 12 languages plus romani
 ## Quick start
 
 ### Try it online
+
+Watch the 3-minute demo first: **[youtu.be/WZUZ3YZP27o](https://youtu.be/WZUZ3YZP27o)**.
 
 **[shrutismriti.vercel.app](https://shrutismriti.vercel.app)**. Open it in Chrome or Edge, put on earphones, and start a check. On a phone, use **Add to Home screen** to install it. For a quick look, choose **Demo length** and **Helper taps** in Setup.
 
