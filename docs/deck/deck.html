@@ -237,6 +237,21 @@ ul.ticks li .lc { width: 18px; height: 18px; color: #6fd0bc; margin-top: 2px; }
 .flowstrip .lc.arrow { width: 16px; height: 16px; color: #6fd0bc; }
 .script { font-size: 14.5px; padding: 4px 11px; }
 
+/* sources slide */
+.srcgrid { display: grid; grid-template-columns: 1fr 1.08fr; gap: 14px; margin-top: 12px; }
+.srccard { padding: 12px 16px 10px; }
+.srccard .hd { margin-bottom: 6px; }
+.srccard .hd h3 { font-size: 16px; flex: 1; }
+.srccard .hd .chip { font-size: 12px; padding: 2px 10px; }
+.srccard ul { list-style: none; margin: 0; padding: 0; }
+.srccard li { display: grid; grid-template-columns: 26px minmax(0, 1fr) auto; gap: 8px; align-items: baseline; padding: 4px 0; border-top: 1px solid rgba(255,255,255,.06); font-size: 13.5px; }
+.srccard li:first-child { border-top: 0; }
+.srccard li em { font-style: normal; font-family: var(--mono); font-size: 11px; color: var(--ink3); }
+.srccard li b { font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.srccard li span { font-family: var(--mono); font-size: 11px; color: var(--ink2); text-align: right; white-space: nowrap; }
+.srcend { margin-top: 12px; padding: 10px 16px; gap: 12px; }
+.srcend p { font-size: 14px; color: var(--ink2); }
+
 /* sources */
 .src { columns: 2; column-gap: 40px; font-size: 13.5px; color: var(--ink2); }
 .src h4 { font-size: 14px; color: #fff; margin: 0 0 6px; break-after: avoid; display: flex; gap: 8px; align-items: center; }
@@ -844,44 +859,60 @@ ul.ticks li .lc { width: 18px; height: 18px; color: #6fd0bc; margin-top: 2px; }
   <img class="logo-sm" src="../../public/icon.svg" alt="" />
   <p class="k">Sources</p>
   <h2>Where the numbers come from.</h2>
-  <div class="src" style="margin-top: 16px;">
-    <h4><i data-i="Users"></i>Prevalence and population</h4>
-    <ul>
-      <li>LASI-DAD prevalence <span>· pmc.ncbi.nlm.nih.gov/articles/PMC10338640</span></li>
-      <li>LASI Wave 1 factsheet <span>· iipsindia.ac.in (LASI_W1_Elderly_India.pdf)</span></li>
-      <li>UNFPA India Ageing Report 2023</li>
-      <li>Lancet Commission on dementia (2024)</li>
-      <li>TREATDEM, NIMHANS <span>· Canadian Journal of Neurological Sciences</span></li>
-      <li>SANSCOG, CBR-IISc <span>· cbr-iisc.ac.in</span></li>
-    </ul>
-    <h4><i data-i="FlaskConical"></i>Methods</h4>
-    <ul>
-      <li>10/66 algorithm <span>· doi.org/10.1016/S0140-6736(03)12772-9</span></li>
-      <li>ICMR-NCTB <span>· frontiersin.org/journals/neurology (fneur.2021.661269)</span></li>
-      <li>Hindi DIN <span>· doi.org/10.1007/s12070-024-04606-x</span></li>
-      <li>Antiphasic DIN <span>· doi.org/10.1097/aud.0000000000000775</span></li>
-      <li>Telephone DIN <span>· pubmed.ncbi.nlm.nih.gov/14974624</span></li>
-      <li>GDS in rural Hindi speakers <span>· pubmed.ncbi.nlm.nih.gov/38689281</span></li>
-      <li>Brief CSI-D <span>· pmc.ncbi.nlm.nih.gov/articles/PMC3427892</span></li>
-      <li>WHO ICOPE Handbook, 2nd ed. (2024)</li>
-    </ul>
-    <h4><i data-i="Landmark"></i>Programmes and regulation</h4>
-    <ul>
-      <li>MoHFW MNS training manual for Medical Officers <span>· nhsrcindia.org</span></li>
-      <li>AAM dashboard <span>· aam.mohfw.gov.in</span></li>
-      <li>Rashtriya Vayoshri Yojana <span>· alimco.in; newsonair.gov.in</span></li>
-      <li>CDSCO MDSW guidance (Jul 2026) <span>· cdsco.gov.in</span></li>
-      <li>DPDP Rules, notified 13–14 Nov 2025</li>
-    </ul>
-    <h4><i data-i="Store"></i>Market and vendors</h4>
-    <ul>
-      <li>Karnataka Government First <span>· yourstory.com (Nov 2026)</span></li>
-      <li>Kerala dementia plan <span>· Outlook Money (Oct 2026)</span></li>
-      <li>Sarvam pricing <span>· docs.sarvam.ai</span>; Wispr Flow languages <span>· docs.wisprflow.ai</span></li>
-      <li>Hearing-aid market <span>· MarketsandMarkets / IMARC</span></li>
-    </ul>
+  <div class="srcgrid">
+    <div class="col" style="gap: 12px;">
+    <div class="box top srccard">
+      <div class="hd"><span class="ico sm cv"><i data-i="Users"></i></span><h3>Prevalence and population</h3><span class="chip">6 sources</span></div>
+      <ul>
+        <li><em>01</em><b>LASI-DAD prevalence</b><span>pmc.ncbi.nlm.nih.gov/articles/PMC10338640</span></li>
+        <li><em>02</em><b>LASI Wave 1 factsheet</b><span>iipsindia.ac.in · LASI_W1_Elderly_India.pdf</span></li>
+        <li><em>03</em><b>UNFPA India Ageing Report</b><span>2023</span></li>
+        <li><em>04</em><b>Lancet Commission on dementia</b><span>2024</span></li>
+        <li><em>05</em><b>TREATDEM, NIMHANS</b><span>Canadian Journal of Neurological Sciences</span></li>
+        <li><em>06</em><b>SANSCOG, CBR-IISc</b><span>cbr-iisc.ac.in</span></li>
+      </ul>
+    </div>
+    <div class="box top srccard">
+      <div class="hd"><span class="ico sm ch"><i data-i="Landmark"></i></span><h3>Programmes and regulation</h3><span class="chip">5 sources</span></div>
+      <ul>
+        <li><em>07</em><b>MNS training manual for Medical Officers</b><span>MoHFW · nhsrcindia.org</span></li>
+        <li><em>08</em><b>Ayushman Arogya Mandir dashboard</b><span>aam.mohfw.gov.in</span></li>
+        <li><em>09</em><b>Rashtriya Vayoshri Yojana</b><span>alimco.in · newsonair.gov.in</span></li>
+        <li><em>10</em><b>Medical Device Software guidance</b><span>CDSCO, Jul 2026 · cdsco.gov.in</span></li>
+        <li><em>11</em><b>DPDP Rules</b><span>notified 13–14 Nov 2025</span></li>
+      </ul>
+    </div>
+    </div>
+    <div class="col" style="gap: 12px;">
+    <div class="box top srccard">
+      <div class="hd"><span class="ico sm cc"><i data-i="FlaskConical"></i></span><h3>Methods and evidence</h3><span class="chip">8 sources</span></div>
+      <ul>
+        <li><em>12</em><b>10/66 dementia algorithm</b><span>doi.org/10.1016/S0140-6736(03)12772-9</span></li>
+        <li><em>13</em><b>ICMR Neuro-Cognitive Tool Box</b><span>Frontiers in Neurology · fneur.2021.661269</span></li>
+        <li><em>14</em><b>Hindi digits-in-noise (DIN-H)</b><span>doi.org/10.1007/s12070-024-04606-x</span></li>
+        <li><em>15</em><b>Antiphasic digits-in-noise</b><span>doi.org/10.1097/aud.0000000000000775</span></li>
+        <li><em>16</em><b>Telephone digits-in-noise</b><span>pubmed.ncbi.nlm.nih.gov/14974624</span></li>
+        <li><em>17</em><b>GDS in rural Hindi speakers</b><span>pubmed.ncbi.nlm.nih.gov/38689281</span></li>
+        <li><em>18</em><b>Brief CSI-D</b><span>pmc.ncbi.nlm.nih.gov/articles/PMC3427892</span></li>
+        <li><em>19</em><b>WHO ICOPE Handbook, 2nd ed.</b><span>WHO, 2024</span></li>
+      </ul>
+    </div>
+    <div class="box top srccard">
+      <div class="hd"><span class="ico sm cg"><i data-i="Store"></i></span><h3>Market and vendors</h3><span class="chip">4 sources</span></div>
+      <ul>
+        <li><em>20</em><b>Karnataka Government First</b><span>YourStory, Nov 2026</span></li>
+        <li><em>21</em><b>Kerala dementia screening plan</b><span>Outlook Money, Oct 2026</span></li>
+        <li><em>22</em><b>Hearing-aid market size</b><span>MarketsandMarkets · IMARC</span></li>
+        <li><em>23</em><b>Sarvam pricing · Wispr Flow languages</b><span>docs.sarvam.ai · docs.wisprflow.ai</span></li>
+      </ul>
+    </div>
+    </div>
   </div>
-  <p class="foot">ShrutiSmriti · built by voice with Wispr Flow · an awareness and referral check, not a diagnosis.</p>
+  <div class="box gb row srcend">
+    <img src="../../public/icon.svg" alt="" width="34" height="34" style="border-radius: 10px;" />
+    <p><b>ShrutiSmriti</b> · built by voice with Wispr Flow · an awareness and referral check, not a diagnosis.</p>
+    <span class="chip g" style="margin-left: auto;"><i data-i="BookOpenCheck"></i>23 sources cited in this deck</span>
+  </div>
 </section>
 
 <script>
